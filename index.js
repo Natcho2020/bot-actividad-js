@@ -312,4 +312,11 @@ client.once('ready', async () => {
   console.log('✅ Comandos registrados');
 });
 
+// Servidor web para que Render Free no lo apague
+const http = require('http');
+http.createServer((req, res) => {
+  res.writeHead(200);
+  res.end('Bot de actividad online');
+}).listen(process.env.PORT || 3000);
+
 client.login(process.env.DISCORD_TOKEN);
