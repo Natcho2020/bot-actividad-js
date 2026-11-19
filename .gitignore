@@ -1,0 +1,4 @@
+node_modules/
+.env
+actividad.db
+.DS_Store
