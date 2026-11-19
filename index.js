@@ -56,10 +56,8 @@ async function enviarAviso(guild, tipo, datos){
     if(!cfg || !cfg.canal_id) return;
     if(tipo === 'rol' && !cfg.avisar_rol) return;
     if(tipo === 'apodo' && !cfg.avisar_apodo) return;
-
     const canal = guild.channels.cache.get(cfg.canal_id) || await guild.channels.fetch(cfg.canal_id).catch(()=>null);
     if(!canal) return;
-
     let texto = tipo === 'rol' ? cfg.mensaje_rol : cfg.mensaje_apodo;
     texto = texto
       .replaceAll('{usuario}', `<@${datos.userId}>`)
@@ -68,7 +66,6 @@ async function enviarAviso(guild, tipo, datos){
       .replaceAll('{rol_destino}', datos.rolDestino || '')
       .replaceAll('{apodo_viejo}', datos.apodoViejo || 'sin apodo')
       .replaceAll('{apodo_nuevo}', datos.apodoNuevo || 'sin apodo');
-
     await canal.send({ content: texto, allowedMentions: { parse: ['everyone', 'users'] } });
   }catch(e){}
 }
@@ -260,7 +257,7 @@ client.on('interactionCreate', async interaction => {
     return;
   }
 
-  // --- /config-regla (sigue funcionando por comando también) ---
+  // --- /config-regla ---
   if(interaction.isChatInputCommand() && interaction.commandName === 'config-regla'){
     if(!interaction.memberPermissions.has('Administrator')) return interaction.reply({ content: '❌ Solo admins.', ephemeral: true });
     const roles = interaction.guild.roles.cache.filter(r => !r.managed && r.name !== '@everyone').map(r => ({ label: r.name.slice(0,100), value: r.id })).slice(0,25);
@@ -281,7 +278,7 @@ client.on('interactionCreate', async interaction => {
     await interaction.reply({ content: '⚙️ **Crear nueva regla** - Elige en orden:', components: [row1, row2, row3], ephemeral: true });
   }
 
-  // --- /config-avisos por comando ---
+  // --- /config-avisos ---
   if(interaction.isChatInputCommand() && interaction.commandName === 'config-avisos'){
     if(!interaction.memberPermissions.has('Administrator')) return interaction.reply({ content: '❌ Solo admins.', ephemeral: true });
     const canales = interaction.guild.channels.cache.filter(c => c.isTextBased()).map(c => ({ label: '#'+c.name.slice(0,95), value: c.id })).slice(0,25);
@@ -291,7 +288,6 @@ client.on('interactionCreate', async interaction => {
 
   // --- Menús ---
   if(interaction.isStringSelectMenu()){
-    // Canal de avisos
     if(interaction.customId === 'aviso_canal'){
       db.prepare('INSERT INTO avisos_config (guild_id, canal_id) VALUES (?,?) ON CONFLICT(guild_id) DO UPDATE SET canal_id=excluded.canal_id').run(interaction.guild.id, interaction.values[0]);
       const cfg = db.prepare('SELECT * FROM avisos_config WHERE guild_id=?').get(interaction.guild.id);
@@ -302,11 +298,9 @@ client.on('interactionCreate', async interaction => {
       await interaction.showModal(modal);
       return;
     }
-
     const data = creandoRegla.get(interaction.user.id);
     if(!data) return;
     const valor = interaction.values[0];
-
     if(interaction.customId === 'regla_origen'){
       const rol = interaction.guild.roles.cache.get(valor);
       data.rol_origen = valor; data.rol_origen_nombre = rol.name;
@@ -359,7 +353,7 @@ client.on('interactionCreate', async interaction => {
     await interaction.reply({ content: 'Último paso: ¿Quitar rol si deja de cumplir?', components: [rowQuitar], ephemeral: true });
   }
 
-  // --- Comandos viejos (siguen funcionando) ---
+  // --- Comandos viejos ---
   if(interaction.isChatInputCommand()){
     if(interaction.commandName === 'tabla'){
       await interaction.deferReply();
@@ -428,7 +422,6 @@ async function revisarRoles(){
     const rolOrigen = guild.roles.cache.get(regla.rol_origen_id);
     const rolDestino = guild.roles.cache.get(regla.rol_destino_id);
     if(!rolOrigen || !rolDestino) continue;
-
     if(regla.condicion === 'inactividad'){
       const inactivos = db.prepare(`SELECT user_id FROM usuarios WHERE last_activity <= datetime('now', ?)`).all(`-${regla.cantidad} days`);
       for(const u of inactivos){
@@ -456,7 +449,6 @@ async function revisarRoles(){
       }
       continue;
     }
-
     let cumplen = [];
     if(regla.condicion.startsWith('voz_')){
       const tipo = regla.condicion === 'voz_activo' ? 'activo' : regla.condicion === 'voz_mute' ? 'mute' : 'sordo';
@@ -466,7 +458,6 @@ async function revisarRoles(){
     } else {
       cumplen = db.prepare(`SELECT user_id FROM usuarios WHERE ${regla.condicion} >= ?`).all(regla.cantidad).map(r=>r.user_id);
     }
-
     for(const userId of cumplen){
       try{
         const member = await guild.members.fetch(userId);
@@ -477,7 +468,6 @@ async function revisarRoles(){
         }
       }catch(e){}
     }
-
     if(regla.quitar_si_no_cumple === 1){
       try{
         const miembrosConDestino = guild.members.cache.filter(m => m.roles.cache.has(rolDestino.id));
@@ -494,7 +484,7 @@ async function revisarRoles(){
 }
 cron.schedule('0 * * * *', revisarRoles);
 
-// ================= READY =================
+// ================= READY - CORREGIDO PARA QUE /panel SALGA AL TIRO =================
 client.once('ready', async () => {
   console.log(`✅ Conectado como ${client.user.tag}`);
   for (const guild of client.guilds.cache.values()) {
@@ -520,7 +510,15 @@ client.once('ready', async () => {
     new SlashCommandBuilder().setName('borrar-regla').setDescription('Borrar una regla').addIntegerOption(o=>o.setName('id').setDescription('ID de la regla').setRequired(true)),
     new SlashCommandBuilder().setName('limpieza').setDescription('Ver usuarios sin actividad').addIntegerOption(o=>o.setName('dias').setDescription('Días sin actividad, ej: 14').setRequired(false)),
   ].map(c=>c.toJSON());
-  await new REST({version:'10'}).setToken(process.env.DISCORD_TOKEN).put(Routes.applicationCommands(client.user.id), {body: cmds});
+
+  // CAMBIO CLAVE: comandos por servidor = aparecen en segundos, no en 1 hora
+  const rest = new REST({version:'10'}).setToken(process.env.DISCORD_TOKEN);
+  for (const guild of client.guilds.cache.values()) {
+    try {
+      await rest.put(Routes.applicationGuildCommands(client.user.id, guild.id), {body: cmds});
+      console.log(`✅ Comandos en ${guild.name}`);
+    } catch(e){ console.log('Error comandos en '+guild.name, e.message) }
+  }
   console.log('✅ Comandos registrados');
 });
 
