@@ -18,9 +18,11 @@ const client = new Client({
 // ================= VOZ =================
 const sesiones = new Map();
 
-function getEstadoVoice(member){
-  if(member.voice.deaf) return 'sordo';
-  if(member.voice.mute) return 'mute';
+// CORREGIDO: Ahora funciona con Member y con VoiceState
+function getEstadoVoice(state){
+  const v = state.voice || state;
+  if(v.deaf || v.selfDeaf) return 'sordo';
+  if(v.mute || v.selfMute) return 'mute';
   return 'activo';
 }
 
@@ -86,7 +88,7 @@ client.on('presenceUpdate', (oldPresence, newPresence) => {
 // ================= VOZ STATE =================
 client.on('voiceStateUpdate', (oldState, newState) => {
   const userId = newState.id;
-  const member = newState.member;
+  const member = newState.member || oldState.member;
   if(!member) return;
   tocarActividad(userId, member.user.username);
   if(!newState.channelId){
@@ -188,17 +190,44 @@ client.on('interactionCreate', async interaction => {
   // --- Comandos ---
   if(interaction.isChatInputCommand()){
     if(interaction.commandName === 'tabla'){
+      await interaction.deferReply();
       const rows = db.prepare('SELECT * FROM usuarios ORDER BY mensajes DESC LIMIT 10').all();
+
+      // CORREGIDO: Sumar sesión en curso para que no salga 0.0h mientras estás en voz
+      for (const r of rows) {
+        const s = sesiones.get(r.user_id);
+        if (s) {
+          const seg = Math.floor((Date.now() - s.inicio) / 1000);
+          if (s.estado === 'activo') r.voz_activo_seg = (r.voz_activo_seg || 0) + seg;
+          if (s.estado === 'mute') r.voz_mute_seg = (r.voz_mute_seg || 0) + seg;
+          if (s.estado === 'sordo') r.voz_sordo_seg = (r.voz_sordo_seg || 0) + seg;
+        }
+      }
+
       const texto = rows.map((r,i)=> {
         const diasSinAct = r.last_activity ? Math.floor((Date.now() - new Date(r.last_activity).getTime()) / 86400000) : 999;
-        return `**${i+1}.** ${r.username} - 💬 ${r.mensajes} | 🏓 ${r.pings_lanzados} | 🎙️ ${(r.voz_activo_seg/3600).toFixed(1)}h activo | 🔇 ${(r.voz_mute_seg/3600).toFixed(1)}h mute | 👻 Inactivo conectado: ${(r.tiempo_inactivo_seg/3600).toFixed(1)}h | 😴 Sin actividad: ${diasSinAct}d`;
+        return `**${i+1}.** ${r.username} - 💬 ${r.mensajes} | 🏓 ${r.pings_lanzados} | 🎙️ ${((r.voz_activo_seg||0)/3600).toFixed(1)}h activo | 🔇 ${((r.voz_mute_seg||0)/3600).toFixed(1)}h mute | 👻 Inactivo conectado: ${((r.tiempo_inactivo_seg||0)/3600).toFixed(1)}h | 😴 Sin actividad: ${diasSinAct}d`;
       }).join('\n');
-      await interaction.reply({ embeds: [new EmbedBuilder().setTitle('📊 Tabla de Actividad').setDescription(texto || 'Sin datos aún').setColor(0x5865F2)] });
+      await interaction.editReply({ embeds: [new EmbedBuilder().setTitle('📊 Tabla de Actividad').setDescription(texto || 'Sin datos aún').setColor(0x5865F2)] });
     }
     if(interaction.commandName === 'perfil'){
+      await interaction.deferReply();
       const u = getUser(interaction.user.id, interaction.user.username);
+
+      // CORREGIDO: Sumar sesión en curso también en /perfil
+      const s = sesiones.get(interaction.user.id);
+      let activo = u.voz_activo_seg || 0;
+      let mute = u.voz_mute_seg || 0;
+      let sordo = u.voz_sordo_seg || 0;
+      if (s) {
+        const seg = Math.floor((Date.now() - s.inicio) / 1000);
+        if (s.estado === 'activo') activo += seg;
+        if (s.estado === 'mute') mute += seg;
+        if (s.estado === 'sordo') sordo += seg;
+      }
+
       const diasSinAct = u.last_activity ? Math.floor((Date.now() - new Date(u.last_activity).getTime()) / 86400000) : 999;
-      await interaction.reply(`**${u.username}**\n💬 Mensajes: ${u.mensajes}\n🏓 Pings lanzados: ${u.pings_lanzados} | Recibidos: ${u.pings_recibidos}\n🖱️ Interacciones: ${u.interacciones}\n🎙️ Voz Activo: ${(u.voz_activo_seg/3600).toFixed(2)}h\n🔇 Voz Mute: ${(u.voz_mute_seg/3600).toFixed(2)}h\n🔕 Voz Sordo: ${(u.voz_sordo_seg/3600).toFixed(2)}h\n👻 Conectado sin interactuar: ${(u.tiempo_inactivo_seg/3600).toFixed(2)}h\n😴 Sin actividad hace: ${diasSinAct} días`);
+      await interaction.editReply(`**${u.username}**\n💬 Mensajes: ${u.mensajes}\n🏓 Pings lanzados: ${u.pings_lanzados} | Recibidos: ${u.pings_recibidos}\n🖱️ Interacciones: ${u.interacciones}\n🎙️ Voz Activo: ${(activo/3600).toFixed(2)}h\n🔇 Voz Mute: ${(mute/3600).toFixed(2)}h\n🔕 Voz Sordo: ${(sordo/3600).toFixed(2)}h\n👻 Conectado sin interactuar: ${((u.tiempo_inactivo_seg||0)/3600).toFixed(2)}h\n😴 Sin actividad hace: ${diasSinAct} días`);
     }
     if(interaction.commandName === 'ver-reglas'){
       const reglas = db.prepare('SELECT * FROM reglas WHERE guild_id=? AND activo=1').all(interaction.guild.id);
@@ -217,7 +246,7 @@ client.on('interactionCreate', async interaction => {
       if(!rows.length) return interaction.reply({ content: `✅ Nadie lleva más de ${dias} días sin actividad.`, ephemeral: true });
       const texto = rows.map(r => {
         const d = Math.floor((Date.now() - new Date(r.last_activity).getTime())/86400000);
-        return `• ${r.username} - ${d} días sin actividad - 💬 ${r.mensajes} msgs - 👻 ${(r.tiempo_inactivo_seg/3600).toFixed(1)}h conectado inactivo`;
+        return `• ${r.username} - ${d} días sin actividad - 💬 ${r.mensajes} msgs - 👻 ${((r.tiempo_inactivo_seg||0)/3600).toFixed(1)}h conectado inactivo`;
       }).join('\n');
       await interaction.reply({ embeds: [new EmbedBuilder().setTitle(`🧹 Limpieza - Más de ${dias} días sin actividad`).setDescription(texto).setColor(0xED4245)], ephemeral: true });
     }
@@ -300,6 +329,23 @@ cron.schedule('0 * * * *', revisarRoles);
 // ================= READY =================
 client.once('ready', async () => {
   console.log(`✅ Conectado como ${client.user.tag}`);
+
+  // CORREGIDO: Recuperar a los que ya estaban en voz cuando el bot prendió
+  for (const guild of client.guilds.cache.values()) {
+    // Asegurar que tenemos los miembros en caché
+    try { await guild.members.fetch(); } catch(e){}
+    for (const channel of guild.channels.cache.values()) {
+      if (channel.isVoiceBased && channel.isVoiceBased()) {
+        for (const [, member] of channel.members) {
+          if (member.user.bot) continue;
+          const estado = getEstadoVoice(member);
+          sesiones.set(member.id, { inicio: Date.now(), estado });
+          console.log(`Recuperado en voz: ${member.user.username} - ${estado}`);
+        }
+      }
+    }
+  }
+
   const cmds = [
     new SlashCommandBuilder().setName('tabla').setDescription('Ver tabla de actividad'),
     new SlashCommandBuilder().setName('perfil').setDescription('Ver tu perfil'),
