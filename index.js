@@ -3,7 +3,7 @@ const { Client, GatewayIntentBits, EmbedBuilder, ActionRowBuilder, StringSelectM
 const { db, getUser, add, tocarActividad } = require('./db');
 const cron = require('node-cron');
 
-// Crear tabla de avisos si no existe (para que no tengas que tocar db.js)
+// ================= TABLAS =================
 db.exec(`
 CREATE TABLE IF NOT EXISTS avisos_config (
   guild_id TEXT PRIMARY KEY,
@@ -12,6 +12,41 @@ CREATE TABLE IF NOT EXISTS avisos_config (
   mensaje_apodo TEXT DEFAULT '@everyone ✏️ {usuario} se cambió el apodo de {apodo_viejo} a {apodo_nuevo}',
   avisar_rol INTEGER DEFAULT 1,
   avisar_apodo INTEGER DEFAULT 1
+);
+CREATE TABLE IF NOT EXISTS logros (
+  id TEXT PRIMARY KEY,
+  nombre TEXT,
+  emoji TEXT,
+  descripcion TEXT,
+  prioridad INTEGER DEFAULT 1
+);
+CREATE TABLE IF NOT EXISTS logros_usuario (
+  user_id TEXT,
+  logro_id TEXT,
+  fecha TEXT DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY(user_id, logro_id)
+);
+CREATE TABLE IF NOT EXISTS stats_acciones (
+  user_id TEXT PRIMARY KEY,
+  mensajes INTEGER DEFAULT 0,
+  reacciones INTEGER DEFAULT 0,
+  pings_lanzados INTEGER DEFAULT 0,
+  entradas_voz INTEGER DEFAULT 0,
+  entradas_voz_noche INTEGER DEFAULT 0,
+  anotaciones INTEGER DEFAULT 0,
+  anotaciones_tanque INTEGER DEFAULT 0,
+  anotaciones_healer INTEGER DEFAULT 0,
+  anotaciones_dps INTEGER DEFAULT 0,
+  cancelaciones INTEGER DEFAULT 0,
+  pings_creados INTEGER DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS pings_creados (
+  mensaje_id TEXT PRIMARY KEY,
+  creador_id TEXT,
+  creador_nombre TEXT,
+  cancelaciones INTEGER DEFAULT 0,
+  anotaciones INTEGER DEFAULT 0,
+  ya_premiado INTEGER DEFAULT 0
 );
 `);
 
@@ -27,16 +62,118 @@ const client = new Client({
   ]
 });
 
-// ================= VOZ =================
-const sesiones = new Map();
+// ================= LOGROS =================
+const LOGROS = [
+  { id: 'primer_paso', nombre: 'Primer Paso', emoji: '👋', descripcion: 'Manda tu primer mensaje', prioridad: 1 },
+  { id: 'conversador', nombre: 'Conversador', emoji: '💬', descripcion: '50 mensajes', prioridad: 2 },
+  { id: 'ping_master', nombre: 'Ping Master', emoji: '🏓', descripcion: 'Lanza 10 pings', prioridad: 3 },
+  { id: 'reactivo', nombre: 'Reactivo', emoji: '👍', descripcion: 'Reacciona 20 veces', prioridad: 2 },
+  { id: 'voz_activa', nombre: 'Voz Activa', emoji: '🎙️', descripcion: 'Entra a voz 1 vez', prioridad: 3 },
+  { id: 'fiel_voz', nombre: 'Fiel de Voz', emoji: '🎤', descripcion: 'Entra a voz 10 veces', prioridad: 5 },
+  { id: 'buho', nombre: 'Búho', emoji: '🌙', descripcion: 'Entra a voz después de las 00:00', prioridad: 6 },
+  { id: 'insomne', nombre: 'Insomne', emoji: '🔥', descripcion: 'Entra a voz 5 noches seguidas', prioridad: 7 },
+  { id: 'ayudante', nombre: 'Ayudante', emoji: '🤝', descripcion: 'Apúntate 10 veces a cualquier ping', prioridad: 5 },
+  { id: 'tanque_fiel', nombre: 'Tanque Fiel', emoji: '🛡️', descripcion: 'Apúntate 5 veces como Tanque', prioridad: 4 },
+  { id: 'sanador', nombre: 'Sanador', emoji: '💚', descripcion: 'Apúntate 5 veces como Healer', prioridad: 4 },
+  { id: 'dps', nombre: 'DPS', emoji: '⚔️', descripcion: 'Apúntate 10 veces como DPS', prioridad: 4 },
+  { id: 'asistencia_perfecta', nombre: 'Asistencia Perfecta', emoji: '🎯', descripcion: 'Apúntate 20 veces y nunca canceles', prioridad: 8 },
+  { id: 'leyenda_mazmorra', nombre: 'Leyenda de la Masmorra', emoji: '👑', descripcion: 'Consigue Tanque + Healer + DPS', prioridad: 9 },
+  { id: 'convocador', nombre: 'Convocador', emoji: '📢', descripcion: 'Crea tu primer ping', prioridad: 5 },
+  { id: 'lider_grupo', nombre: 'Líder de Grupo', emoji: '📣', descripcion: 'Crea 5 pings', prioridad: 6 },
+  { id: 'comandante', nombre: 'Comandante BTD', emoji: '🎖️', descripcion: 'Crea 10 pings', prioridad: 8 },
+  { id: 'ping_lleno', nombre: 'Ping Lleno', emoji: '🔥', descripcion: 'Llena un ping con 20 personas', prioridad: 9 },
+  { id: 'ping_perfecto', nombre: 'Ping Perfecto', emoji: '⭐', descripcion: 'Crea 3 pings sin que nadie cancele', prioridad: 7 },
+  { id: 'leyenda', nombre: 'Leyenda BTD', emoji: '👑', descripcion: 'Consigue 8 logros', prioridad: 10 },
+];
+for (const l of LOGROS) {
+  db.prepare('INSERT OR IGNORE INTO logros (id, nombre, emoji, descripcion, prioridad) VALUES (?,?,?,?,?)').run(l.id, l.nombre, l.emoji, l.descripcion, l.prioridad);
+}
 
+function sumarAccion(userId, campo, cantidad = 1) {
+  db.prepare('INSERT INTO stats_acciones (user_id) VALUES (?) ON CONFLICT(user_id) DO NOTHING').run(userId);
+  db.prepare(`UPDATE stats_acciones SET ${campo} = ${campo} + ? WHERE user_id=?`).run(cantidad, userId);
+  return db.prepare('SELECT * FROM stats_acciones WHERE user_id=?').get(userId);
+}
+
+async function revisarRolesExclusivos(guild, member, misIds) {
+  const tiene = (id) => misIds.includes(id);
+  const exclusivos = [
+    { nombre: '👑 Trinidad Perfecta', color: 0xFFD700, condicion: tiene('tanque_fiel') && tiene('sanador') && tiene('dps'), mensaje: '¡Desbloqueó la Trinidad Perfecta! Domina los 3 roles' },
+    { nombre: '🌙 Rey de la Noche', color: 0x9B59B6, condicion: tiene('buho') && tiene('insomne') && tiene('fiel_voz'), mensaje: '¡Es el Rey de la Noche! Nunca duerme' },
+    { nombre: '🎖️ Comandante Supremo', color: 0xE74C3C, condicion: tiene('convocador') && tiene('ping_perfecto') && tiene('ping_lleno'), mensaje: '¡Comandante Supremo! Sus pings siempre se llenan' },
+    { nombre: '💎 Diamante BTD', color: 0x00D4FF, condicion: misIds.length >= 10, mensaje: '¡Diamante BTD! 10 logros conseguidos' },
+    { nombre: '🏆 Leyenda Viviente', color: 0xFFAA00, condicion: misIds.length >= LOGROS.length, mensaje: '¡LEYENDA VIVIENTE! Tiene TODOS los logros' },
+  ];
+  for (const ex of exclusivos) {
+    if (!ex.condicion) continue;
+    try {
+      let rol = guild.roles.cache.find(r => r.name === ex.nombre);
+      if (!rol) rol = await guild.roles.create({ name: ex.nombre, color: ex.color, reason: 'Rol exclusivo', hoist: true });
+      if (!member.roles.cache.has(rol.id)) {
+        await member.roles.add(rol);
+        const cfg = db.prepare('SELECT * FROM avisos_config WHERE guild_id=?').get(guild.id);
+        if (cfg?.canal_id) {
+          const canal = guild.channels.cache.get(cfg.canal_id) || await guild.channels.fetch(cfg.canal_id).catch(()=>null);
+          if (canal) canal.send(`@everyone 🏆 **¡ROL EXCLUSIVO!** <@${member.id}> ${ex.mensaje} -> Rol: **${ex.nombre}**`);
+        }
+      }
+    } catch(e) {}
+  }
+}
+
+async function darLogro(guild, userId, username, logroId) {
+  if (!guild) return;
+  const ya = db.prepare('SELECT * FROM logros_usuario WHERE user_id=? AND logro_id=?').get(userId, logroId);
+  if (ya) return;
+  const logro = LOGROS.find(l => l.id === logroId);
+  if (!logro) return;
+  db.prepare('INSERT INTO logros_usuario (user_id, logro_id) VALUES (?,?)').run(userId, logroId);
+  try {
+    const member = await guild.members.fetch(userId);
+    const misIds = db.prepare('SELECT logro_id FROM logros_usuario WHERE user_id=?').all(userId).map(r => r.logro_id);
+    const misLogros = misIds.map(id => LOGROS.find(l => l.id === id)).filter(Boolean);
+    misLogros.sort((a,b) => a.prioridad - b.prioridad);
+    const emojisUnicos = [...new Set(misLogros.map(l => l.emoji))];
+    const emojisTexto = emojisUnicos.join('');
+
+    let nombreLimpio = (member.nickname || member.user.username)
+      .replace(/^\[.*?\] /, '')
+      .replace(/^\[Nv \d+ .*?\] /, '')
+      .replace(/\s+[🌱⚔️🛡️🔥👑📢📣🎖️🎙️🎤🌙💚💬🏓👍🤝🎯⭐💎🏆]+\s*$/, '')
+      .replace(/\s+\[.*?\]\s*$/, '')
+      .trim();
+    if (!nombreLimpio) nombreLimpio = member.user.username;
+
+    let nuevoApodo = `${nombreLimpio} ${emojisTexto}`;
+    if (nuevoApodo.length > 32) {
+      const top5 = misLogros.slice(-5).map(l => l.emoji).join('');
+      nuevoApodo = `${nombreLimpio} ${top5}`.slice(0, 32);
+    }
+    await member.setNickname(nuevoApodo).catch(()=>{});
+
+    let rol = guild.roles.cache.find(r => r.name === `${logro.emoji} ${logro.nombre}`);
+    if (!rol) rol = await guild.roles.create({ name: `${logro.emoji} ${logro.nombre}`, reason: 'Rol de logro' });
+    await member.roles.add(rol).catch(()=>{});
+
+    await revisarRolesExclusivos(guild, member, misIds);
+
+    const cfg = db.prepare('SELECT * FROM avisos_config WHERE guild_id=?').get(guild.id);
+    if (cfg?.canal_id) {
+      const canal = guild.channels.cache.get(cfg.canal_id) || await guild.channels.fetch(cfg.canal_id).catch(()=>null);
+      if (canal) canal.send(`@everyone 🎉 ¡<@${userId}> consiguió **${logro.emoji} ${logro.nombre}**! Ahora es **${nuevoApodo}**`);
+    }
+    if (misIds.length >= 8 && !misIds.includes('leyenda')) await darLogro(guild, userId, username, 'leyenda');
+  } catch(e){ console.log('Error darLogro:', e.message); }
+}
+
+// ================= VOZ SESIONES =================
+const sesiones = new Map();
 function getEstadoVoice(state){
   const v = state.voice || state;
   if(v.deaf || v.selfDeaf) return 'sordo';
   if(v.mute || v.selfMute) return 'mute';
   return 'activo';
 }
-
 function cerrarSesion(userId, username){
   const s = sesiones.get(userId);
   if(!s) return;
@@ -49,7 +186,7 @@ function cerrarSesion(userId, username){
   sesiones.delete(userId);
 }
 
-// ================= AVISOS @everyone =================
+// ================= AVISOS =================
 async function enviarAviso(guild, tipo, datos){
   try{
     const cfg = db.prepare('SELECT * FROM avisos_config WHERE guild_id=?').get(guild.id);
@@ -70,25 +207,126 @@ async function enviarAviso(guild, tipo, datos){
   }catch(e){}
 }
 
-// ================= MENSAJES / PINGS =================
-client.on('messageCreate', msg => {
-  if(msg.author.bot) return;
+// ================= ALBION PINGS =================
+async function procesarMensajeAlbionPings(msg) {
+  const texto = msg.content || '';
+  // A. CREADOR
+  for (const embed of msg.embeds || []) {
+    const desc = (embed.description || '') + '\n' + (embed.title || '');
+    const matchCreador = desc.match(/Creador:\s*(.+)/i);
+    if (matchCreador) {
+      const nombreCreador = matchCreador[1].trim().split('\n')[0].trim();
+      try {
+        const members = await msg.guild.members.fetch({ query: nombreCreador, limit: 5 });
+        const creador = members.find(m => m.user.username.toLowerCase() === nombreCreador.toLowerCase() || (m.nickname && m.nickname.toLowerCase().includes(nombreCreador.toLowerCase()))) || members.first();
+        if (creador && !creador.user.bot) {
+          db.prepare('INSERT OR IGNORE INTO pings_creados (mensaje_id, creador_id, creador_nombre) VALUES (?,?,?)').run(msg.id, creador.id, creador.user.username);
+          const stats = sumarAccion(creador.id, 'pings_creados', 1);
+          if (stats.pings_creados === 1) await darLogro(msg.guild, creador.id, creador.user.username, 'convocador');
+          if (stats.pings_creados === 5) await darLogro(msg.guild, creador.id, creador.user.username, 'lider_grupo');
+          if (stats.pings_creados === 10) await darLogro(msg.guild, creador.id, creador.user.username, 'comandante');
+        }
+      } catch(e) {}
+      break;
+    }
+  }
+  // B. PING LLENO 20 personas
+  for (const embed of msg.embeds || []) {
+    const desc = embed.description || '';
+    const anotados = (desc.match(/<@\d+>/g) || []).length;
+    if (anotados >= 20) {
+      const matchCreador = desc.match(/Creador:\s*(.+)/i);
+      if (matchCreador) {
+        const nombreCreador = matchCreador[1].trim().split('\n')[0].trim();
+        try {
+          const members = await msg.guild.members.fetch({ query: nombreCreador, limit: 5 });
+          const creador = members.first();
+          if (creador && !creador.user.bot) await darLogro(msg.guild, creador.id, creador.user.username, 'ping_lleno');
+        } catch(e){}
+      }
+    }
+  }
+  // C. ANOTARSE / CANCELAR
+  if (msg.mentions.users.size === 0) return;
+  const usuario = msg.mentions.users.first();
+  if (usuario.bot) return;
+  const textoLower = texto.toLowerCase();
+  if (textoLower.includes('canceló') || textoLower.includes('cancelo')) {
+    sumarAccion(usuario.id, 'cancelaciones', 1);
+    // Marcar ping con cancelación para Ping Perfecto
+    if (msg.channel.isThread && msg.channel.isThread()) {
+      db.prepare('UPDATE pings_creados SET cancelaciones = cancelaciones + 1 WHERE mensaje_id = ?').run(msg.channel.id);
+    }
+    return;
+  }
+  if (textoLower.includes('se apuntó') || textoLower.includes('se apunto')) {
+    const stats = sumarAccion(usuario.id, 'anotaciones', 1);
+    let tipoRol = 'otro';
+    if (textoLower.includes('tanque')) tipoRol = 'tanque';
+    else if (textoLower.includes('healer')) tipoRol = 'healer';
+    else if (textoLower.includes('dps')) tipoRol = 'dps';
+    if (tipoRol === 'tanque') {
+      const s = sumarAccion(usuario.id, 'anotaciones_tanque', 1);
+      if (s.anotaciones_tanque === 5) await darLogro(msg.guild, usuario.id, usuario.username, 'tanque_fiel');
+    }
+    if (tipoRol === 'healer') {
+      const s = sumarAccion(usuario.id, 'anotaciones_healer', 1);
+      if (s.anotaciones_healer === 5) await darLogro(msg.guild, usuario.id, usuario.username, 'sanador');
+    }
+    if (tipoRol === 'dps') {
+      const s = sumarAccion(usuario.id, 'anotaciones_dps', 1);
+      if (s.anotaciones_dps === 10) await darLogro(msg.guild, usuario.id, usuario.username, 'dps');
+    }
+    if (stats.anotaciones >= 10) await darLogro(msg.guild, usuario.id, usuario.username, 'ayudante');
+    const statsFull = db.prepare('SELECT * FROM stats_acciones WHERE user_id=?').get(usuario.id);
+    if (statsFull.anotaciones >= 20 && statsFull.cancelaciones === 0) await darLogro(msg.guild, usuario.id, usuario.username, 'asistencia_perfecta');
+    if (statsFull.anotaciones_tanque >= 5 && statsFull.anotaciones_healer >= 5 && statsFull.anotaciones_dps >= 10) await darLogro(msg.guild, usuario.id, usuario.username, 'leyenda_mazmorra');
+    // D. PING PERFECTO - 3 pings sin cancelaciones
+    const ping = db.prepare('SELECT * FROM pings_creados ORDER BY rowid DESC LIMIT 1').get();
+    if (ping) {
+      const total = db.prepare('SELECT COUNT(*) as c FROM pings_creados WHERE creador_id=?').get(ping.creador_id).c;
+      const conCancel = db.prepare('SELECT COUNT(*) as c FROM pings_creados WHERE creador_id=? AND cancelaciones > 0').get(ping.creador_id).c;
+      if ((total - conCancel) >= 3 && ping.ya_premiado === 0) {
+        await darLogro(msg.guild, ping.creador_id, ping.creador_nombre, 'ping_perfecto');
+        db.prepare('UPDATE pings_creados SET ya_premiado=1 WHERE creador_id=?').run(ping.creador_id);
+      }
+    }
+  }
+}
+
+// ================= EVENTOS =================
+client.on('messageCreate', async msg => {
+  if (msg.author.bot) {
+    const esAlbion = msg.author.username.toLowerCase().includes('albion');
+    if (esAlbion) await procesarMensajeAlbionPings(msg);
+    return;
+  }
   tocarActividad(msg.author.id, msg.author.username);
   add(msg.author.id, msg.author.username, 'mensajes', 1);
-  if(msg.mentions.users.size > 0){
+  const stats = sumarAccion(msg.author.id, 'mensajes', 1);
+  if (stats.mensajes === 1) await darLogro(msg.guild, msg.author.id, msg.author.username, 'primer_paso');
+  if (stats.mensajes === 50) await darLogro(msg.guild, msg.author.id, msg.author.username, 'conversador');
+  if (msg.mentions.users.size > 0) {
+    const s2 = sumarAccion(msg.author.id, 'pings_lanzados', msg.mentions.users.size);
+    if (s2.pings_lanzados >= 10) await darLogro(msg.guild, msg.author.id, msg.author.username, 'ping_master');
     add(msg.author.id, msg.author.username, 'pings_lanzados', msg.mentions.users.size);
-    msg.mentions.users.forEach(u => {
-      if(!u.bot) add(u.id, u.username, 'pings_recibidos', 1);
-    });
+    msg.mentions.users.forEach(u => { if(!u.bot) add(u.id, u.username, 'pings_recibidos', 1); });
   }
 });
 
-client.on('messageReactionAdd', (reaction, user) => {
-  if(user.bot) return;
-  tocarActividad(user.id, user.username);
+client.on('messageUpdate', async (oldMsg, newMsg) => {
+  if (newMsg.author?.bot && newMsg.author.username.toLowerCase().includes('albion')) {
+    await procesarMensajeAlbionPings(newMsg);
+  }
 });
 
-// ================= PRESENCIA / CONECTADO INACTIVO =================
+client.on('messageReactionAdd', async (reaction, user) => {
+  if(user.bot) return;
+  tocarActividad(user.id, user.username);
+  const stats = sumarAccion(user.id, 'reacciones', 1);
+  if (stats.reacciones === 20) await darLogro(reaction.message.guild, user.id, user.username, 'reactivo');
+});
+
 client.on('presenceUpdate', (oldPresence, newPresence) => {
   const userId = newPresence.userId;
   const username = newPresence.user?.username || newPresence.member?.user.username || 'desconocido';
@@ -100,42 +338,38 @@ client.on('presenceUpdate', (oldPresence, newPresence) => {
       const u = getUser(userId, username);
       const ultimaAct = new Date(u.last_activity).getTime();
       const estuvoInactivo = (Date.now() - ultimaAct) > 3600000;
-      if(estuvoInactivo && segundos > 5){
-        add(userId, username, 'tiempo_inactivo_seg', segundos);
-      }
-      if(segundos > 5){
-        add(userId, username, 'tiempo_conectado_seg', segundos);
-      }
+      if(estuvoInactivo && segundos > 5) add(userId, username, 'tiempo_inactivo_seg', segundos);
+      if(segundos > 5) add(userId, username, 'tiempo_conectado_seg', segundos);
       db.prepare('DELETE FROM presencia_sesiones WHERE user_id=?').run(userId);
     }
   } else {
-    if(!sesion){
-      db.prepare('INSERT OR REPLACE INTO presencia_sesiones (user_id, inicio, estado) VALUES (?,?,?)').run(userId, new Date().toISOString(), estado);
-    }
+    if(!sesion) db.prepare('INSERT OR REPLACE INTO presencia_sesiones (user_id, inicio, estado) VALUES (?,?,?)').run(userId, new Date().toISOString(), estado);
   }
 });
 
-// ================= VOZ STATE =================
-client.on('voiceStateUpdate', (oldState, newState) => {
+client.on('voiceStateUpdate', async (oldState, newState) => {
   const userId = newState.id;
   const member = newState.member || oldState.member;
   if(!member) return;
   tocarActividad(userId, member.user.username);
-  if(!newState.channelId){
-    cerrarSesion(userId, member.user.username);
-    return;
+  if (!oldState.channelId && newState.channelId) {
+    const stats = sumarAccion(userId, 'entradas_voz', 1);
+    await darLogro(newState.guild, userId, member.user.username, 'voz_activa');
+    if (stats.entradas_voz >= 10) await darLogro(newState.guild, userId, member.user.username, 'fiel_voz');
+    const hora = new Date().getHours();
+    if (hora >= 0 && hora < 5) {
+      const sNoche = sumarAccion(userId, 'entradas_voz_noche', 1);
+      await darLogro(newState.guild, userId, member.user.username, 'buho');
+      if (sNoche.entradas_voz_noche >= 5) await darLogro(newState.guild, userId, member.user.username, 'insomne');
+    }
   }
+  if(!newState.channelId){ cerrarSesion(userId, member.user.username); return; }
   const nuevoEstado = getEstadoVoice(newState);
   const sesion = sesiones.get(userId);
-  if(!sesion){
-    sesiones.set(userId, { inicio: Date.now(), estado: nuevoEstado });
-  } else if(sesion.estado !== nuevoEstado){
-    cerrarSesion(userId, member.user.username);
-    sesiones.set(userId, { inicio: Date.now(), estado: nuevoEstado });
-  }
+  if(!sesion){ sesiones.set(userId, { inicio: Date.now(), estado: nuevoEstado }); }
+  else if(sesion.estado !== nuevoEstado){ cerrarSesion(userId, member.user.username); sesiones.set(userId, { inicio: Date.now(), estado: nuevoEstado }); }
 });
 
-// ================= CAMBIO DE APODO =================
 client.on('guildMemberUpdate', async (oldMember, newMember) => {
   if(oldMember.nickname === newMember.nickname) return;
   enviarAviso(newMember.guild, 'apodo', {
@@ -146,7 +380,7 @@ client.on('guildMemberUpdate', async (oldMember, newMember) => {
   });
 });
 
-// ================= CREAR REGLAS CON MENÚ =================
+// ================= INTERACCIONES / PANEL =================
 const creandoRegla = new Map();
 
 client.on('interactionCreate', async interaction => {
@@ -154,8 +388,6 @@ client.on('interactionCreate', async interaction => {
     try{ tocarActividad(interaction.user.id, interaction.user.username); }catch(e){}
     try{ add(interaction.user.id, interaction.user.username, 'interacciones', 1); }catch(e){}
   }
-
-  // --- /panel - MENU CLICKEABLE ---
   if(interaction.isChatInputCommand() && interaction.commandName === 'panel'){
     const row1 = new ActionRowBuilder().addComponents(
       new ButtonBuilder().setCustomId('btn_tabla').setLabel('📊 Tabla').setStyle(ButtonStyle.Primary),
@@ -163,31 +395,31 @@ client.on('interactionCreate', async interaction => {
       new ButtonBuilder().setCustomId('btn_reglas').setLabel('📜 Ver Reglas').setStyle(ButtonStyle.Secondary),
     );
     const row2 = new ActionRowBuilder().addComponents(
+      new ButtonBuilder().setCustomId('btn_logros').setLabel('🏆 Mis Logros').setStyle(ButtonStyle.Success),
       new ButtonBuilder().setCustomId('btn_config_regla').setLabel('⚙️ Crear Regla').setStyle(ButtonStyle.Success),
       new ButtonBuilder().setCustomId('btn_config_avisos').setLabel('🔔 Configurar Avisos').setStyle(ButtonStyle.Success),
+    );
+    const row3 = new ActionRowBuilder().addComponents(
       new ButtonBuilder().setCustomId('btn_limpieza').setLabel('🧹 Limpieza').setStyle(ButtonStyle.Danger),
     );
-    await interaction.reply({ content: '**🎛️ Panel de Actividad**\nElige qué quieres hacer, no necesitas escribir comandos:', components: [row1, row2], ephemeral: true });
+    await interaction.reply({ content: '**🎛️ Panel de Actividad**\nElige qué quieres hacer:', components: [row1, row2, row3], ephemeral: true });
     return;
   }
-
-  // --- Botones del panel ---
   if(interaction.isButton()){
+    if(interaction.customId === 'btn_logros'){
+      const mis = db.prepare('SELECT logro_id FROM logros_usuario WHERE user_id=?').all(interaction.user.id).map(r=>r.logro_id);
+      let texto = `**🏆 Tus Logros: ${mis.length} / ${LOGROS.length}**\nApodo actual: **${interaction.member.nickname || interaction.user.username}**\n\n`;
+      for(const l of LOGROS) texto += `${mis.includes(l.id) ? '✅' : '⬜'} ${l.emoji} **${l.nombre}** - ${l.descripcion}\n`;
+      texto += `\n**🏆 ROLES EXCLUSIVOS:**\n👑 Trinidad Perfecta = Tanque + Healer + DPS\n🌙 Rey de la Noche = Búho + Insomne + Fiel de Voz\n🎖️ Comandante Supremo = Convocador + Ping Perfecto + Ping Lleno\n💎 Diamante BTD = 10 logros\n🏆 Leyenda Viviente = TODOS los logros`;
+      await interaction.reply({ content: texto, ephemeral: true });
+      return;
+    }
     if(interaction.customId === 'btn_tabla'){
       await interaction.deferReply({ ephemeral: true });
       const rows = db.prepare('SELECT * FROM usuarios ORDER BY mensajes DESC LIMIT 10').all();
-      for (const r of rows) {
-        const s = sesiones.get(r.user_id);
-        if (s) {
-          const seg = Math.floor((Date.now() - s.inicio) / 1000);
-          if (s.estado === 'activo') r.voz_activo_seg = (r.voz_activo_seg || 0) + seg;
-          if (s.estado === 'mute') r.voz_mute_seg = (r.voz_mute_seg || 0) + seg;
-          if (s.estado === 'sordo') r.voz_sordo_seg = (r.voz_sordo_seg || 0) + seg;
-        }
-      }
       const texto = rows.map((r,i)=> {
         const diasSinAct = r.last_activity ? Math.floor((Date.now() - new Date(r.last_activity).getTime()) / 86400000) : 999;
-        return `**${i+1}.** ${r.username} - 💬 ${r.mensajes} | 🏓 ${r.pings_lanzados} | 🎙️ ${((r.voz_activo_seg||0)/3600).toFixed(2)}h activo | 🔇 ${((r.voz_mute_seg||0)/3600).toFixed(2)}h mute | 👻 ${((r.tiempo_inactivo_seg||0)/3600).toFixed(2)}h | 😴 ${diasSinAct}d`;
+        return `**${i+1}.** ${r.username} - 💬 ${r.mensajes} | 🏓 ${r.pings_lanzados} | 🎙️ ${((r.voz_activo_seg||0)/3600).toFixed(2)}h | 😴 ${diasSinAct}d`;
       }).join('\n');
       await interaction.editReply({ embeds: [new EmbedBuilder().setTitle('📊 Tabla de Actividad').setDescription(texto || 'Sin datos aún').setColor(0x5865F2)] });
       return;
@@ -195,24 +427,15 @@ client.on('interactionCreate', async interaction => {
     if(interaction.customId === 'btn_perfil'){
       await interaction.deferReply({ ephemeral: true });
       const u = getUser(interaction.user.id, interaction.user.username);
-      const s = sesiones.get(interaction.user.id);
-      let activo = u.voz_activo_seg || 0;
-      let mute = u.voz_mute_seg || 0;
-      let sordo = u.voz_sordo_seg || 0;
-      if (s) {
-        const seg = Math.floor((Date.now() - s.inicio) / 1000);
-        if (s.estado === 'activo') activo += seg;
-        if (s.estado === 'mute') mute += seg;
-        if (s.estado === 'sordo') sordo += seg;
-      }
-      const diasSinAct = u.last_activity ? Math.floor((Date.now() - new Date(u.last_activity).getTime()) / 86400000) : 999;
-      await interaction.editReply(`**${u.username}**\n💬 Mensajes: ${u.mensajes}\n🏓 Pings lanzados: ${u.pings_lanzados} | Recibidos: ${u.pings_recibidos}\n🖱️ Interacciones: ${u.interacciones}\n🎙️ Voz Activo: ${(activo/3600).toFixed(2)}h\n🔇 Voz Mute: ${(mute/3600).toFixed(2)}h\n🔕 Voz Sordo: ${(sordo/3600).toFixed(2)}h\n👻 Conectado sin interactuar: ${((u.tiempo_inactivo_seg||0)/3600).toFixed(2)}h\n😴 Sin actividad hace: ${diasSinAct} días`);
+      const mis = db.prepare('SELECT logro_id FROM logros_usuario WHERE user_id=?').all(interaction.user.id).map(r=>r.logro_id);
+      const emojis = mis.map(id => LOGROS.find(l=>l.id===id)?.emoji).filter(Boolean).join('');
+      await interaction.editReply(`**${u.username} ${emojis}**\n💬 Mensajes: ${u.mensajes}\n🏓 Pings lanzados: ${u.pings_lanzados}\n🏆 Logros: ${mis.length}/${LOGROS.length}\n🎙️ Voz Activo: ${((u.voz_activo_seg||0)/3600).toFixed(2)}h`);
       return;
     }
     if(interaction.customId === 'btn_reglas'){
       const reglas = db.prepare('SELECT * FROM reglas WHERE guild_id=? AND activo=1').all(interaction.guild.id);
-      if(!reglas.length) return interaction.reply({ content: 'No hay reglas aún. Usa Crear Regla', ephemeral: true });
-      const texto = reglas.map(r => `**ID ${r.id}** - ${r.rol_origen_nombre} → ${r.rol_destino_nombre} | ${r.cantidad} ${r.condicion} en ${r.dias} días | Quitar: ${r.quitar_si_no_cumple ? 'Sí' : 'No'}`).join('\n');
+      if(!reglas.length) return interaction.reply({ content: 'No hay reglas aún.', ephemeral: true });
+      const texto = reglas.map(r => `**ID ${r.id}** - ${r.rol_origen_nombre} → ${r.rol_destino_nombre} | ${r.cantidad} ${r.condicion} en ${r.dias} días`).join('\n');
       await interaction.reply({ content: texto, ephemeral: true });
       return;
     }
@@ -222,9 +445,9 @@ client.on('interactionCreate', async interaction => {
       if(!rows.length) return interaction.reply({ content: `✅ Nadie lleva más de ${dias} días sin actividad.`, ephemeral: true });
       const texto = rows.map(r => {
         const d = Math.floor((Date.now() - new Date(r.last_activity).getTime())/86400000);
-        return `• ${r.username} - ${d} días sin actividad - 💬 ${r.mensajes} msgs - 👻 ${((r.tiempo_inactivo_seg||0)/3600).toFixed(1)}h conectado inactivo`;
+        return `• ${r.username} - ${d} días - 💬 ${r.mensajes} msgs`;
       }).join('\n');
-      await interaction.reply({ embeds: [new EmbedBuilder().setTitle(`🧹 Limpieza - Más de ${dias} días sin actividad`).setDescription(texto).setColor(0xED4245)], ephemeral: true });
+      await interaction.reply({ embeds: [new EmbedBuilder().setTitle(`🧹 Limpieza - Más de ${dias} días`).setDescription(texto).setColor(0xED4245)], ephemeral: true });
       return;
     }
     if(interaction.customId === 'btn_config_regla'){
@@ -234,59 +457,23 @@ client.on('interactionCreate', async interaction => {
       const row2 = new ActionRowBuilder().addComponents(new StringSelectMenuBuilder().setCustomId('regla_destino').setPlaceholder('2. Elige ROL DESTINO').addOptions(roles));
       const row3 = new ActionRowBuilder().addComponents(new StringSelectMenuBuilder().setCustomId('regla_condicion').setPlaceholder('3. Elige CONDICIÓN').addOptions([
         { label: '🎙️ Horas en Voz Activo', value: 'voz_activo' },
-        { label: '🔇 Horas en Voz Muteado', value: 'voz_mute' },
-        { label: '🔕 Horas en Voz Ensordecido', value: 'voz_sordo' },
         { label: '💬 Cantidad de Mensajes', value: 'mensajes' },
         { label: '🏓 Pings Lanzados', value: 'pings_lanzados' },
-        { label: '🏓 Pings Recibidos', value: 'pings_recibidos' },
-        { label: '🖱️ Interacciones', value: 'interacciones' },
-        { label: '😴 Días SIN actividad en el server', value: 'inactividad' },
-        { label: '👻 Horas conectado pero SIN interactuar', value: 'tiempo_inactivo' },
+        { label: '😴 Días SIN actividad', value: 'inactividad' },
       ]));
       creandoRegla.set(interaction.user.id, { guildId: interaction.guild.id });
-      await interaction.reply({ content: '⚙️ **Crear nueva regla** - Elige en orden:', components: [row1, row2, row3], ephemeral: true });
+      await interaction.reply({ content: '⚙️ **Crear nueva regla**', components: [row1, row2, row3], ephemeral: true });
       return;
     }
     if(interaction.customId === 'btn_config_avisos'){
       if(!interaction.memberPermissions.has('Administrator')) return interaction.reply({ content: '❌ Solo admins.', ephemeral: true });
       const canales = interaction.guild.channels.cache.filter(c => c.isTextBased()).map(c => ({ label: '#'+c.name.slice(0,95), value: c.id })).slice(0,25);
-      const row = new ActionRowBuilder().addComponents(new StringSelectMenuBuilder().setCustomId('aviso_canal').setPlaceholder('Elige en qué canal se avisa').addOptions(canales));
-      await interaction.reply({ content: '🔔 **¿En qué canal mando los avisos de @everyone?**', components: [row], ephemeral: true });
+      const row = new ActionRowBuilder().addComponents(new StringSelectMenuBuilder().setCustomId('aviso_canal').setPlaceholder('Elige canal de avisos').addOptions(canales));
+      await interaction.reply({ content: '🔔 **¿En qué canal mando los avisos?**', components: [row], ephemeral: true });
       return;
     }
     return;
   }
-
-  // --- /config-regla ---
-  if(interaction.isChatInputCommand() && interaction.commandName === 'config-regla'){
-    if(!interaction.memberPermissions.has('Administrator')) return interaction.reply({ content: '❌ Solo admins.', ephemeral: true });
-    const roles = interaction.guild.roles.cache.filter(r => !r.managed && r.name !== '@everyone').map(r => ({ label: r.name.slice(0,100), value: r.id })).slice(0,25);
-    const row1 = new ActionRowBuilder().addComponents(new StringSelectMenuBuilder().setCustomId('regla_origen').setPlaceholder('1. Elige ROL ORIGEN').addOptions(roles));
-    const row2 = new ActionRowBuilder().addComponents(new StringSelectMenuBuilder().setCustomId('regla_destino').setPlaceholder('2. Elige ROL DESTINO').addOptions(roles));
-    const row3 = new ActionRowBuilder().addComponents(new StringSelectMenuBuilder().setCustomId('regla_condicion').setPlaceholder('3. Elige CONDICIÓN').addOptions([
-      { label: '🎙️ Horas en Voz Activo', value: 'voz_activo' },
-      { label: '🔇 Horas en Voz Muteado', value: 'voz_mute' },
-      { label: '🔕 Horas en Voz Ensordecido', value: 'voz_sordo' },
-      { label: '💬 Cantidad de Mensajes', value: 'mensajes' },
-      { label: '🏓 Pings Lanzados', value: 'pings_lanzados' },
-      { label: '🏓 Pings Recibidos', value: 'pings_recibidos' },
-      { label: '🖱️ Interacciones', value: 'interacciones' },
-      { label: '😴 Días SIN actividad en el server', value: 'inactividad' },
-      { label: '👻 Horas conectado pero SIN interactuar', value: 'tiempo_inactivo' },
-    ]));
-    creandoRegla.set(interaction.user.id, { guildId: interaction.guild.id });
-    await interaction.reply({ content: '⚙️ **Crear nueva regla** - Elige en orden:', components: [row1, row2, row3], ephemeral: true });
-  }
-
-  // --- /config-avisos ---
-  if(interaction.isChatInputCommand() && interaction.commandName === 'config-avisos'){
-    if(!interaction.memberPermissions.has('Administrator')) return interaction.reply({ content: '❌ Solo admins.', ephemeral: true });
-    const canales = interaction.guild.channels.cache.filter(c => c.isTextBased()).map(c => ({ label: '#'+c.name.slice(0,95), value: c.id })).slice(0,25);
-    const row = new ActionRowBuilder().addComponents(new StringSelectMenuBuilder().setCustomId('aviso_canal').setPlaceholder('Elige en qué canal se avisa').addOptions(canales));
-    await interaction.reply({ content: '🔔 **¿En qué canal mando los avisos de @everyone?**', components: [row], ephemeral: true });
-  }
-
-  // --- Menús ---
   if(interaction.isStringSelectMenu()){
     if(interaction.customId === 'aviso_canal'){
       db.prepare('INSERT INTO avisos_config (guild_id, canal_id) VALUES (?,?) ON CONFLICT(guild_id) DO UPDATE SET canal_id=excluded.canal_id').run(interaction.guild.id, interaction.values[0]);
@@ -304,12 +491,12 @@ client.on('interactionCreate', async interaction => {
     if(interaction.customId === 'regla_origen'){
       const rol = interaction.guild.roles.cache.get(valor);
       data.rol_origen = valor; data.rol_origen_nombre = rol.name;
-      await interaction.reply({ content: `✅ Origen: **${rol.name}**\nAhora elige el Rol Destino.`, ephemeral: true });
+      await interaction.reply({ content: `✅ Origen: **${rol.name}**`, ephemeral: true });
     }
     if(interaction.customId === 'regla_destino'){
       const rol = interaction.guild.roles.cache.get(valor);
       data.rol_destino = valor; data.rol_destino_nombre = rol.name;
-      await interaction.reply({ content: `✅ Destino: **${rol.name}**\nAhora elige la Condición.`, ephemeral: true });
+      await interaction.reply({ content: `✅ Destino: **${rol.name}**`, ephemeral: true });
     }
     if(interaction.customId === 'regla_condicion'){
       data.condicion = valor;
@@ -325,74 +512,47 @@ client.on('interactionCreate', async interaction => {
       const quitar = valor === '1' ? 1 : 0;
       db.prepare('UPDATE reglas SET quitar_si_no_cumple=? WHERE id=?').run(quitar, data2.pendiente);
       creandoRegla.delete(interaction.user.id);
-      await interaction.reply({ content: `✅ **Regla creada!**\n**${data2.rol_origen_nombre}** → **${data2.rol_destino_nombre}**\nCondición: **${data2.condicion}** = ${data2.cantidad} en ${data2.dias} días\nQuitar si deja de cumplir: ${quitar ? 'Sí' : 'No'}`, ephemeral: true });
+      await interaction.reply({ content: `✅ **Regla creada!** ${data2.rol_origen_nombre} → ${data2.rol_destino_nombre}`, ephemeral: true });
     }
   }
-
-  // --- Modal ---
   if(interaction.isModalSubmit() && interaction.customId === 'aviso_modal'){
     const msgRol = interaction.fields.getTextInputValue('msg_rol');
     const msgApodo = interaction.fields.getTextInputValue('msg_apodo');
     db.prepare('UPDATE avisos_config SET mensaje_rol=?, mensaje_apodo=? WHERE guild_id=?').run(msgRol, msgApodo, interaction.guild.id);
-    await interaction.reply({ content: `✅ **Avisos guardados!**\n\n**Rol:** ${msgRol}\n**Apodo:** ${msgApodo}\n\nVariables: {usuario} {nombre} {rol_origen} {rol_destino} {apodo_viejo} {apodo_nuevo} + @everyone`, ephemeral: true });
+    await interaction.reply({ content: `✅ **Avisos guardados!**`, ephemeral: true });
     return;
   }
   if(interaction.isModalSubmit() && interaction.customId === 'regla_modal'){
     const data = creandoRegla.get(interaction.user.id);
     const cantidad = parseInt(interaction.fields.getTextInputValue('cantidad'));
     const dias = parseInt(interaction.fields.getTextInputValue('dias'));
-    if(!data?.rol_origen || !data?.rol_destino || !data?.condicion) return interaction.reply({ content: '❌ Te faltó elegir rol o condición. Vuelve a hacer /panel > Crear Regla', ephemeral: true });
+    if(!data?.rol_origen || !data?.rol_destino || !data?.condicion) return interaction.reply({ content: '❌ Te faltó elegir rol o condición.', ephemeral: true });
     const info = db.prepare('INSERT INTO reglas (guild_id, rol_origen_id, rol_origen_nombre, rol_destino_id, rol_destino_nombre, condicion, cantidad, dias) VALUES (?,?,?,?,?,?,?,?)').run(data.guildId, data.rol_origen, data.rol_origen_nombre, data.rol_destino, data.rol_destino_nombre, data.condicion, cantidad, dias);
-    data.pendiente = info.lastInsertRowid;
-    data.cantidad = cantidad; data.dias = dias;
+    data.pendiente = info.lastInsertRowid; data.cantidad = cantidad; data.dias = dias;
     creandoRegla.set(interaction.user.id, data);
     const rowQuitar = new ActionRowBuilder().addComponents(new StringSelectMenuBuilder().setCustomId('regla_quitar').setPlaceholder('¿Quitar rol si deja de cumplir?').addOptions([
-      { label: '✅ Sí, quitar y devolver al rol origen', value: '1' },
-      { label: '❌ No, que se quede con el rol', value: '0' },
+      { label: '✅ Sí, quitar y devolver', value: '1' },
+      { label: '❌ No, que se quede', value: '0' },
     ]));
     await interaction.reply({ content: 'Último paso: ¿Quitar rol si deja de cumplir?', components: [rowQuitar], ephemeral: true });
   }
-
-  // --- Comandos viejos ---
   if(interaction.isChatInputCommand()){
     if(interaction.commandName === 'tabla'){
       await interaction.deferReply();
       const rows = db.prepare('SELECT * FROM usuarios ORDER BY mensajes DESC LIMIT 10').all();
-      for (const r of rows) {
-        const s = sesiones.get(r.user_id);
-        if (s) {
-          const seg = Math.floor((Date.now() - s.inicio) / 1000);
-          if (s.estado === 'activo') r.voz_activo_seg = (r.voz_activo_seg || 0) + seg;
-          if (s.estado === 'mute') r.voz_mute_seg = (r.voz_mute_seg || 0) + seg;
-          if (s.estado === 'sordo') r.voz_sordo_seg = (r.voz_sordo_seg || 0) + seg;
-        }
-      }
-      const texto = rows.map((r,i)=> {
-        const diasSinAct = r.last_activity ? Math.floor((Date.now() - new Date(r.last_activity).getTime()) / 86400000) : 999;
-        return `**${i+1}.** ${r.username} - 💬 ${r.mensajes} | 🏓 ${r.pings_lanzados} | 🎙️ ${((r.voz_activo_seg||0)/3600).toFixed(2)}h activo | 🔇 ${((r.voz_mute_seg||0)/3600).toFixed(2)}h mute | 👻 Inactivo conectado: ${((r.tiempo_inactivo_seg||0)/3600).toFixed(2)}h | 😴 Sin actividad: ${diasSinAct}d`;
-      }).join('\n');
-      await interaction.editReply({ embeds: [new EmbedBuilder().setTitle('📊 Tabla de Actividad').setDescription(texto || 'Sin datos aún').setColor(0x5865F2)] });
+      const texto = rows.map((r,i)=> `**${i+1}.** ${r.username} - 💬 ${r.mensajes}`).join('\n');
+      await interaction.editReply({ embeds: [new EmbedBuilder().setTitle('📊 Tabla').setDescription(texto || 'Sin datos').setColor(0x5865F2)] });
     }
     if(interaction.commandName === 'perfil'){
       await interaction.deferReply();
       const u = getUser(interaction.user.id, interaction.user.username);
-      const s = sesiones.get(interaction.user.id);
-      let activo = u.voz_activo_seg || 0;
-      let mute = u.voz_mute_seg || 0;
-      let sordo = u.voz_sordo_seg || 0;
-      if (s) {
-        const seg = Math.floor((Date.now() - s.inicio) / 1000);
-        if (s.estado === 'activo') activo += seg;
-        if (s.estado === 'mute') mute += seg;
-        if (s.estado === 'sordo') sordo += seg;
-      }
-      const diasSinAct = u.last_activity ? Math.floor((Date.now() - new Date(u.last_activity).getTime()) / 86400000) : 999;
-      await interaction.editReply(`**${u.username}**\n💬 Mensajes: ${u.mensajes}\n🏓 Pings lanzados: ${u.pings_lanzados} | Recibidos: ${u.pings_recibidos}\n🖱️ Interacciones: ${u.interacciones}\n🎙️ Voz Activo: ${(activo/3600).toFixed(2)}h\n🔇 Voz Mute: ${(mute/3600).toFixed(2)}h\n🔕 Voz Sordo: ${(sordo/3600).toFixed(2)}h\n👻 Conectado sin interactuar: ${((u.tiempo_inactivo_seg||0)/3600).toFixed(2)}h\n😴 Sin actividad hace: ${diasSinAct} días`);
+      const mis = db.prepare('SELECT logro_id FROM logros_usuario WHERE user_id=?').all(interaction.user.id).map(r=>r.logro_id);
+      await interaction.editReply(`**${u.username}**\n💬 ${u.mensajes}\n🏆 Logros: ${mis.length}/${LOGROS.length}`);
     }
     if(interaction.commandName === 'ver-reglas'){
       const reglas = db.prepare('SELECT * FROM reglas WHERE guild_id=? AND activo=1').all(interaction.guild.id);
-      if(!reglas.length) return interaction.reply({ content: 'No hay reglas aún. Usa /panel > Crear Regla', ephemeral: true });
-      const texto = reglas.map(r => `**ID ${r.id}** - ${r.rol_origen_nombre} → ${r.rol_destino_nombre} | ${r.cantidad} ${r.condicion} en ${r.dias} días | Quitar: ${r.quitar_si_no_cumple ? 'Sí' : 'No'}`).join('\n');
+      if(!reglas.length) return interaction.reply({ content: 'No hay reglas aún.', ephemeral: true });
+      const texto = reglas.map(r => `**ID ${r.id}** - ${r.rol_origen_nombre} → ${r.rol_destino_nombre}`).join('\n');
       await interaction.reply({ content: texto, ephemeral: true });
     }
     if(interaction.commandName === 'borrar-regla'){
@@ -403,17 +563,14 @@ client.on('interactionCreate', async interaction => {
     if(interaction.commandName === 'limpieza'){
       const dias = interaction.options.getInteger('dias') || 14;
       const rows = db.prepare(`SELECT * FROM usuarios WHERE last_activity <= datetime('now', ?) ORDER BY last_activity ASC LIMIT 20`).all(`-${dias} days`);
-      if(!rows.length) return interaction.reply({ content: `✅ Nadie lleva más de ${dias} días sin actividad.`, ephemeral: true });
-      const texto = rows.map(r => {
-        const d = Math.floor((Date.now() - new Date(r.last_activity).getTime())/86400000);
-        return `• ${r.username} - ${d} días sin actividad - 💬 ${r.mensajes} msgs - 👻 ${((r.tiempo_inactivo_seg||0)/3600).toFixed(1)}h conectado inactivo`;
-      }).join('\n');
-      await interaction.reply({ embeds: [new EmbedBuilder().setTitle(`🧹 Limpieza - Más de ${dias} días sin actividad`).setDescription(texto).setColor(0xED4245)], ephemeral: true });
+      if(!rows.length) return interaction.reply({ content: `✅ Nadie lleva más de ${dias} días.`, ephemeral: true });
+      const texto = rows.map(r => `• ${r.username} - 💬 ${r.mensajes}`).join('\n');
+      await interaction.reply({ embeds: [new EmbedBuilder().setTitle(`🧹 Limpieza`).setDescription(texto).setColor(0xED4245)], ephemeral: true });
     }
   }
 });
 
-// ================= MOTOR DE REGLAS =================
+// ================= MOTOR REGLAS =================
 async function revisarRoles(){
   const reglas = db.prepare('SELECT * FROM reglas WHERE activo=1').all();
   for(const regla of reglas){
@@ -428,24 +585,10 @@ async function revisarRoles(){
         try{
           const member = await guild.members.fetch(u.user_id);
           if(member.roles.cache.has(rolOrigen.id) && !member.roles.cache.has(rolDestino.id)){
-            await member.roles.remove(rolOrigen);
-            await member.roles.add(rolDestino);
+            await member.roles.remove(rolOrigen); await member.roles.add(rolDestino);
             enviarAviso(guild, 'rol', { userId: member.id, username: member.user.username, rolOrigen: rolOrigen.name, rolDestino: rolDestino.name });
           }
         }catch(e){}
-      }
-      if(regla.quitar_si_no_cumple === 1){
-        const activos = db.prepare(`SELECT user_id FROM usuarios WHERE last_activity > datetime('now', ?)`).all(`-${regla.cantidad} days`);
-        for(const u of activos){
-          try{
-            const member = await guild.members.fetch(u.user_id);
-            if(member.roles.cache.has(rolDestino.id)){
-              await member.roles.remove(rolDestino);
-              await member.roles.add(rolOrigen);
-              enviarAviso(guild, 'rol', { userId: member.id, username: member.user.username, rolOrigen: rolDestino.name, rolDestino: rolOrigen.name });
-            }
-          }catch(e){}
-        }
       }
       continue;
     }
@@ -453,8 +596,6 @@ async function revisarRoles(){
     if(regla.condicion.startsWith('voz_')){
       const tipo = regla.condicion === 'voz_activo' ? 'activo' : regla.condicion === 'voz_mute' ? 'mute' : 'sordo';
       cumplen = db.prepare(`SELECT user_id FROM voz_logs WHERE tipo=? AND fecha >= datetime('now', ?) GROUP BY user_id HAVING SUM(segundos) >= ?`).all(tipo, `-${regla.dias} days`, regla.cantidad * 3600).map(r=>r.user_id);
-    } else if(regla.condicion === 'tiempo_inactivo'){
-      cumplen = db.prepare(`SELECT user_id FROM usuarios WHERE tiempo_inactivo_seg >= ?`).all(regla.cantidad * 3600).map(r=>r.user_id);
     } else {
       cumplen = db.prepare(`SELECT user_id FROM usuarios WHERE ${regla.condicion} >= ?`).all(regla.cantidad).map(r=>r.user_id);
     }
@@ -462,21 +603,8 @@ async function revisarRoles(){
       try{
         const member = await guild.members.fetch(userId);
         if(member.roles.cache.has(rolOrigen.id) && !member.roles.cache.has(rolDestino.id)){
-          await member.roles.remove(rolOrigen);
-          await member.roles.add(rolDestino);
+          await member.roles.remove(rolOrigen); await member.roles.add(rolDestino);
           enviarAviso(guild, 'rol', { userId: member.id, username: member.user.username, rolOrigen: rolOrigen.name, rolDestino: rolDestino.name });
-        }
-      }catch(e){}
-    }
-    if(regla.quitar_si_no_cumple === 1){
-      try{
-        const miembrosConDestino = guild.members.cache.filter(m => m.roles.cache.has(rolDestino.id));
-        for(const [, member] of miembrosConDestino){
-          if(!cumplen.includes(member.id)){
-            await member.roles.remove(rolDestino);
-            await member.roles.add(rolOrigen);
-            enviarAviso(guild, 'rol', { userId: member.id, username: member.user.username, rolOrigen: rolDestino.name, rolDestino: rolOrigen.name });
-          }
         }
       }catch(e){}
     }
@@ -484,7 +612,7 @@ async function revisarRoles(){
 }
 cron.schedule('0 * * * *', revisarRoles);
 
-// ================= READY - CORREGIDO PARA QUE /panel SALGA AL TIRO =================
+// ================= READY =================
 client.once('ready', async () => {
   console.log(`✅ Conectado como ${client.user.tag}`);
   for (const guild of client.guilds.cache.values()) {
@@ -495,7 +623,6 @@ client.once('ready', async () => {
           if (member.user.bot) continue;
           const estado = getEstadoVoice(member);
           sesiones.set(member.id, { inicio: Date.now(), estado });
-          console.log(`Recuperado en voz: ${member.user.username} - ${estado}`);
         }
       }
     }
@@ -508,24 +635,14 @@ client.once('ready', async () => {
     new SlashCommandBuilder().setName('config-avisos').setDescription('Configurar mensajes de @everyone (Admin)'),
     new SlashCommandBuilder().setName('ver-reglas').setDescription('Ver reglas activas'),
     new SlashCommandBuilder().setName('borrar-regla').setDescription('Borrar una regla').addIntegerOption(o=>o.setName('id').setDescription('ID de la regla').setRequired(true)),
-    new SlashCommandBuilder().setName('limpieza').setDescription('Ver usuarios sin actividad').addIntegerOption(o=>o.setName('dias').setDescription('Días sin actividad, ej: 14').setRequired(false)),
+    new SlashCommandBuilder().setName('limpieza').setDescription('Ver usuarios sin actividad').addIntegerOption(o=>o.setName('dias').setDescription('Días sin actividad').setRequired(false)),
   ].map(c=>c.toJSON());
-
-  // CAMBIO CLAVE: comandos por servidor = aparecen en segundos, no en 1 hora
   const rest = new REST({version:'10'}).setToken(process.env.DISCORD_TOKEN);
   for (const guild of client.guilds.cache.values()) {
-    try {
-      await rest.put(Routes.applicationGuildCommands(client.user.id, guild.id), {body: cmds});
-      console.log(`✅ Comandos en ${guild.name}`);
-    } catch(e){ console.log('Error comandos en '+guild.name, e.message) }
+    try { await rest.put(Routes.applicationGuildCommands(client.user.id, guild.id), {body: cmds}); console.log(`✅ Comandos en ${guild.name}`); } catch(e){ console.log('Error comandos en '+guild.name, e.message) }
   }
-  console.log('✅ Comandos registrados');
 });
 
 const http = require('http');
-http.createServer((req, res) => {
-  res.writeHead(200);
-  res.end('Bot de actividad online');
-}).listen(process.env.PORT || 3000);
-
+http.createServer((req, res) => { res.writeHead(200); res.end('Bot de actividad online'); }).listen(process.env.PORT || 3000);
 client.login(process.env.DISCORD_TOKEN);
