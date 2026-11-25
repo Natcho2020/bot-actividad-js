@@ -153,7 +153,7 @@ async function revisarMuertos() {
       if (!rolMuerto) {
         rolMuerto = await guild.roles.create({
           name: 'Muerto',
-          color: 0x2B2D31, // Gris oscuro
+          color: 0x2B2D31,
           reason: 'Rol para inactivos 7 días',
           hoist: true,
           mentionable: false,
@@ -170,7 +170,6 @@ async function revisarMuertos() {
             await member.roles.add(rolMuerto);
             const dias = Math.floor((Date.now() - new Date(u.last_activity).getTime()) / 86400000);
             console.log(`💀 ${member.user.username} ahora es Muerto - ${dias} días sin actividad`);
-            // 1 MENSAJE POR CADA MUERTO CON @everyone
             const canal = await getCanalAvisos(guild);
             if (canal) {
               await canal.send({
@@ -792,9 +791,17 @@ cron.schedule('*/5 * * * *', async () => {
   }
 });
 
-// ================= READY =================
+// ================= READY - CORRECCIÓN DUPLICADOS =================
 client.once('ready', async () => {
   console.log(`✅ Conectado como ${client.user.tag}`);
+
+  // CORRECCIÓN: Borrar comandos globales viejos que hacen que /tabla aparezca 2 veces
+  const rest = new REST({version:'10'}).setToken(process.env.DISCORD_TOKEN);
+  try {
+    await rest.put(Routes.applicationCommands(client.user.id), { body: [] });
+    console.log('🧹 Comandos globales borrados - ya no habrá duplicados');
+  } catch(e){ console.log('Error limpiando globales:', e.message); }
+
   for (const guild of client.guilds.cache.values()) {
     try { await guild.members.fetch(); } catch(e){}
     for (const channel of guild.channels.cache.values()) {
@@ -817,9 +824,8 @@ client.once('ready', async () => {
     new SlashCommandBuilder().setName('borrar-regla').setDescription('Borrar una regla').addIntegerOption(o=>o.setName('id').setDescription('ID de la regla').setRequired(true)),
     new SlashCommandBuilder().setName('limpieza').setDescription('Ver usuarios sin actividad').addIntegerOption(o=>o.setName('dias').setDescription('Días sin actividad').setRequired(false)),
   ].map(c=>c.toJSON());
-  const rest = new REST({version:'10'}).setToken(process.env.DISCORD_TOKEN);
   for (const guild of client.guilds.cache.values()) {
-    try { await rest.put(Routes.applicationGuildCommands(client.user.id, guild.id), {body: cmds}); console.log(`✅ Comandos en ${guild.name}`); } catch(e){ console.log('Error comandos en '+guild.name, e.message) }
+    try { await rest.put(Routes.applicationGuildCommands(client.user.id, guild.id), {body: cmds}); console.log(`✅ Comandos en ${guild.name} - solo 1 vez`); } catch(e){ console.log('Error comandos en '+guild.name, e.message) }
   }
 });
 
