@@ -347,7 +347,7 @@ async function procesarMensajeAlbionPings(msg) {
           const stats = sumarAccion(creador.id, 'pings_creados', 1);
           if (stats.pings_creados === 1) await darLogro(msg.guild, creador.id, creador.user.username, 'convocador');
           if (stats.pings_creados === 5) await darLogro(msg.guild, creador.id, creador.user.username, 'lider_grupo');
-          if (stats.pings_creados === 10) await darLogro(msg.guild, creador.id, creador.user.username, 'comandante');
+          if (stats.pings_creados === 10) await darLogro(msg.guild, creador.id, creador.username, 'comandante');
         }
       } catch(e) {}
       break;
@@ -573,8 +573,14 @@ client.on('interactionCreate', async interaction => {
       await interaction.deferReply({ ephemeral: true });
       const rows = db.prepare('SELECT * FROM usuarios ORDER BY mensajes DESC LIMIT 10').all();
       const texto = rows.map((r,i)=> {
+        let vozSeg = r.voz_activo_seg || 0;
+        // Solo sumar voz en vivo si está en ACTIVO, no sordo ni mute
+        const sesion = sesiones.get(r.user_id);
+        if (sesion && sesion.estado === 'activo') {
+          vozSeg += Math.floor((Date.now() - sesion.inicio) / 1000);
+        }
         const diasSinAct = r.last_activity ? Math.floor((Date.now() - new Date(r.last_activity).getTime()) / 86400000) : 999;
-        return `**${i+1}.** ${r.username} - 💬 ${r.mensajes} | 🏓 ${r.pings_lanzados} | 🎙️ ${((r.voz_activo_seg||0)/3600).toFixed(2)}h | 😴 ${diasSinAct}d`;
+        return `**${i+1}.** ${r.username} - 💬 ${r.mensajes} | 🏓 ${r.pings_lanzados} | 🎙️ ${(vozSeg/3600).toFixed(2)}h | 😴 ${diasSinAct}d`;
       }).join('\n');
       await interaction.editReply({ embeds: [new EmbedBuilder().setTitle('📊 Tabla de Actividad').setDescription(texto || 'Sin datos aún').setColor(0x5865F2)] });
       return;
@@ -695,12 +701,6 @@ client.on('interactionCreate', async interaction => {
     await interaction.reply({ content: 'Último paso: ¿Quitar rol si deja de cumplir?', components: [rowQuitar], ephemeral: true });
   }
   if(interaction.isChatInputCommand()){
-    if(interaction.commandName === 'tabla'){
-      await interaction.deferReply();
-      const rows = db.prepare('SELECT * FROM usuarios ORDER BY mensajes DESC LIMIT 10').all();
-      const texto = rows.map((r,i)=> `**${i+1}.** ${r.username} - 💬 ${r.mensajes}`).join('\n');
-      await interaction.editReply({ embeds: [new EmbedBuilder().setTitle('📊 Tabla').setDescription(texto || 'Sin datos').setColor(0x5865F2)] });
-    }
     if(interaction.commandName === 'perfil'){
       await interaction.deferReply();
       const u = getUser(interaction.user.id, interaction.user.username);
@@ -816,7 +816,6 @@ client.once('ready', async () => {
   }
   const cmds = [
     new SlashCommandBuilder().setName('panel').setDescription('Abrir menú clickeable del bot'),
-    new SlashCommandBuilder().setName('tabla').setDescription('Ver tabla de actividad'),
     new SlashCommandBuilder().setName('perfil').setDescription('Ver tu perfil'),
     new SlashCommandBuilder().setName('config-regla').setDescription('Crear regla de rol con menús (Admin)'),
     new SlashCommandBuilder().setName('config-avisos').setDescription('Configurar mensajes de @everyone (Admin)'),
