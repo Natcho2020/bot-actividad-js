@@ -133,17 +133,80 @@ function cerrarSesion(userId, username){
   sesiones.delete(userId);
 }
 
-// ================= CANAL DE AVISOS - SIN REVELAR CÓMO =================
+// ================= CANAL DE AVISOS =================
 async function getCanalAvisos(guild) {
   const cfg = db.prepare('SELECT * FROM avisos_config WHERE guild_id=?').get(guild.id);
   if (cfg?.canal_id) {
     const c = guild.channels.cache.get(cfg.canal_id) || await guild.channels.fetch(cfg.canal_id).catch(()=>null);
     if (c) return c;
   }
-  // Si no hay canal configurado, usa el canal general / system
   if (guild.systemChannel) return guild.systemChannel;
   const general = guild.channels.cache.find(c => c.isTextBased && c.isTextBased() && (c.name === 'general' || c.name === 'chat-general' || c.name === 'chat'));
   return general || null;
+}
+
+// ================= ROL MUERTO - 7 DÍAS SIN ACTIVIDAD =================
+async function revisarMuertos() {
+  for (const guild of client.guilds.cache.values()) {
+    try {
+      let rolMuerto = guild.roles.cache.find(r => r.name === 'Muerto');
+      if (!rolMuerto) {
+        rolMuerto = await guild.roles.create({
+          name: 'Muerto',
+          color: 0x2B2D31, // Gris oscuro
+          reason: 'Rol para inactivos 7 días',
+          hoist: true,
+          mentionable: false,
+        });
+        console.log(`Rol Muerto creado en ${guild.name}`);
+      }
+      const muertos = db.prepare(`SELECT * FROM usuarios WHERE last_activity <= datetime('now', '-7 days')`).all();
+      for (const u of muertos) {
+        try {
+          const member = await guild.members.fetch(u.user_id).catch(()=>null);
+          if (!member || member.user.bot) continue;
+          if (member.permissions.has('Administrator')) continue;
+          if (!member.roles.cache.has(rolMuerto.id)) {
+            await member.roles.add(rolMuerto);
+            const dias = Math.floor((Date.now() - new Date(u.last_activity).getTime()) / 86400000);
+            console.log(`💀 ${member.user.username} ahora es Muerto - ${dias} días sin actividad`);
+            // 1 MENSAJE POR CADA MUERTO CON @everyone
+            const canal = await getCanalAvisos(guild);
+            if (canal) {
+              await canal.send({
+                content: `@everyone 💀 **${member.user.username}** se convirtió en **Muerto**... lleva **${dias} días** sin aparecer en el Discord. ¿Alguien lo extraña?`,
+                allowedMentions: { parse: ['everyone', 'users'] }
+              }).catch(()=>{});
+            }
+          }
+        } catch(e){}
+      }
+      const vivos = db.prepare(`SELECT * FROM usuarios WHERE last_activity > datetime('now', '-7 days')`).all();
+      for (const u of vivos) {
+        try {
+          const member = await guild.members.fetch(u.user_id).catch(()=>null);
+          if (!member || member.user.bot) continue;
+          if (member.roles.cache.has(rolMuerto.id)) {
+            await member.roles.remove(rolMuerto);
+            console.log(`✅ ${member.user.username} revivió - se le quitó Muerto`);
+          }
+        } catch(e){}
+      }
+    } catch(e){ console.log('Error revisarMuertos:', e.message); }
+  }
+}
+
+async function revivirSiEsMuerto(guild, userId) {
+  try {
+    if (!guild) return;
+    const member = await guild.members.fetch(userId).catch(()=>null);
+    if (!member) return;
+    const rolMuerto = guild.roles.cache.find(r => r.name === 'Muerto');
+    if (rolMuerto && member.roles.cache.has(rolMuerto.id)) {
+      await member.roles.remove(rolMuerto);
+      console.log(`✅ ${member.user.username} revivió hablando`);
+    }
+  } catch(e){}
 }
 
 // ================= ROLES ÚNICOS - SOLO 5 =================
@@ -152,7 +215,6 @@ async function revisarRolesUnicos(guild, member) {
     const u = getUser(member.id, member.user.username);
     const stats = db.prepare('SELECT * FROM stats_acciones WHERE user_id=?').get(member.id) || {};
     const misLogros = db.prepare('SELECT COUNT(*) as c FROM logros_usuario WHERE user_id=?').get(member.id).c;
-
     let segundosHoy = 0;
     try {
       const row = db.prepare(`
@@ -166,7 +228,6 @@ async function revisarRolesUnicos(guild, member) {
     if (sesionActual && sesionActual.estado === 'activo') {
       segundosHoy += Math.floor((Date.now() - sesionActual.inicio) / 1000);
     }
-
     const rolesUnicos = [
       { nombre: 'Miembro Activo', color: 0xFEE75C, condicion: (u.voz_activo_seg || 0) >= 3600 },
       { nombre: 'Veterano de Voz', color: 0xE67E22, condicion: segundosHoy >= 36000 },
@@ -174,7 +235,6 @@ async function revisarRolesUnicos(guild, member) {
       { nombre: 'Comandante', color: 0xE74C3C, condicion: (stats.pings_creados || 0) >= 10 },
       { nombre: 'Leyenda BTD', color: 0xFFD700, condicion: misLogros >= 15 },
     ];
-
     for (const ru of rolesUnicos) {
       if (!ru.condicion) continue;
       let rol = guild.roles.cache.find(r => r.name === ru.nombre);
@@ -185,7 +245,6 @@ async function revisarRolesUnicos(guild, member) {
       if (!member.roles.cache.has(rol.id)) {
         await member.roles.add(rol);
         console.log(`${member.user.username} consiguió rol único: ${ru.nombre}`);
-        // AVISO SIN REVELAR CÓMO SE CONSIGUIÓ
         const canal = await getCanalAvisos(guild);
         if (canal) {
           await canal.send(`🎉 ¡<@${member.id}> consiguió el rol único **${ru.nombre}**!`).catch(()=>{});
@@ -223,7 +282,6 @@ async function darLogro(guild, userId, username, logroId) {
     const member = await guild.members.fetch(userId);
     const misIds = db.prepare('SELECT logro_id FROM logros_usuario WHERE user_id=?').all(userId).map(r => r.logro_id);
     const misLogros = misIds.map(id => LOGROS.find(l => l.id === id)).filter(Boolean);
-    // JERARQUÍA: solo los 3 más difíciles
     misLogros.sort((a,b) => b.prioridad - a.prioridad);
     const vistos = new Set();
     const top = [];
@@ -231,10 +289,9 @@ async function darLogro(guild, userId, username, logroId) {
       if (vistos.has(l.emoji)) continue;
       vistos.add(l.emoji);
       top.push(l);
-      if (top.length >= 3) break; // SOLO 3 ICONOS
+      if (top.length >= 3) break;
     }
     const emojisTexto = top.map(l => l.emoji).join('');
-
     let nombreLimpio = (member.nickname || member.user.username)
       .replace(/^\[.*?\] /, '')
       .replace(/^\[Nv \d+ .*?\] /, '')
@@ -242,14 +299,9 @@ async function darLogro(guild, userId, username, logroId) {
       .replace(/\s+\[.*?\]\s*$/, '')
       .trim();
     if (!nombreLimpio) nombreLimpio = member.user.username;
-
     let nuevoApodo = `${nombreLimpio} ${emojisTexto}`;
     await member.setNickname(nuevoApodo).catch(()=>{});
-
     await revisarRolesUnicos(guild, member);
-
-    // AVISO EN CHAT GENERAL - SIN REVELAR CÓMO SE CONSIGUIÓ
-    // Solo dice nombre + emoji, NUNCA la descripción
     const canal = await getCanalAvisos(guild);
     if (canal) {
       await canal.send(`🎉 ¡<@${userId}> consiguió el logro **${logro.emoji} ${logro.nombre}**! Ahora es **${nuevoApodo}**`).catch(()=>{});
@@ -378,6 +430,7 @@ client.on('messageCreate', async msg => {
     if (dias >= 7) await darLogro(msg.guild, msg.author.id, msg.author.username, 'fantasma');
   }
   tocarActividad(msg.author.id, msg.author.username);
+  await revivirSiEsMuerto(msg.guild, msg.author.id);
   add(msg.author.id, msg.author.username, 'mensajes', 1);
   const stats = sumarAccion(msg.author.id, 'mensajes', 1);
   await revisarRacha(msg.guild, msg.author.id, msg.author.username);
@@ -408,6 +461,7 @@ client.on('messageUpdate', async (oldMsg, newMsg) => {
 client.on('messageReactionAdd', async (reaction, user) => {
   if(user.bot) return;
   tocarActividad(user.id, user.username);
+  await revivirSiEsMuerto(reaction.message.guild, user.id);
   const stats = sumarAccion(user.id, 'reacciones', 1);
   if (stats.reacciones === 20) await darLogro(reaction.message.guild, user.id, user.username, 'reactivo');
   if (stats.reacciones === 50) await darLogro(reaction.message.guild, user.id, user.username, 'cazador_reacciones');
@@ -438,6 +492,7 @@ client.on('voiceStateUpdate', async (oldState, newState) => {
   const member = newState.member || oldState.member;
   if(!member) return;
   tocarActividad(userId, member.user.username);
+  await revivirSiEsMuerto(newState.guild, userId);
   if (!oldState.channelId && newState.channelId) {
     const stats = sumarAccion(userId, 'entradas_voz', 1);
     await darLogro(newState.guild, userId, member.user.username, 'voz_activa');
@@ -506,13 +561,12 @@ client.on('interactionCreate', async interaction => {
     if(interaction.customId === 'btn_logros'){
       const mis = db.prepare('SELECT logro_id FROM logros_usuario WHERE user_id=?').all(interaction.user.id).map(r=>r.logro_id);
       let texto = `**🏆 Tus Logros: ${mis.length} / ${LOGROS.length}**\nApodo actual: **${interaction.member.nickname || interaction.user.username}**\n\n`;
-      // Ordenado por dificultad, sin revelar cómo se consigue el que no tienes
       const ordenados = [...LOGROS].sort((a,b) => b.prioridad - a.prioridad);
       for(const l of ordenados) {
         if (mis.includes(l.id)) texto += `✅ ${l.emoji} **${l.nombre}**\n`;
         else texto += `⬜ ${l.emoji} **${l.nombre}** - ???\n`;
       }
-      texto += `\n**ROLES ÚNICOS:**\n🟡 Miembro Activo\n🟠 Veterano de Voz\n🟣 Guardián de la Noche\n🔴 Comandante\n👑 Leyenda BTD`;
+      texto += `\n**ROLES ÚNICOS:**\n🟡 Miembro Activo\n🟠 Veterano de Voz\n🟣 Guardián de la Noche\n🔴 Comandante\n👑 Leyenda BTD\n💀 Muerto`;
       await interaction.reply({ content: texto, ephemeral: true });
       return;
     }
@@ -533,8 +587,8 @@ client.on('interactionCreate', async interaction => {
       const emojis = mis.map(id => LOGROS.find(l=>l.id===id)?.emoji).filter(Boolean).join('');
       const hoyRow = db.prepare(`SELECT SUM(segundos) as total FROM voz_logs WHERE user_id=? AND tipo='activo' AND date(fecha,'localtime')=date('now','localtime')`).get(interaction.user.id);
       const hoyHoras = ((hoyRow?.total || 0)/3600).toFixed(2);
-      const rolesUnicos = interaction.member.roles.cache.filter(r => ['Miembro Activo','Veterano de Voz','Guardián de la Noche','Comandante','Leyenda BTD'].includes(r.name)).map(r=>r.name).join(', ') || 'Ninguno aún';
-      await interaction.editReply(`**${u.username} ${emojis}**\n💬 Mensajes: ${u.mensajes}\n🏓 Pings lanzados: ${u.pings_lanzados}\n🏆 Logros: ${mis.length}/${LOGROS.length}\n🎙️ Voz Total: ${((u.voz_activo_seg||0)/3600).toFixed(2)}h\n🎙️ Voz Hoy: ${hoyHoras}h / 10h para Veterano\n👑 Roles únicos: ${rolesUnicos}`);
+      const rolesUnicos = interaction.member.roles.cache.filter(r => ['Miembro Activo','Veterano de Voz','Guardián de la Noche','Comandante','Leyenda BTD','Muerto'].includes(r.name)).map(r=>r.name).join(', ') || 'Ninguno aún';
+      await interaction.editReply(`**${u.username} ${emojis}**\n💬 Mensajes: ${u.mensajes}\n🏓 Pings lanzados: ${u.pings_lanzados}\n🏆 Logros: ${mis.length}/${LOGROS.length}\n🎙️ Voz Total: ${((u.voz_activo_seg||0)/3600).toFixed(2)}h\n🎙️ Voz Hoy: ${hoyHoras}h / 10h para Veterano\n👑 Roles: ${rolesUnicos}`);
       return;
     }
     if(interaction.customId === 'btn_reglas'){
@@ -716,6 +770,8 @@ async function revisarRoles(){
   }
 }
 cron.schedule('0 * * * *', revisarRoles);
+cron.schedule('0 * * * *', revisarMuertos);
+setTimeout(revisarMuertos, 10000);
 cron.schedule('0 * * * *', async () => {
   for (const guild of client.guilds.cache.values()) {
     for (const [, member] of guild.members.cache) {
