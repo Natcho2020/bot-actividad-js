@@ -62,7 +62,7 @@ const client = new Client({
   ]
 });
 
-// ================= LOGROS =================
+// ================= LOGROS - SOLO ICONOS =================
 const LOGROS = [
   { id: 'primer_paso', nombre: 'Primer Paso', emoji: '👋', descripcion: 'Manda tu primer mensaje', prioridad: 1 },
   { id: 'conversador', nombre: 'Conversador', emoji: '💬', descripcion: '50 mensajes', prioridad: 2 },
@@ -95,30 +95,95 @@ function sumarAccion(userId, campo, cantidad = 1) {
   return db.prepare('SELECT * FROM stats_acciones WHERE user_id=?').get(userId);
 }
 
-async function revisarRolesExclusivos(guild, member, misIds) {
-  const tiene = (id) => misIds.includes(id);
-  const exclusivos = [
-    { nombre: '👑 Trinidad Perfecta', color: 0xFFD700, condicion: tiene('tanque_fiel') && tiene('sanador') && tiene('dps'), mensaje: '¡Desbloqueó la Trinidad Perfecta! Domina los 3 roles' },
-    { nombre: '🌙 Rey de la Noche', color: 0x9B59B6, condicion: tiene('buho') && tiene('insomne') && tiene('fiel_voz'), mensaje: '¡Es el Rey de la Noche! Nunca duerme' },
-    { nombre: '🎖️ Comandante Supremo', color: 0xE74C3C, condicion: tiene('convocador') && tiene('ping_perfecto') && tiene('ping_lleno'), mensaje: '¡Comandante Supremo! Sus pings siempre se llenan' },
-    { nombre: '💎 Diamante BTD', color: 0x00D4FF, condicion: misIds.length >= 10, mensaje: '¡Diamante BTD! 10 logros conseguidos' },
-    { nombre: '🏆 Leyenda Viviente', color: 0xFFAA00, condicion: misIds.length >= LOGROS.length, mensaje: '¡LEYENDA VIVIENTE! Tiene TODOS los logros' },
-  ];
-  for (const ex of exclusivos) {
-    if (!ex.condicion) continue;
+// ================= VOZ SESIONES (debe ir antes de roles únicos) =================
+const sesiones = new Map();
+function getEstadoVoice(state){
+  const v = state.voice || state;
+  if(v.deaf || v.selfDeaf) return 'sordo';
+  if(v.mute || v.selfMute) return 'mute';
+  return 'activo';
+}
+function cerrarSesion(userId, username){
+  const s = sesiones.get(userId);
+  if(!s) return;
+  const segundos = Math.floor((Date.now() - s.inicio)/1000);
+  if(segundos > 5){
+    const campo = s.estado === 'activo' ? 'voz_activo_seg' : s.estado === 'mute' ? 'voz_mute_seg' : 'voz_sordo_seg';
+    add(userId, username, campo, segundos);
+    db.prepare('INSERT INTO voz_logs (user_id, tipo, segundos) VALUES (?,?,?)').run(userId, s.estado, segundos);
+  }
+  sesiones.delete(userId);
+}
+
+// ================= ROLES ÚNICOS - SOLO 5 =================
+async function revisarRolesUnicos(guild, member) {
+  try {
+    const u = getUser(member.id, member.user.username);
+    const stats = db.prepare('SELECT * FROM stats_acciones WHERE user_id=?').get(member.id) || {};
+    const misLogros = db.prepare('SELECT COUNT(*) as c FROM logros_usuario WHERE user_id=?').get(member.id).c;
+
+    // Calcular horas de HOY para Veterano
+    let segundosHoy = 0;
     try {
-      let rol = guild.roles.cache.find(r => r.name === ex.nombre);
-      if (!rol) rol = await guild.roles.create({ name: ex.nombre, color: ex.color, reason: 'Rol exclusivo', hoist: true });
+      const row = db.prepare(`
+        SELECT SUM(segundos) as total FROM voz_logs 
+        WHERE user_id = ? AND tipo = 'activo' 
+        AND date(fecha, 'localtime') = date('now', 'localtime')
+      `).get(member.id);
+      segundosHoy = row?.total || 0;
+    } catch(e) {}
+    // Sumar sesión actual si está en voz
+    const sesionActual = sesiones.get(member.id);
+    if (sesionActual && sesionActual.estado === 'activo') {
+      segundosHoy += Math.floor((Date.now() - sesionActual.inicio) / 1000);
+    }
+
+    const rolesUnicos = [
+      {
+        nombre: 'Miembro Activo',
+        color: 0xFEE75C, // AMARILLO
+        condicion: (u.voz_activo_seg || 0) >= 3600, // +1h total en voz
+      },
+      {
+        nombre: 'Veterano de Voz',
+        color: 0xE67E22, // NARANJA
+        condicion: segundosHoy >= 36000, // 10h EN EL MISMO DÍA
+      },
+      {
+        nombre: 'Guardián de la Noche',
+        color: 0x9B59B6, // MORADO
+        condicion: (stats.entradas_voz_noche || 0) >= 5, // 5 noches
+      },
+      {
+        nombre: 'Comandante',
+        color: 0xE74C3C, // ROJO
+        condicion: (stats.pings_creados || 0) >= 10, // 10 pings creados
+      },
+      {
+        nombre: 'Leyenda BTD',
+        color: 0xFFD700, // DORADO
+        condicion: misLogros >= 15, // 15 logros
+      },
+    ];
+
+    for (const ru of rolesUnicos) {
+      if (!ru.condicion) continue;
+      let rol = guild.roles.cache.find(r => r.name === ru.nombre);
+      if (!rol) {
+        rol = await guild.roles.create({
+          name: ru.nombre,
+          color: ru.color,
+          reason: 'Rol único',
+          hoist: true,
+        });
+        console.log(`Rol único creado: ${ru.nombre}`);
+      }
       if (!member.roles.cache.has(rol.id)) {
         await member.roles.add(rol);
-        const cfg = db.prepare('SELECT * FROM avisos_config WHERE guild_id=?').get(guild.id);
-        if (cfg?.canal_id) {
-          const canal = guild.channels.cache.get(cfg.canal_id) || await guild.channels.fetch(cfg.canal_id).catch(()=>null);
-          if (canal) canal.send(`@everyone 🏆 **¡ROL EXCLUSIVO!** <@${member.id}> ${ex.mensaje} -> Rol: **${ex.nombre}**`);
-        }
+        console.log(`${member.user.username} consiguió rol único: ${ru.nombre}`);
       }
-    } catch(e) {}
-  }
+    }
+  } catch(e) { console.log('Error roles únicos:', e.message); }
 }
 
 async function darLogro(guild, userId, username, logroId) {
@@ -139,7 +204,7 @@ async function darLogro(guild, userId, username, logroId) {
     let nombreLimpio = (member.nickname || member.user.username)
       .replace(/^\[.*?\] /, '')
       .replace(/^\[Nv \d+ .*?\] /, '')
-      .replace(/\s+[🌱⚔️🛡️🔥👑📢📣🎖️🎙️🎤🌙💚💬🏓👍🤝🎯⭐💎🏆]+\s*$/, '')
+      .replace(/\s+[🌱⚔️🛡️🔥👑📢📣🎖️🎙️🎤🌙💚💬🏓👍🤝🎯⭐💎🏆✅]+\s*$/, '')
       .replace(/\s+\[.*?\]\s*$/, '')
       .trim();
     if (!nombreLimpio) nombreLimpio = member.user.username;
@@ -151,39 +216,12 @@ async function darLogro(guild, userId, username, logroId) {
     }
     await member.setNickname(nuevoApodo).catch(()=>{});
 
-    let rol = guild.roles.cache.find(r => r.name === `${logro.emoji} ${logro.nombre}`);
-    if (!rol) rol = await guild.roles.create({ name: `${logro.emoji} ${logro.nombre}`, reason: 'Rol de logro' });
-    await member.roles.add(rol).catch(()=>{});
+    // REVISA SI DESBLOQUEÓ ALGÚN ROL ÚNICO
+    await revisarRolesUnicos(guild, member);
 
-    await revisarRolesExclusivos(guild, member, misIds);
-
-    const cfg = db.prepare('SELECT * FROM avisos_config WHERE guild_id=?').get(guild.id);
-    if (cfg?.canal_id) {
-      const canal = guild.channels.cache.get(cfg.canal_id) || await guild.channels.fetch(cfg.canal_id).catch(()=>null);
-      if (canal) canal.send(`@everyone 🎉 ¡<@${userId}> consiguió **${logro.emoji} ${logro.nombre}**! Ahora es **${nuevoApodo}**`);
-    }
+    console.log(`Logro: ${username} consiguió ${logro.emoji} ${logro.nombre} -> ${nuevoApodo}`);
     if (misIds.length >= 8 && !misIds.includes('leyenda')) await darLogro(guild, userId, username, 'leyenda');
   } catch(e){ console.log('Error darLogro:', e.message); }
-}
-
-// ================= VOZ SESIONES =================
-const sesiones = new Map();
-function getEstadoVoice(state){
-  const v = state.voice || state;
-  if(v.deaf || v.selfDeaf) return 'sordo';
-  if(v.mute || v.selfMute) return 'mute';
-  return 'activo';
-}
-function cerrarSesion(userId, username){
-  const s = sesiones.get(userId);
-  if(!s) return;
-  const segundos = Math.floor((Date.now() - s.inicio)/1000);
-  if(segundos > 5){
-    const campo = s.estado === 'activo' ? 'voz_activo_seg' : s.estado === 'mute' ? 'voz_mute_seg' : 'voz_sordo_seg';
-    add(userId, username, campo, segundos);
-    db.prepare('INSERT INTO voz_logs (user_id, tipo, segundos) VALUES (?,?,?)').run(userId, s.estado, segundos);
-  }
-  sesiones.delete(userId);
 }
 
 // ================= AVISOS =================
@@ -253,7 +291,6 @@ async function procesarMensajeAlbionPings(msg) {
   const textoLower = texto.toLowerCase();
   if (textoLower.includes('canceló') || textoLower.includes('cancelo')) {
     sumarAccion(usuario.id, 'cancelaciones', 1);
-    // Marcar ping con cancelación para Ping Perfecto
     if (msg.channel.isThread && msg.channel.isThread()) {
       db.prepare('UPDATE pings_creados SET cancelaciones = cancelaciones + 1 WHERE mensaje_id = ?').run(msg.channel.id);
     }
@@ -363,7 +400,16 @@ client.on('voiceStateUpdate', async (oldState, newState) => {
       if (sNoche.entradas_voz_noche >= 5) await darLogro(newState.guild, userId, member.user.username, 'insomne');
     }
   }
-  if(!newState.channelId){ cerrarSesion(userId, member.user.username); return; }
+  if(!newState.channelId){
+    cerrarSesion(userId, member.user.username);
+    setTimeout(async () => {
+      try {
+        const m = await newState.guild.members.fetch(userId).catch(()=>null);
+        if (m) await revisarRolesUnicos(newState.guild, m);
+      } catch(e){}
+    }, 1000);
+    return;
+  }
   const nuevoEstado = getEstadoVoice(newState);
   const sesion = sesiones.get(userId);
   if(!sesion){ sesiones.set(userId, { inicio: Date.now(), estado: nuevoEstado }); }
@@ -410,7 +456,7 @@ client.on('interactionCreate', async interaction => {
       const mis = db.prepare('SELECT logro_id FROM logros_usuario WHERE user_id=?').all(interaction.user.id).map(r=>r.logro_id);
       let texto = `**🏆 Tus Logros: ${mis.length} / ${LOGROS.length}**\nApodo actual: **${interaction.member.nickname || interaction.user.username}**\n\n`;
       for(const l of LOGROS) texto += `${mis.includes(l.id) ? '✅' : '⬜'} ${l.emoji} **${l.nombre}** - ${l.descripcion}\n`;
-      texto += `\n**🏆 ROLES EXCLUSIVOS:**\n👑 Trinidad Perfecta = Tanque + Healer + DPS\n🌙 Rey de la Noche = Búho + Insomne + Fiel de Voz\n🎖️ Comandante Supremo = Convocador + Ping Perfecto + Ping Lleno\n💎 Diamante BTD = 10 logros\n🏆 Leyenda Viviente = TODOS los logros`;
+      texto += `\n**ROLES ÚNICOS:**\n🟡 Miembro Activo - +1h total en voz\n🟠 Veterano de Voz - 10h EN EL MISMO DÍA en voz\n🟣 Guardián de la Noche - 5 noches en voz\n🔴 Comandante - Crear 10 pings\n👑 Leyenda BTD - 15 logros`;
       await interaction.reply({ content: texto, ephemeral: true });
       return;
     }
@@ -429,7 +475,10 @@ client.on('interactionCreate', async interaction => {
       const u = getUser(interaction.user.id, interaction.user.username);
       const mis = db.prepare('SELECT logro_id FROM logros_usuario WHERE user_id=?').all(interaction.user.id).map(r=>r.logro_id);
       const emojis = mis.map(id => LOGROS.find(l=>l.id===id)?.emoji).filter(Boolean).join('');
-      await interaction.editReply(`**${u.username} ${emojis}**\n💬 Mensajes: ${u.mensajes}\n🏓 Pings lanzados: ${u.pings_lanzados}\n🏆 Logros: ${mis.length}/${LOGROS.length}\n🎙️ Voz Activo: ${((u.voz_activo_seg||0)/3600).toFixed(2)}h`);
+      const hoyRow = db.prepare(`SELECT SUM(segundos) as total FROM voz_logs WHERE user_id=? AND tipo='activo' AND date(fecha,'localtime')=date('now','localtime')`).get(interaction.user.id);
+      const hoyHoras = ((hoyRow?.total || 0)/3600).toFixed(2);
+      const rolesUnicos = interaction.member.roles.cache.filter(r => ['Miembro Activo','Veterano de Voz','Guardián de la Noche','Comandante','Leyenda BTD'].includes(r.name)).map(r=>r.name).join(', ') || 'Ninguno aún';
+      await interaction.editReply(`**${u.username} ${emojis}**\n💬 Mensajes: ${u.mensajes}\n🏓 Pings lanzados: ${u.pings_lanzados}\n🏆 Logros: ${mis.length}/${LOGROS.length}\n🎙️ Voz Total: ${((u.voz_activo_seg||0)/3600).toFixed(2)}h\n🎙️ Voz Hoy: ${hoyHoras}h / 10h para Veterano\n👑 Roles únicos: ${rolesUnicos}`);
       return;
     }
     if(interaction.customId === 'btn_reglas'){
@@ -547,7 +596,7 @@ client.on('interactionCreate', async interaction => {
       await interaction.deferReply();
       const u = getUser(interaction.user.id, interaction.user.username);
       const mis = db.prepare('SELECT logro_id FROM logros_usuario WHERE user_id=?').all(interaction.user.id).map(r=>r.logro_id);
-      await interaction.editReply(`**${u.username}**\n💬 ${u.mensajes}\n🏆 Logros: ${mis.length}/${LOGROS.length}`);
+      await interaction.editReply(`**${u.username}**\n💬 ${u.mensajes}\n🏆 Logros: ${mis.length}/${LOGROS.length}\n🎙️ Voz: ${((u.voz_activo_seg||0)/3600).toFixed(2)}h`);
     }
     if(interaction.commandName === 'ver-reglas'){
       const reglas = db.prepare('SELECT * FROM reglas WHERE guild_id=? AND activo=1').all(interaction.guild.id);
@@ -611,6 +660,26 @@ async function revisarRoles(){
   }
 }
 cron.schedule('0 * * * *', revisarRoles);
+cron.schedule('0 * * * *', async () => {
+  for (const guild of client.guilds.cache.values()) {
+    for (const [, member] of guild.members.cache) {
+      if (member.user.bot) continue;
+      await revisarRolesUnicos(guild, member);
+    }
+  }
+});
+// Revisar Veterano cada 5 min para los que están en voz ahora
+cron.schedule('*/5 * * * *', async () => {
+  for (const guild of client.guilds.cache.values()) {
+    for (const [userId] of sesiones) {
+      try {
+        const member = await guild.members.fetch(userId).catch(()=>null);
+        if (!member) continue;
+        await revisarRolesUnicos(guild, member);
+      } catch(e){}
+    }
+  }
+});
 
 // ================= READY =================
 client.once('ready', async () => {
