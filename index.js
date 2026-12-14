@@ -1,5 +1,5 @@
 require('dotenv').config();
-const { Client, GatewayIntentBits, EmbedBuilder, PermissionsBitField } = require('discord.js');
+const { Client, GatewayIntentBits, EmbedBuilder, PermissionsBitField, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
 const fs = require('fs');
 
 const TOKEN = process.env.DISCORD_TOKEN;
@@ -19,6 +19,7 @@ const client = new Client({
 });
 
 // --- TABLA PUNTOS ---
+// Se deja el desbalance de voz a propósito: vale más estar en voz que spamear mensajes
 const PUNTOS = { mensaje: 1, voz_activo_min: 3, voz_muteado_min: 1, anotarse_ping: 10, crear_ping: 20 };
 const puntosPorPrioridad = (p) => ({1:10, 2:25, 3:50, 4:100, 5:200}[p] || 10);
 
@@ -36,7 +37,7 @@ const LOGROS = [
   { id:'lider_grupo', nombre:'Líder de Grupo', emoji:'🛡️', prio:2, desc:'3 pings creados', frase:'3 pings creados, ya lidera' },
   { id:'maratonista', nombre:'Maratonista', emoji:'🏃', prio:3, desc:'10 pings creados', frase:'10 pings creados, no para' },
   { id:'comandante', nombre:'Comandante', emoji:'🔴', prio:5, desc:'20 pings creados', frase:'20 pings creados, el jefe' },
-  { id:'leyenda_convocador', nombre:'Leyenda Convocador', emoji:'🎤👑', prio:4, desc:'20 pings creados', frase:'20 pings creados, leyenda de convocar' },
+  { id:'leyenda_convocador', nombre:'Leyenda Convocador', emoji:'🎤👑', prio:5, desc:'50 pings creados', frase:'50 pings creados, leyenda de convocar' },
   { id:'ping_lleno', nombre:'Ping Lleno', emoji:'🎯', prio:4, desc:'Llenó un ping', frase:'Llenó un ping completo, cupo lleno' },
   { id:'ping_perfecto', nombre:'Ping Perfecto', emoji:'✨', prio:4, desc:'Ping lleno + asistencia', frase:'Ping lleno y todos asistieron, perfecto' },
   { id:'ayudante', nombre:'Ayudante', emoji:'🤝', prio:2, desc:'3 anotaciones', frase:'Se anotó a 3 pings, siempre apoya' },
@@ -53,7 +54,7 @@ const LOGROS = [
   { id:'tanque_acero', nombre:'Tanque de Acero', emoji:'🏰', prio:4, desc:'20 veces tanque', frase:'20 veces tanque, muro total' },
   { id:'trio_hierro', nombre:'Trío de Hierro', emoji:'🔗', prio:3, desc:'Tanque+Healer+DPS', frase:'Fue tanque, healer y DPS, completo' },
   { id:'comodin', nombre:'El Comodín', emoji:'🃏', prio:3, desc:'3 veces cada rol', frase:'3 veces cada rol, sirve para todo' },
-  { id:'todo_terreno', nombre:'Todo Terreno', emoji:'🌍', prio:3, desc:'3 veces cada rol', frase:'3 veces cada rol, todoterreno' },
+  { id:'todo_terreno', nombre:'Todo Terreno', emoji:'🌍', prio:4, desc:'5 veces cada rol', frase:'5 veces cada rol, todoterreno' },
   { id:'equilibrado', nombre:'El Equilibrado', emoji:'⚖️', prio:4, desc:'10 veces cada rol', frase:'10 veces cada rol, perfecto equilibrio' },
   { id:'asistencia_perfecta', nombre:'Asistencia Perfecta', emoji:'✅', prio:4, desc:'5 pings seguidos', frase:'Asistió a 5 pings seguidos sin faltar' },
   { id:'sin_fallas', nombre:'Sin Fallas', emoji:'🏅', prio:4, desc:'10 pings sin faltar', frase:'10 pings sin faltar a ninguno, impecable' },
@@ -106,20 +107,39 @@ async function actualizarApodo(member) {
 async function darLogro(member, logroId) {
   const u = getUser(member.id);
   if (u.logros.includes(logroId)) return false;
-  if (u.logros.includes('muerto') && logroId !== 'revivido') return false;
+  if (u.logros.includes('muerto') && logroId !== 'revivido') {
+    console.log(`[LOGRO BLOQUEADO] ${member.displayName} tiene muerto, no se le da ${logroId}`);
+    return false;
+  }
   const logro = LOGROS_DICT[logroId];
   const pts = puntosPorPrioridad(logro.prio);
   u.logros.push(logroId); addPuntos(member.id, pts); save();
-  const canal = client.channels.cache.get(CANAL_GENERAL_ID) || await client.channels.fetch(CANAL_GENERAL_ID).catch(()=>null);
-  if (canal) {
-    let msg = '';
-    if (logroId === 'leyenda_total') msg = `💎 **¡¡¡LEYENDA TOTAL!!!**\n${member} acaba de sacar el logro más difícil del servidor\n${logro.emoji} **${logro.nombre}** - ${logro.frase}\n+${pts} pts · Tu apodo ahora es con 💎\n¡Todos a felicitarlo! 👏`;
-    else if (logroId === 'muerto') msg = `⚰️ **${member} se convirtió en Muerto**\nLleva 7 días sin actividad... ¿Alguien lo revive?\nTus roles se pausan hasta que vuelvas.`;
-    else if (logroId === 'revivido') msg = `💀 **${member} revivió**\n¡Volvió de entre los muertos! Bienvenido de vuelta, te devolvimos tus roles.`;
-    else if (logro.prio >= 4) msg = `🔥 **¡WOOOW! ¡${member} sacó un logro difícil!**\n${logro.emoji} **${logro.nombre}** - ${logro.frase}\n+${pts} pts · Ya tienes ${u.logros.length} logros`;
-    else if (logroId === 'primer_paso') msg = `👋 **¡Primer logro de ${member}!**\n${logro.emoji} **${logro.nombre}** - ${logro.frase}\n+${pts} pts · Bienvenido a la comunidad, ¡a seguir sumando!`;
-    else msg = `🎉 **¡${member} sacó un logro!**\n${logro.emoji} **${logro.nombre}** - ${logro.frase}\n+${pts} pts · Ya tienes ${u.logros.length} logros`;
+  console.log(`[LOGRO] ${member.displayName} gano ${logroId} - CANAL_GENERAL_ID=${CANAL_GENERAL_ID}`);
+  let canal = client.channels.cache.get(CANAL_GENERAL_ID);
+  if (!canal) {
+    console.log(`[LOGRO] Canal no en cache, intentando fetch...`);
+    canal = await client.channels.fetch(CANAL_GENERAL_ID).catch(e => {
+      console.log(`[LOGRO ERROR FETCH] ${e.message} - Revisa CANAL_GENERAL_ID en Railway`);
+      return null;
+    });
+  }
+  if (!canal) {
+    console.log(`[LOGRO ERROR] No se encontro el canal general, logro guardado pero no anunciado`);
+    await actualizarApodo(member);
+    return true;
+  }
+  let msg = '';
+  if (logroId === 'leyenda_total') msg = `💎 **¡¡¡LEYENDA TOTAL!!!**\n${member} acaba de sacar el logro más difícil del servidor\n${logro.emoji} **${logro.nombre}** - ${logro.frase}\n+${pts} pts · Tu apodo ahora es con 💎\n¡Todos a felicitarlo! 👏`;
+  else if (logroId === 'muerto') msg = `⚰️ **${member} se convirtió en Muerto**\nLleva 7 días sin actividad... ¿Alguien lo revive?\nTus roles se pausan hasta que vuelvas.`;
+  else if (logroId === 'revivido') msg = `💀 **${member} revivió**\n¡Volvió de entre los muertos! Bienvenido de vuelta, te devolvimos tus roles.`;
+  else if (logro.prio >= 4) msg = `🔥 **¡WOOOW! ¡${member} sacó un logro difícil!**\n${logro.emoji} **${logro.nombre}** - ${logro.frase}\n+${pts} pts · Ya tienes ${u.logros.length} logros`;
+  else if (logroId === 'primer_paso') msg = `👋 **¡Primer logro de ${member}!**\n${logro.emoji} **${logro.nombre}** - ${logro.frase}\n+${pts} pts · Bienvenido a la comunidad, ¡a seguir sumando!`;
+  else msg = `🎉 **¡${member} sacó un logro!**\n${logro.emoji} **${logro.nombre}** - ${logro.frase}\n+${pts} pts · Ya tienes ${u.logros.length} logros`;
+  try {
     await canal.send(msg);
+    console.log(`[LOGRO OK] Mensaje enviado a #${canal.name}`);
+  } catch(e) {
+    console.log(`[LOGRO ERROR SEND] ${e.message} - El bot no tiene permiso en #${canal.name}`);
   }
   await actualizarApodo(member);
   return true;
@@ -137,7 +157,8 @@ async function checkLogros(member) {
   if (u.pings_creados >= 1) await darLogro(member, 'convocador');
   if (u.pings_creados >= 3) await darLogro(member, 'lider_grupo');
   if (u.pings_creados >= 10) await darLogro(member, 'maratonista');
-  if (u.pings_creados >= 20) { await darLogro(member, 'comandante'); await darLogro(member, 'leyenda_convocador'); }
+  if (u.pings_creados >= 20) await darLogro(member, 'comandante');
+  if (u.pings_creados >= 50) await darLogro(member, 'leyenda_convocador');
   if (u.pings_anotados >= 3) await darLogro(member, 'ayudante');
   if (u.pings_anotados >= 10) await darLogro(member, 'siempre_presente');
   if (u.pings_anotados >= 20) await darLogro(member, 'veterano');
@@ -151,7 +172,8 @@ async function checkLogros(member) {
   if (u.rol_dps >= 10) await darLogro(member, 'alma_dps');
   if (u.rol_dps >= 20) await darLogro(member, 'asesino');
   if (u.rol_tanque >= 1 && u.rol_healer >= 1 && u.rol_dps >= 1) await darLogro(member, 'trio_hierro');
-  if (u.rol_tanque >= 3 && u.rol_healer >= 3 && u.rol_dps >= 3) { await darLogro(member, 'comodin'); await darLogro(member, 'todo_terreno'); }
+  if (u.rol_tanque >= 3 && u.rol_healer >= 3 && u.rol_dps >= 3) await darLogro(member, 'comodin');
+  if (u.rol_tanque >= 5 && u.rol_healer >= 5 && u.rol_dps >= 5) await darLogro(member, 'todo_terreno');
   if (u.rol_tanque >= 10 && u.rol_healer >= 10 && u.rol_dps >= 10) await darLogro(member, 'equilibrado');
   if (u.asistencia_racha >= 5) await darLogro(member, 'asistencia_perfecta');
   if (u.asistencia_total >= 10) await darLogro(member, 'sin_fallas');
@@ -193,8 +215,61 @@ async function actividadPingCompleto(ultimoMember) {
   await darLogro(ultimoMember, 'ultimo_cupo');
 }
 
+// --- PANEL GENERAL ---
+async function crearPanelGeneral() {
+  try {
+    const guild = client.guilds.cache.get(GUILD_ID);
+    if (!guild) return;
+    let canal = guild.channels.cache.find(c => c.name === '📊-mi-actividad');
+    if (!canal) {
+      canal = await guild.channels.create({ name: '📊-mi-actividad', permissionOverwrites: [{ id: guild.id, deny: [PermissionsBitField.Flags.SendMessages] }] });
+    }
+    const msgs = await canal.messages.fetch({ limit: 20 }).catch(() => null);
+    if (msgs && [...msgs.values()].some(m => m.author.id === client.user.id && m.components.length > 0)) return;
+    const row = new ActionRowBuilder().addComponents(
+      new ButtonBuilder().setCustomId('panel_mi_perfil').setLabel('👤 Mi Perfil').setStyle(ButtonStyle.Primary),
+      new ButtonBuilder().setCustomId('panel_mis_logros').setLabel('🏆 Mis Logros').setStyle(ButtonStyle.Success),
+      new ButtonBuilder().setCustomId('panel_mi_ranking').setLabel('📊 Mi Ranking').setStyle(ButtonStyle.Secondary),
+    );
+    await canal.send({
+      content: `**📊 PANEL DE ACTIVIDAD - BORN TO D1E**\n\nAprieta un botón y te muestro **solo a ti** tus datos. Nadie más los ve.\nEl mensaje se borra solo en 60 segundos.`,
+      components: [row]
+    });
+    console.log('[PANEL] Panel general creado en #📊-mi-actividad');
+  } catch(e) { console.log('[PANEL ERROR]', e.message); }
+}
+
+client.on('interactionCreate', async (inter) => {
+  if (!inter.isButton()) return;
+  if (!['panel_mi_perfil','panel_mis_logros','panel_mi_ranking'].includes(inter.customId)) return;
+  const u = getUser(inter.user.id);
+  const member = inter.member;
+  if (inter.customId === 'panel_mi_perfil') {
+    await inter.reply({
+      ephemeral: true,
+      content: `**👤 TU PERFIL**\n\n**${member.displayName}**\n💬 Mensajes: ${u.mensajes}\n🎙️ Voz activa: ${Math.floor(u.voz_min_activo/60)}h ${u.voz_min_activo%60}m\n🎙️ Voz mute: ${Math.floor(u.voz_min_mute/60)}h\n🏓 Pings creados: ${u.pings_creados} | Anotados: ${u.pings_anotados}\n🛡️ Tanque: ${u.rol_tanque} | 💚 Healer: ${u.rol_healer} | ⚔️ DPS: ${u.rol_dps}\n🏆 Logros: ${u.logros.length}\n📊 Puntos hoy: ${u.puntos_dia} | Semana: ${u.puntos_semana} | Mes: ${u.puntos_mes}\n\n*Este mensaje se borra en 60s*`
+    });
+  }
+  if (inter.customId === 'panel_mis_logros') {
+    const mis = u.logros.map(id => LOGROS_DICT[id]).filter(Boolean);
+    const texto = mis.length ? mis.map(l => `${l.emoji} **${l.nombre}** - ${l.desc}`).join('\n') : 'Aún no tienes logros. ¡A activarte!';
+    await inter.reply({ ephemeral: true, content: `**🏆 TUS LOGROS (${mis.length}/${LOGROS.length})**\n\n${texto}\n\n*Este mensaje se borra en 60s*` });
+  }
+  if (inter.customId === 'panel_mi_ranking') {
+    const ordenDia = Object.entries(data.users).sort((a,b) => b[1].puntos_dia - a[1].puntos_dia);
+    const ordenSemana = Object.entries(data.users).sort((a,b) => b[1].puntos_semana - a[1].puntos_semana);
+    const ordenMes = Object.entries(data.users).sort((a,b) => b[1].puntos_mes - a[1].puntos_mes);
+    const posDia = ordenDia.findIndex(([id]) => id === String(inter.user.id)) + 1;
+    const posSemana = ordenSemana.findIndex(([id]) => id === String(inter.user.id)) + 1;
+    const posMes = ordenMes.findIndex(([id]) => id === String(inter.user.id)) + 1;
+    await inter.reply({ ephemeral: true, content: `**📊 TU RANKING**\n\n📅 Hoy: #${posDia || '-'} con ${u.puntos_dia} pts\n📆 Semana: #${posSemana || '-'} con ${u.puntos_semana} pts\n🗓️ Mes: #${posMes || '-'} con ${u.puntos_mes} pts\n\n*Este mensaje se borra en 60s*` });
+  }
+  setTimeout(() => { inter.deleteReply().catch(() => {}); }, 60 * 1000);
+});
+
 client.on('ready', () => {
   console.log(`Bot Actividad listo ${client.user.tag}`);
+  crearPanelGeneral();
   // Voz cada 1 min
   setInterval(async () => {
     const guild = client.guilds.cache.get(GUILD_ID);
