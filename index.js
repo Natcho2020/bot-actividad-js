@@ -9,7 +9,7 @@ try {
   if (count === 0 && fs.existsSync('actividad.json')) {
     const j = JSON.parse(fs.readFileSync('actividad.json', 'utf8'));
     for (const [id, u] of Object.entries(j.users || {})) {
-      db.prepare(`INSERT OR REPLACE INTO usuarios (user_id, username, mensajes, pings_lanzados, pings_recibidos, voz_activo_seg, voz_mute_seg, voz_madrugada_seg, puntos_dia, puntos_semana, puntos_mes, logros, nombre_base, rol_tanque, rol_healer, rol_dps, rol_soporte, asistencia_racha, asistencia_total, roles_guardados) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(
+      db.prepare(`INSERT OR REPLACE INTO usuarios (user_id, username, mensajes, pings_lanzados, pings_recibidos, voz_activo_seg, voz_mute_seg, voz_madrugada_seg, puntos_dia, puntos_semana, puntos_mes, logros, nombre_base, rol_tanque, rol_healer, rol_dps, rol_soporte, asistencia_racha, asistencia_total, roles_guardados) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(
         id, u.nombre_base || 'desconocido', u.mensajes||0, u.pings_creados||0, u.pings_anotados||0,
         (u.voz_min_activo||0)*60, (u.voz_min_mute||0)*60, (u.voz_madrugada_min||0)*60,
         u.puntos_dia||0, u.puntos_semana||0, u.puntos_mes||0,
