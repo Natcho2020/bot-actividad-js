@@ -26,6 +26,55 @@ const GUILD_ID = process.env.GUILD_ID;
 const CANAL_GENERAL_ID = process.env.CANAL_GENERAL_ID;
 const ID_BOT_PINGS = process.env.ID_BOT_PINGS;
 
+// --- AUTO-COMMIT A GITHUB (sin Volumen) ---
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
+const GITHUB_REPO = process.env.GITHUB_REPO || 'Natcho2020/bot-actividad-js';
+const GITHUB_BRANCH = 'main';
+
+async function subirAGitHub() {
+  if (!GITHUB_TOKEN || !GITHUB_REPO) return;
+  try {
+    const users = {};
+    for (const u of getAllUsers()) {
+      users[u.user_id] = {
+        mensajes: u.mensajes,
+        voz_min_activo: Math.floor(u.voz_activo_seg / 60),
+        voz_min_mute: Math.floor(u.voz_mute_seg / 60),
+        voz_madrugada_min: Math.floor(u.voz_madrugada_seg / 60),
+        pings_creados: u.pings_lanzados,
+        pings_anotados: u.pings_recibidos,
+        rol_tanque: u.rol_tanque,
+        rol_healer: u.rol_healer,
+        rol_dps: u.rol_dps,
+        rol_soporte: u.rol_soporte,
+        logros: u.logros,
+        puntos_semana: u.puntos_semana,
+        puntos_mes: u.puntos_mes,
+        puntos_dia: u.puntos_dia,
+        ultima_actividad: new Date(u.last_activity).getTime(),
+        nombre_base: u.nombre_base || '',
+        asistencia_racha: u.asistencia_racha,
+        asistencia_total: u.asistencia_total,
+        roles_guardados: u.roles_guardados
+      };
+    }
+    const contenido = JSON.stringify({ users }, null, 2);
+    const base64 = Buffer.from(contenido).toString('base64');
+    const getRes = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/actividad.json?ref=${GITHUB_BRANCH}`, {
+      headers: { Authorization: `Bearer ${GITHUB_TOKEN}`, Accept: 'application/vnd.github.v3+json' }
+    });
+    let sha = null;
+    if (getRes.ok) { const j = await getRes.json(); sha = j.sha; }
+    const putRes = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/actividad.json`, {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${GITHUB_TOKEN}`, Accept: 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: `Auto-save actividad ${new Date().toISOString()}`, content: base64, sha: sha, branch: GITHUB_BRANCH })
+    });
+    if (putRes.ok) console.log('[GITHUB] actividad.json actualizado');
+    else console.log('[GITHUB ERROR]', await putRes.text());
+  } catch(e) { console.log('[GITHUB ERROR]', e.message); }
+}
+
 const client = new Client({
   intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent, GatewayIntentBits.GuildMembers, GatewayIntentBits.GuildVoiceStates, GatewayIntentBits.GuildMessageReactions]
 });
@@ -249,6 +298,7 @@ client.on('interactionCreate', async (inter) => {
 client.on('ready', () => {
   console.log(`Bot Actividad listo ${client.user.tag} - SQLite`);
   crearPanelGeneral();
+  setInterval(subirAGitHub, 5 * 60 * 1000);
   setInterval(async () => {
     const guild = client.guilds.cache.get(GUILD_ID);
     if (!guild) return;
@@ -304,26 +354,30 @@ client.on('ready', () => {
 });
 async function enviarDiario(guild, canal) {
   const top = getAllUsers().sort((a,b) => b.puntos_dia - a.puntos_dia).slice(0,5);
-  const medallas = ['🥇','🥈','🥉','4.','5.'];
+  const medallas = ['🥇','🥈','🥉','',''];
   let txt = `📊 **RANKING DEL DÍA**\n\n`;
   top.forEach((u, i) => {
     const m = guild.members.cache.get(u.user_id);
     const nombre = m ? m.displayName : u.username;
-    txt += `${medallas[i]} **${i+1}. ${nombre}** - ${u.puntos_dia} pts\n▸ ${u.mensajes} mensajes · ${Math.floor(u.voz_activo_seg/60)} min voz · ${u.pings_lanzados + u.pings_recibidos} pings (${u.pings_lanzados} creados · ${u.pings_recibidos} anotados)\n`;
+    const totalPings = u.pings_lanzados + u.pings_recibidos;
+    txt += `${medallas[i]} **${i+1}. ${nombre}** - ${u.puntos_dia} pts\n▸ ${u.mensajes} mensajes · ${Math.floor(u.voz_activo_seg/60)} min voz · ${totalPings} pings (${u.pings_lanzados} creados · ${u.pings_recibidos} anotados)\n`;
   });
+  txt += `\nTe quedan días para el Top Semanal. ¡Vamos!`;
   await canal.send(txt);
   resetCampo('puntos_dia');
 }
 async function enviarSemanal(guild, canal) {
-  const top = getAllUsers().sort((a,b) => b.puntos_semana - a.puntos_semana).slice(0,3);
+  const top = getAllUsers().sort((a,b) => b.puntos_semana - a.puntos_semana).slice(0,5);
+  const medallas = ['🥇','🥈','🥉','',''];
   let txt = `🏆 **TOP SEMANAL**\n\n`;
-  const medallas = ['🥇','🥈','🥉'];
   top.forEach((u, i) => {
     const m = guild.members.cache.get(u.user_id);
     const nombre = m ? m.displayName : u.username;
+    const totalPings = u.pings_lanzados + u.pings_recibidos;
     const extra = i === 0 ? `\n🎁 Premio Sorpresa + rol \`👑 Top Semanal\`` : '';
-    txt += `${medallas[i]} **${i+1}. ${nombre}** - ${u.puntos_semana} pts\n▸ ${u.mensajes} mensajes · ${Math.floor(u.voz_activo_seg/60)}h voz · ${u.pings_lanzados + u.pings_recibidos} pings${extra}\n`;
+    txt += `${medallas[i]} **${i+1}. ${nombre}** - ${u.puntos_semana} pts\n▸ ${u.mensajes} mensajes · ${Math.floor(u.voz_activo_seg/60)} min voz · ${totalPings} pings (${u.pings_lanzados} creados · ${u.pings_recibidos} anotados)${extra}\n`;
   });
+  txt += `\nLos puntos semanales se resetean ahora. ¡Nueva semana, todos de 0!`;
   await canal.send(txt);
   let rolTop = guild.roles.cache.find(r => r.name === '👑 Top Semanal');
   if (!rolTop) rolTop = await guild.roles.create({ name: '👑 Top Semanal', color: 0xFFD700 });
@@ -332,15 +386,17 @@ async function enviarSemanal(guild, canal) {
   resetCampo('puntos_semana');
 }
 async function enviarMensual(guild, canal) {
-  const top = getAllUsers().sort((a,b) => b.puntos_mes - a.puntos_mes).slice(0,3);
+  const top = getAllUsers().sort((a,b) => b.puntos_mes - a.puntos_mes).slice(0,5);
+  const medallas = ['🥇','🥈','🥉','',''];
   let txt = `👑 **TOP MENSUAL**\n\n`;
-  const medallas = ['🥇','🥈','🥉'];
   top.forEach((u, i) => {
     const m = guild.members.cache.get(u.user_id);
     const nombre = m ? m.displayName : u.username;
+    const totalPings = u.pings_lanzados + u.pings_recibidos;
     const extra = i === 0 ? `\n🎁 Premio Sorpresa + rol \`🏆 Campeón del Mes\`` : '';
-    txt += `${medallas[i]} **${i+1}. ${nombre}** - ${u.puntos_mes} pts\n▸ ${u.mensajes} mensajes · ${Math.floor(u.voz_activo_seg/60)}h voz · ${u.pings_lanzados + u.pings_recibidos} pings · ${u.logros.length} logros${extra}\n`;
+    txt += `${medallas[i]} **${i+1}. ${nombre}** - ${u.puntos_mes} pts\n▸ ${u.mensajes} mensajes · ${Math.floor(u.voz_activo_seg/60)} min voz · ${totalPings} pings (${u.pings_lanzados} creados · ${u.pings_recibidos} anotados) · ${u.logros.length} logros${extra}\n`;
   });
+  txt += `\nLos puntos mensuales se resetean ahora. ¡Nuevo mes, todos de 0!\nTu historial de logros NO se borra, solo los puntos.`;
   await canal.send(txt);
   let rolC = guild.roles.cache.find(r => r.name === '🏆 Campeón del Mes');
   if (!rolC) rolC = await guild.roles.create({ name: '🏆 Campeón del Mes', color: 0xFFD700 });
@@ -396,7 +452,7 @@ client.on('messageCreate', async (message) => {
   await checkLogros(message.member);
   if (message.content === '/ranking-dia' || message.content === '/ranking-hoy') {
     const top = getAllUsers().sort((a,b) => b.puntos_dia - a.puntos_dia).slice(0,5);
-    const medallas = ['🥇','🥈','🥉','4.','5.'];
+    const medallas = ['🥇','🥈','🥉','',''];
     let txt = `📊 **RANKING DEL DÍA**\n\n`;
     top.forEach((uu, i) => {
       const m = message.guild.members.cache.get(uu.user_id);
@@ -408,12 +464,12 @@ client.on('messageCreate', async (message) => {
   }
   if (message.content === '/ranking-semana') {
     const top = getAllUsers().sort((a,b) => b.puntos_semana - a.puntos_semana).slice(0,5);
-    const medallas = ['🥇','🥈','🥉','4.','5.'];
+    const medallas = ['🥇','🥈','🥉','',''];
     let txt = `🏆 **TOP SEMANAL**\n\n`;
     top.forEach((uu, i) => {
       const m = message.guild.members.cache.get(uu.user_id);
       const nombre = m ? m.displayName : uu.username;
-      txt += `${medallas[i]} **${i+1}. ${nombre}** - ${uu.puntos_semana} pts\n▸ ${uu.mensajes} mensajes · ${Math.floor(uu.voz_activo_seg/60)}h voz · ${uu.pings_lanzados + uu.pings_recibidos} pings (${uu.pings_lanzados} creados · ${uu.pings_recibidos} anotados)\n`;
+      txt += `${medallas[i]} **${i+1}. ${nombre}** - ${uu.puntos_semana} pts\n▸ ${uu.mensajes} mensajes · ${Math.floor(uu.voz_activo_seg/60)} min voz · ${uu.pings_lanzados + uu.pings_recibidos} pings (${uu.pings_lanzados} creados · ${uu.pings_recibidos} anotados)\n`;
     });
     await message.channel.send(txt);
     return;
