@@ -423,7 +423,7 @@ client.on('messageCreate', async (message) => {
     await message.channel.send(txt);
     return;
   }
-  if (message.content === '/backup') {
+  if (message.content === '/backup' || message.content === '!backup') {
     if (message.author.id !== message.guild.ownerId) { await message.reply('Solo el dueño puede pedir backup.'); return; }
     try {
       const file = new AttachmentBuilder('./actividad.db', { name: `actividad_backup_${new Date().toISOString().slice(0,10)}.db` });
