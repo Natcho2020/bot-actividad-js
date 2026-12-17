@@ -1,7 +1,7 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 31,
+      "mensajes": 32,
       "voz_min_activo": 322,
       "voz_min_mute": 54,
       "voz_madrugada_min": 100,
@@ -18,10 +18,10 @@
         "ayudante",
         "alma_canal"
       ],
-      "puntos_semana": 1351,
-      "puntos_mes": 1351,
-      "puntos_dia": 768,
-      "ultima_actividad": 1797512078000,
+      "puntos_semana": 1352,
+      "puntos_mes": 1352,
+      "puntos_dia": 769,
+      "ultima_actividad": 1797516294000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -82,7 +82,7 @@
       "roles_guardados": []
     },
     "1416223280033173625": {
-      "mensajes": 91,
+      "mensajes": 92,
       "voz_min_activo": 420,
       "voz_min_mute": 0,
       "voz_madrugada_min": 278,
@@ -101,10 +101,10 @@
         "ayudante",
         "dps"
       ],
-      "puntos_semana": 1641,
-      "puntos_mes": 1641,
-      "puntos_dia": 722,
-      "ultima_actividad": 1797512078000,
+      "puntos_semana": 1642,
+      "puntos_mes": 1642,
+      "puntos_dia": 723,
+      "ultima_actividad": 1797516365000,
       "nombre_base": "Ashuramba",
       "asistencia_racha": 0,
       "asistencia_total": 0,
