@@ -283,7 +283,7 @@
     "760713993236643942": {
       "mensajes": 1,
       "voz_min_activo": 230,
-      "voz_min_mute": 33,
+      "voz_min_mute": 38,
       "voz_madrugada_min": 27,
       "pings_creados": 0,
       "pings_anotados": 0,
@@ -295,10 +295,10 @@
         "primer_paso",
         "miembro_activo"
       ],
-      "puntos_semana": 744,
-      "puntos_mes": 744,
-      "puntos_dia": 23,
-      "ultima_actividad": 1797532727000,
+      "puntos_semana": 749,
+      "puntos_mes": 749,
+      "puntos_dia": 28,
+      "ultima_actividad": 1797533028000,
       "nombre_base": "wesitoZ",
       "asistencia_racha": 0,
       "asistencia_total": 0,
