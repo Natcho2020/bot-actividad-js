@@ -1,7 +1,7 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 33,
+      "mensajes": 34,
       "voz_min_activo": 322,
       "voz_min_mute": 54,
       "voz_madrugada_min": 100,
@@ -18,10 +18,10 @@
         "ayudante",
         "alma_canal"
       ],
-      "puntos_semana": 1353,
-      "puntos_mes": 1353,
-      "puntos_dia": 770,
-      "ultima_actividad": 1797517137000,
+      "puntos_semana": 1354,
+      "puntos_mes": 1354,
+      "puntos_dia": 771,
+      "ultima_actividad": 1797517279000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -82,7 +82,7 @@
       "roles_guardados": []
     },
     "1416223280033173625": {
-      "mensajes": 92,
+      "mensajes": 93,
       "voz_min_activo": 420,
       "voz_min_mute": 0,
       "voz_madrugada_min": 278,
@@ -101,10 +101,10 @@
         "ayudante",
         "dps"
       ],
-      "puntos_semana": 1642,
-      "puntos_mes": 1642,
-      "puntos_dia": 723,
-      "ultima_actividad": 1797516365000,
+      "puntos_semana": 1643,
+      "puntos_mes": 1643,
+      "puntos_dia": 724,
+      "ultima_actividad": 1797517216000,
       "nombre_base": "Ashuramba",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -467,7 +467,7 @@
       "roles_guardados": []
     },
     "1125538118842462218": {
-      "mensajes": 6,
+      "mensajes": 9,
       "voz_min_activo": 0,
       "voz_min_mute": 0,
       "voz_madrugada_min": 0,
@@ -480,10 +480,10 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 16,
-      "puntos_mes": 16,
-      "puntos_dia": 16,
-      "ultima_actividad": 1797517172000,
+      "puntos_semana": 19,
+      "puntos_mes": 19,
+      "puntos_dia": 19,
+      "ultima_actividad": 1797517398000,
       "nombre_base": "Morgothux",
       "asistencia_racha": 0,
       "asistencia_total": 0,
