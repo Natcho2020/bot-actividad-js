@@ -2,7 +2,7 @@
   "users": {
     "371870180239998986": {
       "mensajes": 36,
-      "voz_min_activo": 324,
+      "voz_min_activo": 329,
       "voz_min_mute": 54,
       "voz_madrugada_min": 100,
       "pings_creados": 2,
@@ -18,10 +18,10 @@
         "ayudante",
         "alma_canal"
       ],
-      "puntos_semana": 1362,
-      "puntos_mes": 1362,
-      "puntos_dia": 779,
-      "ultima_actividad": 1797542930000,
+      "puntos_semana": 1377,
+      "puntos_mes": 1377,
+      "puntos_dia": 794,
+      "ultima_actividad": 1797543230000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -306,7 +306,7 @@
     },
     "715742723763732521": {
       "mensajes": 1,
-      "voz_min_activo": 456,
+      "voz_min_activo": 461,
       "voz_min_mute": 0,
       "voz_madrugada_min": 99,
       "pings_creados": 0,
@@ -320,10 +320,10 @@
         "alma_canal",
         "primer_paso"
       ],
-      "puntos_semana": 1444,
-      "puntos_mes": 1444,
-      "puntos_dia": 720,
-      "ultima_actividad": 1797542930000,
+      "puntos_semana": 1459,
+      "puntos_mes": 1459,
+      "puntos_dia": 735,
+      "ultima_actividad": 1797543230000,
       "nombre_base": "Hunk30",
       "asistencia_racha": 0,
       "asistencia_total": 0,
