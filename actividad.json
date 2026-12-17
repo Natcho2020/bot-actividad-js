@@ -423,7 +423,7 @@
       "roles_guardados": []
     },
     "226116256942522368": {
-      "mensajes": 9,
+      "mensajes": 10,
       "voz_min_activo": 0,
       "voz_min_mute": 0,
       "voz_madrugada_min": 0,
@@ -436,10 +436,10 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 19,
-      "puntos_mes": 19,
-      "puntos_dia": 2,
-      "ultima_actividad": 1797512078000,
+      "puntos_semana": 20,
+      "puntos_mes": 20,
+      "puntos_dia": 3,
+      "ultima_actividad": 1797515456000,
       "nombre_base": "_knet_ 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
