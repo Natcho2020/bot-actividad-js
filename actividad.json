@@ -82,7 +82,7 @@
       "roles_guardados": []
     },
     "1416223280033173625": {
-      "mensajes": 93,
+      "mensajes": 95,
       "voz_min_activo": 420,
       "voz_min_mute": 0,
       "voz_madrugada_min": 278,
@@ -101,10 +101,10 @@
         "ayudante",
         "dps"
       ],
-      "puntos_semana": 1643,
-      "puntos_mes": 1643,
-      "puntos_dia": 724,
-      "ultima_actividad": 1797517216000,
+      "puntos_semana": 1645,
+      "puntos_mes": 1645,
+      "puntos_dia": 726,
+      "ultima_actividad": 1797518149000,
       "nombre_base": "Ashuramba",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -467,7 +467,7 @@
       "roles_guardados": []
     },
     "1125538118842462218": {
-      "mensajes": 9,
+      "mensajes": 12,
       "voz_min_activo": 0,
       "voz_min_mute": 0,
       "voz_madrugada_min": 0,
@@ -480,10 +480,10 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 19,
-      "puntos_mes": 19,
-      "puntos_dia": 19,
-      "ultima_actividad": 1797517398000,
+      "puntos_semana": 22,
+      "puntos_mes": 22,
+      "puntos_dia": 22,
+      "ultima_actividad": 1797518133000,
       "nombre_base": "Morgothux",
       "asistencia_racha": 0,
       "asistencia_total": 0,
