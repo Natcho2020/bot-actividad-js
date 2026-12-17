@@ -1,7 +1,7 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 32,
+      "mensajes": 33,
       "voz_min_activo": 322,
       "voz_min_mute": 54,
       "voz_madrugada_min": 100,
@@ -18,10 +18,10 @@
         "ayudante",
         "alma_canal"
       ],
-      "puntos_semana": 1352,
-      "puntos_mes": 1352,
-      "puntos_dia": 769,
-      "ultima_actividad": 1797516294000,
+      "puntos_semana": 1353,
+      "puntos_mes": 1353,
+      "puntos_dia": 770,
+      "ultima_actividad": 1797517137000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -467,7 +467,7 @@
       "roles_guardados": []
     },
     "1125538118842462218": {
-      "mensajes": 5,
+      "mensajes": 6,
       "voz_min_activo": 0,
       "voz_min_mute": 0,
       "voz_madrugada_min": 0,
@@ -480,10 +480,10 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 15,
-      "puntos_mes": 15,
-      "puntos_dia": 15,
-      "ultima_actividad": 1797512078000,
+      "puntos_semana": 16,
+      "puntos_mes": 16,
+      "puntos_dia": 16,
+      "ultima_actividad": 1797517172000,
       "nombre_base": "Morgothux",
       "asistencia_racha": 0,
       "asistencia_total": 0,
