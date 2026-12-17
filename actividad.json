@@ -140,7 +140,7 @@
       "roles_guardados": []
     },
     "252959825443553282": {
-      "mensajes": 55,
+      "mensajes": 56,
       "voz_min_activo": 225,
       "voz_min_mute": 0,
       "voz_madrugada_min": 52,
@@ -157,10 +157,10 @@
         "lider_grupo",
         "conversador"
       ],
-      "puntos_semana": 1000,
-      "puntos_mes": 1000,
-      "puntos_dia": 304,
-      "ultima_actividad": 1797512078000,
+      "puntos_semana": 1001,
+      "puntos_mes": 1001,
+      "puntos_dia": 305,
+      "ultima_actividad": 1797522839000,
       "nombre_base": "Alltoowell 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
