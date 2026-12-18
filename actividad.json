@@ -112,7 +112,7 @@
     },
     "623527288964644881": {
       "mensajes": 28,
-      "voz_min_activo": 1307,
+      "voz_min_activo": 1312,
       "voz_min_mute": 8,
       "voz_madrugada_min": 533,
       "pings_creados": 4,
@@ -131,10 +131,10 @@
         "ayudante",
         "voz_pueblo"
       ],
-      "puntos_semana": 4472,
-      "puntos_mes": 4472,
-      "puntos_dia": 1077,
-      "ultima_actividad": 1797615546000,
+      "puntos_semana": 4487,
+      "puntos_mes": 4487,
+      "puntos_dia": 1092,
+      "ultima_actividad": 1797615846000,
       "nombre_base": "conquistion",
       "asistencia_racha": 0,
       "asistencia_total": 0,
