@@ -56,7 +56,7 @@
       "roles_guardados": []
     },
     "527938951692943371": {
-      "mensajes": 33,
+      "mensajes": 34,
       "voz_min_activo": 666,
       "voz_min_mute": 0,
       "voz_madrugada_min": 221,
@@ -72,10 +72,10 @@
         "alma_canal",
         "insomne"
       ],
-      "puntos_semana": 2246,
-      "puntos_mes": 2246,
-      "puntos_dia": 543,
-      "ultima_actividad": 1797566455000,
+      "puntos_semana": 2247,
+      "puntos_mes": 2247,
+      "puntos_dia": 544,
+      "ultima_actividad": 1797567962000,
       "nombre_base": "MRfischman 👋 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -111,10 +111,10 @@
       "roles_guardados": []
     },
     "623527288964644881": {
-      "mensajes": 20,
-      "voz_min_activo": 1123,
+      "mensajes": 21,
+      "voz_min_activo": 1128,
       "voz_min_mute": 8,
-      "voz_madrugada_min": 364,
+      "voz_madrugada_min": 369,
       "pings_creados": 4,
       "pings_anotados": 3,
       "rol_tanque": 0,
@@ -130,10 +130,10 @@
         "insomne",
         "ayudante"
       ],
-      "puntos_semana": 3862,
-      "puntos_mes": 3862,
-      "puntos_dia": 467,
-      "ultima_actividad": 1797567835000,
+      "puntos_semana": 3878,
+      "puntos_mes": 3878,
+      "puntos_dia": 483,
+      "ultima_actividad": 1797568135000,
       "nombre_base": "conquistion",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -601,6 +601,29 @@
       "puntos_dia": 11,
       "ultima_actividad": 1797558956000,
       "nombre_base": "Yare2.0",
+      "asistencia_racha": 0,
+      "asistencia_total": 0,
+      "roles_guardados": []
+    },
+    "973743928312492042": {
+      "mensajes": 1,
+      "voz_min_activo": 3,
+      "voz_min_mute": 0,
+      "voz_madrugada_min": 3,
+      "pings_creados": 0,
+      "pings_anotados": 0,
+      "rol_tanque": 0,
+      "rol_healer": 0,
+      "rol_dps": 0,
+      "rol_soporte": 0,
+      "logros": [
+        "primer_paso"
+      ],
+      "puntos_semana": 20,
+      "puntos_mes": 20,
+      "puntos_dia": 20,
+      "ultima_actividad": 1797568136000,
+      "nombre_base": "CrissieUwu",
       "asistencia_racha": 0,
       "asistencia_total": 0,
       "roles_guardados": []
