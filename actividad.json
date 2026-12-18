@@ -1,7 +1,7 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 38,
+      "mensajes": 39,
       "voz_min_activo": 566,
       "voz_min_mute": 58,
       "voz_madrugada_min": 100,
@@ -18,10 +18,10 @@
         "ayudante",
         "alma_canal"
       ],
-      "puntos_semana": 2094,
-      "puntos_mes": 2094,
-      "puntos_dia": 137,
-      "ultima_actividad": 1797603017000,
+      "puntos_semana": 2095,
+      "puntos_mes": 2095,
+      "puntos_dia": 138,
+      "ultima_actividad": 1797612160000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
