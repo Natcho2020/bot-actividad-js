@@ -1,7 +1,7 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 42,
+      "mensajes": 44,
       "voz_min_activo": 566,
       "voz_min_mute": 58,
       "voz_madrugada_min": 100,
@@ -18,10 +18,10 @@
         "ayudante",
         "alma_canal"
       ],
-      "puntos_semana": 2098,
-      "puntos_mes": 2098,
-      "puntos_dia": 141,
-      "ultima_actividad": 1797616476000,
+      "puntos_semana": 2100,
+      "puntos_mes": 2100,
+      "puntos_dia": 143,
+      "ultima_actividad": 1797616770000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -111,8 +111,8 @@
       "roles_guardados": []
     },
     "623527288964644881": {
-      "mensajes": 34,
-      "voz_min_activo": 1322,
+      "mensajes": 35,
+      "voz_min_activo": 1327,
       "voz_min_mute": 8,
       "voz_madrugada_min": 533,
       "pings_creados": 4,
@@ -131,17 +131,17 @@
         "ayudante",
         "voz_pueblo"
       ],
-      "puntos_semana": 4523,
-      "puntos_mes": 4523,
-      "puntos_dia": 1128,
-      "ultima_actividad": 1797616478000,
+      "puntos_semana": 4539,
+      "puntos_mes": 4539,
+      "puntos_dia": 1144,
+      "ultima_actividad": 1797616746000,
       "nombre_base": "conquistion",
       "asistencia_racha": 0,
       "asistencia_total": 0,
       "roles_guardados": []
     },
     "252959825443553282": {
-      "mensajes": 57,
+      "mensajes": 58,
       "voz_min_activo": 248,
       "voz_min_mute": 0,
       "voz_madrugada_min": 52,
@@ -158,10 +158,10 @@
         "lider_grupo",
         "conversador"
       ],
-      "puntos_semana": 1071,
-      "puntos_mes": 1071,
-      "puntos_dia": 0,
-      "ultima_actividad": 1797549232000,
+      "puntos_semana": 1072,
+      "puntos_mes": 1072,
+      "puntos_dia": 1,
+      "ultima_actividad": 1797616707000,
       "nombre_base": "Alltoowell 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -679,7 +679,7 @@
     },
     "681186529682653227": {
       "mensajes": 1,
-      "voz_min_activo": 0,
+      "voz_min_activo": 5,
       "voz_min_mute": 0,
       "voz_madrugada_min": 0,
       "pings_creados": 0,
@@ -691,10 +691,10 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 11,
-      "puntos_mes": 11,
-      "puntos_dia": 11,
-      "ultima_actividad": 1797616408000,
+      "puntos_semana": 26,
+      "puntos_mes": 26,
+      "puntos_dia": 26,
+      "ultima_actividad": 1797616746000,
       "nombre_base": "Belzebu",
       "asistencia_racha": 0,
       "asistencia_total": 0,
