@@ -1,7 +1,7 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 44,
+      "mensajes": 45,
       "voz_min_activo": 566,
       "voz_min_mute": 58,
       "voz_madrugada_min": 100,
@@ -18,10 +18,10 @@
         "ayudante",
         "alma_canal"
       ],
-      "puntos_semana": 2100,
-      "puntos_mes": 2100,
-      "puntos_dia": 143,
-      "ultima_actividad": 1797616770000,
+      "puntos_semana": 2101,
+      "puntos_mes": 2101,
+      "puntos_dia": 144,
+      "ultima_actividad": 1797616835000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -112,7 +112,7 @@
     },
     "623527288964644881": {
       "mensajes": 35,
-      "voz_min_activo": 1327,
+      "voz_min_activo": 1332,
       "voz_min_mute": 8,
       "voz_madrugada_min": 533,
       "pings_creados": 4,
@@ -131,10 +131,10 @@
         "ayudante",
         "voz_pueblo"
       ],
-      "puntos_semana": 4539,
-      "puntos_mes": 4539,
-      "puntos_dia": 1144,
-      "ultima_actividad": 1797616746000,
+      "puntos_semana": 4554,
+      "puntos_mes": 4554,
+      "puntos_dia": 1159,
+      "ultima_actividad": 1797617046000,
       "nombre_base": "conquistion",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -679,7 +679,7 @@
     },
     "681186529682653227": {
       "mensajes": 1,
-      "voz_min_activo": 5,
+      "voz_min_activo": 10,
       "voz_min_mute": 0,
       "voz_madrugada_min": 0,
       "pings_creados": 0,
@@ -691,10 +691,10 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 26,
-      "puntos_mes": 26,
-      "puntos_dia": 26,
-      "ultima_actividad": 1797616746000,
+      "puntos_semana": 41,
+      "puntos_mes": 41,
+      "puntos_dia": 41,
+      "ultima_actividad": 1797617047000,
       "nombre_base": "Belzebu",
       "asistencia_racha": 0,
       "asistencia_total": 0,
