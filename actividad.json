@@ -560,7 +560,7 @@
       "roles_guardados": []
     },
     "553332133515624478": {
-      "mensajes": 6,
+      "mensajes": 8,
       "voz_min_activo": 105,
       "voz_min_mute": 1,
       "voz_madrugada_min": 0,
@@ -574,10 +574,10 @@
         "primer_paso",
         "miembro_activo"
       ],
-      "puntos_semana": 342,
-      "puntos_mes": 342,
-      "puntos_dia": 342,
-      "ultima_actividad": 1797612657000,
+      "puntos_semana": 344,
+      "puntos_mes": 344,
+      "puntos_dia": 344,
+      "ultima_actividad": 1797614284000,
       "nombre_base": "Pelukn",
       "asistencia_racha": 0,
       "asistencia_total": 0,
