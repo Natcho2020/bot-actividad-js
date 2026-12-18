@@ -82,7 +82,7 @@
       "roles_guardados": []
     },
     "1416223280033173625": {
-      "mensajes": 99,
+      "mensajes": 100,
       "voz_min_activo": 647,
       "voz_min_mute": 0,
       "voz_madrugada_min": 278,
@@ -101,10 +101,10 @@
         "ayudante",
         "dps"
       ],
-      "puntos_semana": 2330,
-      "puntos_mes": 2330,
-      "puntos_dia": 354,
-      "ultima_actividad": 1797609473000,
+      "puntos_semana": 2331,
+      "puntos_mes": 2331,
+      "puntos_dia": 355,
+      "ultima_actividad": 1797611591000,
       "nombre_base": "Ashuramba",
       "asistencia_racha": 0,
       "asistencia_total": 0,
