@@ -1,7 +1,7 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 50,
+      "mensajes": 51,
       "voz_min_activo": 873,
       "voz_min_mute": 60,
       "voz_madrugada_min": 100,
@@ -23,10 +23,10 @@
         "tanque_fiel",
         "dps"
       ],
-      "puntos_semana": 3369,
-      "puntos_mes": 3369,
-      "puntos_dia": 442,
-      "ultima_actividad": 1797687166000,
+      "puntos_semana": 3370,
+      "puntos_mes": 3370,
+      "puntos_dia": 443,
+      "ultima_actividad": 1797690373000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -88,7 +88,7 @@
       "roles_guardados": []
     },
     "1416223280033173625": {
-      "mensajes": 123,
+      "mensajes": 127,
       "voz_min_activo": 886,
       "voz_min_mute": 0,
       "voz_madrugada_min": 278,
@@ -107,10 +107,10 @@
         "ayudante",
         "dps"
       ],
-      "puntos_semana": 3071,
-      "puntos_mes": 3071,
-      "puntos_dia": 383,
-      "ultima_actividad": 1797689855000,
+      "puntos_semana": 3075,
+      "puntos_mes": 3075,
+      "puntos_dia": 387,
+      "ultima_actividad": 1797690524000,
       "nombre_base": "Ashuramba",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -293,7 +293,7 @@
     "760713993236643942": {
       "mensajes": 1,
       "voz_min_activo": 417,
-      "voz_min_mute": 164,
+      "voz_min_mute": 169,
       "voz_madrugada_min": 27,
       "pings_creados": 0,
       "pings_anotados": 2,
@@ -306,10 +306,10 @@
         "miembro_activo",
         "alma_canal"
       ],
-      "puntos_semana": 1521,
-      "puntos_mes": 1521,
-      "puntos_dia": 78,
-      "ultima_actividad": 1797690261000,
+      "puntos_semana": 1526,
+      "puntos_mes": 1526,
+      "puntos_dia": 83,
+      "ultima_actividad": 1797690561000,
       "nombre_base": "wesitoZ",
       "asistencia_racha": 0,
       "asistencia_total": 0,
