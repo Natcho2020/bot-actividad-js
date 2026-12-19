@@ -740,6 +740,29 @@
       "asistencia_racha": 0,
       "asistencia_total": 0,
       "roles_guardados": []
+    },
+    "1504693943441424418": {
+      "mensajes": 1,
+      "voz_min_activo": 0,
+      "voz_min_mute": 0,
+      "voz_madrugada_min": 0,
+      "pings_creados": 0,
+      "pings_anotados": 0,
+      "rol_tanque": 0,
+      "rol_healer": 0,
+      "rol_dps": 0,
+      "rol_soporte": 0,
+      "logros": [
+        "primer_paso"
+      ],
+      "puntos_semana": 11,
+      "puntos_mes": 11,
+      "puntos_dia": 11,
+      "ultima_actividad": 1797693072000,
+      "nombre_base": "Santhory94",
+      "asistencia_racha": 0,
+      "asistencia_total": 0,
+      "roles_guardados": []
     }
   }
 }
