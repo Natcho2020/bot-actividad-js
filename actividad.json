@@ -120,7 +120,7 @@
       "roles_guardados": []
     },
     "623527288964644881": {
-      "mensajes": 54,
+      "mensajes": 55,
       "voz_min_activo": 1897,
       "voz_min_mute": 8,
       "voz_madrugada_min": 666,
@@ -143,10 +143,10 @@
         "trio_hierro",
         "conversador"
       ],
-      "puntos_semana": 6528,
-      "puntos_mes": 6528,
-      "puntos_dia": 617,
-      "ultima_actividad": 1797667573000,
+      "puntos_semana": 6529,
+      "puntos_mes": 6529,
+      "puntos_dia": 618,
+      "ultima_actividad": 1797703511000,
       "nombre_base": "conquistion",
       "asistencia_racha": 0,
       "asistencia_total": 0,
