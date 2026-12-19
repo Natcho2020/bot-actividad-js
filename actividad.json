@@ -88,7 +88,7 @@
       "roles_guardados": []
     },
     "1416223280033173625": {
-      "mensajes": 122,
+      "mensajes": 123,
       "voz_min_activo": 886,
       "voz_min_mute": 0,
       "voz_madrugada_min": 278,
@@ -107,10 +107,10 @@
         "ayudante",
         "dps"
       ],
-      "puntos_semana": 3070,
-      "puntos_mes": 3070,
-      "puntos_dia": 382,
-      "ultima_actividad": 1797689006000,
+      "puntos_semana": 3071,
+      "puntos_mes": 3071,
+      "puntos_dia": 383,
+      "ultima_actividad": 1797689855000,
       "nombre_base": "Ashuramba",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -293,7 +293,7 @@
     "760713993236643942": {
       "mensajes": 1,
       "voz_min_activo": 417,
-      "voz_min_mute": 154,
+      "voz_min_mute": 159,
       "voz_madrugada_min": 27,
       "pings_creados": 0,
       "pings_anotados": 2,
@@ -306,10 +306,10 @@
         "miembro_activo",
         "alma_canal"
       ],
-      "puntos_semana": 1511,
-      "puntos_mes": 1511,
-      "puntos_dia": 68,
-      "ultima_actividad": 1797689660000,
+      "puntos_semana": 1516,
+      "puntos_mes": 1516,
+      "puntos_dia": 73,
+      "ultima_actividad": 1797689960000,
       "nombre_base": "wesitoZ",
       "asistencia_racha": 0,
       "asistencia_total": 0,
