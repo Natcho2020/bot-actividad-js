@@ -1,7 +1,7 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 49,
+      "mensajes": 50,
       "voz_min_activo": 873,
       "voz_min_mute": 60,
       "voz_madrugada_min": 100,
@@ -17,12 +17,13 @@
         "convocador",
         "ayudante",
         "alma_canal",
-        "trio_hierro"
+        "trio_hierro",
+        "conversador"
       ],
-      "puntos_semana": 3108,
-      "puntos_mes": 3108,
-      "puntos_dia": 181,
-      "ultima_actividad": 1797645648000,
+      "puntos_semana": 3134,
+      "puntos_mes": 3134,
+      "puntos_dia": 207,
+      "ultima_actividad": 1797684382000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
