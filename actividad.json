@@ -1,7 +1,7 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 58,
+      "mensajes": 59,
       "voz_min_activo": 873,
       "voz_min_mute": 60,
       "voz_madrugada_min": 100,
@@ -23,10 +23,10 @@
         "tanque_fiel",
         "dps"
       ],
-      "puntos_semana": 3377,
-      "puntos_mes": 3377,
-      "puntos_dia": 450,
-      "ultima_actividad": 1797705020000,
+      "puntos_semana": 3378,
+      "puntos_mes": 3378,
+      "puntos_dia": 451,
+      "ultima_actividad": 1797709243000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -91,7 +91,7 @@
       "roles_guardados": []
     },
     "1416223280033173625": {
-      "mensajes": 136,
+      "mensajes": 137,
       "voz_min_activo": 886,
       "voz_min_mute": 0,
       "voz_madrugada_min": 278,
@@ -110,10 +110,10 @@
         "ayudante",
         "dps"
       ],
-      "puntos_semana": 3084,
-      "puntos_mes": 3084,
-      "puntos_dia": 396,
-      "ultima_actividad": 1797707591000,
+      "puntos_semana": 3085,
+      "puntos_mes": 3085,
+      "puntos_dia": 397,
+      "ultima_actividad": 1797709325000,
       "nombre_base": "Ashuramba",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -761,6 +761,29 @@
       "puntos_dia": 11,
       "ultima_actividad": 1797693072000,
       "nombre_base": "Santhory94",
+      "asistencia_racha": 0,
+      "asistencia_total": 0,
+      "roles_guardados": []
+    },
+    "452249904987897886": {
+      "mensajes": 1,
+      "voz_min_activo": 0,
+      "voz_min_mute": 0,
+      "voz_madrugada_min": 0,
+      "pings_creados": 0,
+      "pings_anotados": 0,
+      "rol_tanque": 0,
+      "rol_healer": 0,
+      "rol_dps": 0,
+      "rol_soporte": 0,
+      "logros": [
+        "primer_paso"
+      ],
+      "puntos_semana": 11,
+      "puntos_mes": 11,
+      "puntos_dia": 11,
+      "ultima_actividad": 1797709344000,
+      "nombre_base": "ShonSalchichon",
       "asistencia_racha": 0,
       "asistencia_total": 0,
       "roles_guardados": []
