@@ -2,7 +2,7 @@
   "users": {
     "371870180239998986": {
       "mensajes": 59,
-      "voz_min_activo": 890,
+      "voz_min_activo": 895,
       "voz_min_mute": 60,
       "voz_madrugada_min": 100,
       "pings_creados": 4,
@@ -23,10 +23,10 @@
         "tanque_fiel",
         "dps"
       ],
-      "puntos_semana": 3429,
-      "puntos_mes": 3429,
-      "puntos_dia": 502,
-      "ultima_actividad": 1797715768000,
+      "puntos_semana": 3444,
+      "puntos_mes": 3444,
+      "puntos_dia": 517,
+      "ultima_actividad": 1797716068000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -320,7 +320,7 @@
     },
     "715742723763732521": {
       "mensajes": 1,
-      "voz_min_activo": 1077,
+      "voz_min_activo": 1082,
       "voz_min_mute": 0,
       "voz_madrugada_min": 99,
       "pings_creados": 0,
@@ -334,10 +334,10 @@
         "alma_canal",
         "primer_paso"
       ],
-      "puntos_semana": 3337,
-      "puntos_mes": 3337,
-      "puntos_dia": 357,
-      "ultima_actividad": 1797715768000,
+      "puntos_semana": 3352,
+      "puntos_mes": 3352,
+      "puntos_dia": 372,
+      "ultima_actividad": 1797716068000,
       "nombre_base": "Hunk30",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -784,6 +784,29 @@
       "puntos_dia": 11,
       "ultima_actividad": 1797709344000,
       "nombre_base": "ShonSalchichon",
+      "asistencia_racha": 0,
+      "asistencia_total": 0,
+      "roles_guardados": []
+    },
+    "917078348004478977": {
+      "mensajes": 2,
+      "voz_min_activo": 0,
+      "voz_min_mute": 0,
+      "voz_madrugada_min": 0,
+      "pings_creados": 0,
+      "pings_anotados": 0,
+      "rol_tanque": 0,
+      "rol_healer": 0,
+      "rol_dps": 0,
+      "rol_soporte": 0,
+      "logros": [
+        "primer_paso"
+      ],
+      "puntos_semana": 12,
+      "puntos_mes": 12,
+      "puntos_dia": 12,
+      "ultima_actividad": 1797715902000,
+      "nombre_base": "titico7078",
       "asistencia_racha": 0,
       "asistencia_total": 0,
       "roles_guardados": []
