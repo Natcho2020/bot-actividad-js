@@ -1,7 +1,7 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 51,
+      "mensajes": 52,
       "voz_min_activo": 873,
       "voz_min_mute": 60,
       "voz_madrugada_min": 100,
@@ -23,17 +23,17 @@
         "tanque_fiel",
         "dps"
       ],
-      "puntos_semana": 3370,
-      "puntos_mes": 3370,
-      "puntos_dia": 443,
-      "ultima_actividad": 1797690373000,
+      "puntos_semana": 3371,
+      "puntos_mes": 3371,
+      "puntos_dia": 444,
+      "ultima_actividad": 1797694377000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
       "roles_guardados": []
     },
     "841029767969243186": {
-      "mensajes": 218,
+      "mensajes": 221,
       "voz_min_activo": 931,
       "voz_min_mute": 119,
       "voz_madrugada_min": 129,
@@ -52,17 +52,17 @@
         "alma_canal",
         "charlatan"
       ],
-      "puntos_semana": 3490,
-      "puntos_mes": 3490,
-      "puntos_dia": 172,
-      "ultima_actividad": 1797694089000,
+      "puntos_semana": 3493,
+      "puntos_mes": 3493,
+      "puntos_dia": 175,
+      "ultima_actividad": 1797694233000,
       "nombre_base": "Dasquezleon 👋 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
       "roles_guardados": []
     },
     "527938951692943371": {
-      "mensajes": 49,
+      "mensajes": 50,
       "voz_min_activo": 779,
       "voz_min_mute": 0,
       "voz_madrugada_min": 221,
@@ -78,12 +78,13 @@
         "alma_canal",
         "insomne",
         "ayudante",
-        "dps"
+        "dps",
+        "conversador"
       ],
-      "puntos_semana": 2681,
-      "puntos_mes": 2681,
-      "puntos_dia": 247,
-      "ultima_actividad": 1797694137000,
+      "puntos_semana": 2707,
+      "puntos_mes": 2707,
+      "puntos_dia": 273,
+      "ultima_actividad": 1797694232000,
       "nombre_base": "MRfischman 👋 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
