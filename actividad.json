@@ -408,7 +408,7 @@
     },
     "1117668112200892456": {
       "mensajes": 1,
-      "voz_min_activo": 456,
+      "voz_min_activo": 458,
       "voz_min_mute": 50,
       "voz_madrugada_min": 153,
       "pings_creados": 0,
@@ -422,10 +422,10 @@
         "alma_canal",
         "primer_paso"
       ],
-      "puntos_semana": 1524,
-      "puntos_mes": 1524,
-      "puntos_dia": 260,
-      "ultima_actividad": 1797652451000,
+      "puntos_semana": 1530,
+      "puntos_mes": 1530,
+      "puntos_dia": 266,
+      "ultima_actividad": 1797652571000,
       "nombre_base": "yungmorell",
       "asistencia_racha": 0,
       "asistencia_total": 0,
