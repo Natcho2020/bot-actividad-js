@@ -1,7 +1,7 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 53,
+      "mensajes": 55,
       "voz_min_activo": 873,
       "voz_min_mute": 60,
       "voz_madrugada_min": 100,
@@ -23,10 +23,10 @@
         "tanque_fiel",
         "dps"
       ],
-      "puntos_semana": 3372,
-      "puntos_mes": 3372,
-      "puntos_dia": 445,
-      "ultima_actividad": 1797695996000,
+      "puntos_semana": 3374,
+      "puntos_mes": 3374,
+      "puntos_dia": 447,
+      "ultima_actividad": 1797699102000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
