@@ -1,7 +1,7 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 56,
+      "mensajes": 57,
       "voz_min_activo": 873,
       "voz_min_mute": 60,
       "voz_madrugada_min": 100,
@@ -23,10 +23,10 @@
         "tanque_fiel",
         "dps"
       ],
-      "puntos_semana": 3375,
-      "puntos_mes": 3375,
-      "puntos_dia": 448,
-      "ultima_actividad": 1797704668000,
+      "puntos_semana": 3376,
+      "puntos_mes": 3376,
+      "puntos_dia": 449,
+      "ultima_actividad": 1797704966000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -180,7 +180,7 @@
       "roles_guardados": []
     },
     "1372202294275477567": {
-      "mensajes": 7,
+      "mensajes": 8,
       "voz_min_activo": 0,
       "voz_min_mute": 8,
       "voz_madrugada_min": 0,
@@ -195,10 +195,10 @@
         "ayudante",
         "dps"
       ],
-      "puntos_semana": 175,
-      "puntos_mes": 175,
-      "puntos_dia": 34,
-      "ultima_actividad": 1797703987000,
+      "puntos_semana": 176,
+      "puntos_mes": 176,
+      "puntos_dia": 35,
+      "ultima_actividad": 1797704776000,
       "nombre_base": "queenrose.01 🦉🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
