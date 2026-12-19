@@ -1,8 +1,8 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 61,
-      "voz_min_activo": 910,
+      "mensajes": 62,
+      "voz_min_activo": 915,
       "voz_min_mute": 60,
       "voz_madrugada_min": 100,
       "pings_creados": 4,
@@ -23,10 +23,10 @@
         "tanque_fiel",
         "dps"
       ],
-      "puntos_semana": 3491,
-      "puntos_mes": 3491,
-      "puntos_dia": 564,
-      "ultima_actividad": 1797716969000,
+      "puntos_semana": 3507,
+      "puntos_mes": 3507,
+      "puntos_dia": 580,
+      "ultima_actividad": 1797717269000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -320,7 +320,7 @@
     },
     "715742723763732521": {
       "mensajes": 1,
-      "voz_min_activo": 1097,
+      "voz_min_activo": 1102,
       "voz_min_mute": 0,
       "voz_madrugada_min": 99,
       "pings_creados": 0,
@@ -335,10 +335,10 @@
         "primer_paso",
         "ayudante"
       ],
-      "puntos_semana": 3452,
-      "puntos_mes": 3452,
-      "puntos_dia": 472,
-      "ultima_actividad": 1797716969000,
+      "puntos_semana": 3467,
+      "puntos_mes": 3467,
+      "puntos_dia": 487,
+      "ultima_actividad": 1797717269000,
       "nombre_base": "Hunk30",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -790,7 +790,7 @@
       "roles_guardados": []
     },
     "917078348004478977": {
-      "mensajes": 3,
+      "mensajes": 5,
       "voz_min_activo": 2,
       "voz_min_mute": 0,
       "voz_madrugada_min": 0,
@@ -803,10 +803,10 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 19,
-      "puntos_mes": 19,
-      "puntos_dia": 19,
-      "ultima_actividad": 1797716979000,
+      "puntos_semana": 21,
+      "puntos_mes": 21,
+      "puntos_dia": 21,
+      "ultima_actividad": 1797717037000,
       "nombre_base": "titico7078",
       "asistencia_racha": 0,
       "asistencia_total": 0,
