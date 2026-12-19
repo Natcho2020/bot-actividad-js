@@ -2,7 +2,7 @@
   "users": {
     "371870180239998986": {
       "mensajes": 66,
-      "voz_min_activo": 945,
+      "voz_min_activo": 950,
       "voz_min_mute": 60,
       "voz_madrugada_min": 100,
       "pings_creados": 4,
@@ -23,10 +23,10 @@
         "tanque_fiel",
         "dps"
       ],
-      "puntos_semana": 3601,
-      "puntos_mes": 3601,
-      "puntos_dia": 674,
-      "ultima_actividad": 1797719069000,
+      "puntos_semana": 3616,
+      "puntos_mes": 3616,
+      "puntos_dia": 689,
+      "ultima_actividad": 1797719369000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -62,7 +62,7 @@
       "roles_guardados": []
     },
     "527938951692943371": {
-      "mensajes": 53,
+      "mensajes": 56,
       "voz_min_activo": 779,
       "voz_min_mute": 0,
       "voz_madrugada_min": 221,
@@ -81,10 +81,10 @@
         "dps",
         "conversador"
       ],
-      "puntos_semana": 2710,
-      "puntos_mes": 2710,
-      "puntos_dia": 276,
-      "ultima_actividad": 1797705855000,
+      "puntos_semana": 2713,
+      "puntos_mes": 2713,
+      "puntos_dia": 279,
+      "ultima_actividad": 1797719345000,
       "nombre_base": "MRfischman 👋 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -320,7 +320,7 @@
     },
     "715742723763732521": {
       "mensajes": 1,
-      "voz_min_activo": 1132,
+      "voz_min_activo": 1137,
       "voz_min_mute": 0,
       "voz_madrugada_min": 99,
       "pings_creados": 0,
@@ -335,10 +335,10 @@
         "primer_paso",
         "ayudante"
       ],
-      "puntos_semana": 3557,
-      "puntos_mes": 3557,
-      "puntos_dia": 577,
-      "ultima_actividad": 1797719069000,
+      "puntos_semana": 3572,
+      "puntos_mes": 3572,
+      "puntos_dia": 592,
+      "ultima_actividad": 1797719369000,
       "nombre_base": "Hunk30",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -790,7 +790,7 @@
       "roles_guardados": []
     },
     "917078348004478977": {
-      "mensajes": 10,
+      "mensajes": 13,
       "voz_min_activo": 2,
       "voz_min_mute": 0,
       "voz_madrugada_min": 0,
@@ -803,10 +803,10 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 26,
-      "puntos_mes": 26,
-      "puntos_dia": 26,
-      "ultima_actividad": 1797717508000,
+      "puntos_semana": 29,
+      "puntos_mes": 29,
+      "puntos_dia": 29,
+      "ultima_actividad": 1797719297000,
       "nombre_base": "titico7078",
       "asistencia_racha": 0,
       "asistencia_total": 0,
