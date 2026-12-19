@@ -29,7 +29,7 @@
       "roles_guardados": []
     },
     "841029767969243186": {
-      "mensajes": 199,
+      "mensajes": 200,
       "voz_min_activo": 931,
       "voz_min_mute": 119,
       "voz_madrugada_min": 129,
@@ -45,12 +45,13 @@
         "conversador",
         "ayudante",
         "dps",
-        "alma_canal"
+        "alma_canal",
+        "charlatan"
       ],
-      "puntos_semana": 3421,
-      "puntos_mes": 3421,
-      "puntos_dia": 103,
-      "ultima_actividad": 1797679762000,
+      "puntos_semana": 3472,
+      "puntos_mes": 3472,
+      "puntos_dia": 154,
+      "ultima_actividad": 1797679795000,
       "nombre_base": "Dasquezleon 👋 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
