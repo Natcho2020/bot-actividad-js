@@ -122,7 +122,7 @@
       "roles_guardados": []
     },
     "623527288964644881": {
-      "mensajes": 59,
+      "mensajes": 60,
       "voz_min_activo": 2072,
       "voz_min_mute": 8,
       "voz_madrugada_min": 726,
@@ -145,10 +145,10 @@
         "trio_hierro",
         "conversador"
       ],
-      "puntos_semana": 7138,
-      "puntos_mes": 7138,
-      "puntos_dia": 608,
-      "ultima_actividad": 1797786875000,
+      "puntos_semana": 7139,
+      "puntos_mes": 7139,
+      "puntos_dia": 609,
+      "ultima_actividad": 1797786980000,
       "nombre_base": "conquistion",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -628,7 +628,7 @@
     },
     "973743928312492042": {
       "mensajes": 1,
-      "voz_min_activo": 206,
+      "voz_min_activo": 210,
       "voz_min_mute": 0,
       "voz_madrugada_min": 108,
       "pings_creados": 0,
@@ -641,10 +641,10 @@
         "primer_paso",
         "miembro_activo"
       ],
-      "puntos_semana": 639,
-      "puntos_mes": 639,
-      "puntos_dia": 186,
-      "ultima_actividad": 1797736173000,
+      "puntos_semana": 651,
+      "puntos_mes": 651,
+      "puntos_dia": 198,
+      "ultima_actividad": 1797787126000,
       "nombre_base": "CrissieUwu",
       "asistencia_racha": 0,
       "asistencia_total": 0,
