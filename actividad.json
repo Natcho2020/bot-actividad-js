@@ -92,7 +92,7 @@
     },
     "1416223280033173625": {
       "mensajes": 137,
-      "voz_min_activo": 1202,
+      "voz_min_activo": 1207,
       "voz_min_mute": 0,
       "voz_madrugada_min": 278,
       "pings_creados": 0,
@@ -108,12 +108,13 @@
         "insomne",
         "alma_canal",
         "ayudante",
-        "dps"
+        "dps",
+        "voz_pueblo"
       ],
-      "puntos_semana": 4033,
-      "puntos_mes": 4033,
-      "puntos_dia": 672,
-      "ultima_actividad": 1797780525000,
+      "puntos_semana": 4098,
+      "puntos_mes": 4098,
+      "puntos_dia": 737,
+      "ultima_actividad": 1797780883000,
       "nombre_base": "Ashuramba",
       "asistencia_racha": 0,
       "asistencia_total": 0,
