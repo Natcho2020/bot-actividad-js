@@ -1,8 +1,8 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 73,
-      "voz_min_activo": 1194,
+      "mensajes": 74,
+      "voz_min_activo": 1199,
       "voz_min_mute": 120,
       "voz_madrugada_min": 100,
       "pings_creados": 5,
@@ -23,10 +23,10 @@
         "tanque_fiel",
         "dps"
       ],
-      "puntos_semana": 4495,
-      "puntos_mes": 4495,
-      "puntos_dia": 434,
-      "ultima_actividad": 1797809031000,
+      "puntos_semana": 4511,
+      "puntos_mes": 4511,
+      "puntos_dia": 450,
+      "ultima_actividad": 1797809370000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -93,7 +93,7 @@
     },
     "1416223280033173625": {
       "mensajes": 140,
-      "voz_min_activo": 1370,
+      "voz_min_activo": 1375,
       "voz_min_mute": 0,
       "voz_madrugada_min": 278,
       "pings_creados": 0,
@@ -112,10 +112,10 @@
         "dps",
         "voz_pueblo"
       ],
-      "puntos_semana": 4620,
-      "puntos_mes": 4620,
-      "puntos_dia": 1259,
-      "ultima_actividad": 1797809031000,
+      "puntos_semana": 4635,
+      "puntos_mes": 4635,
+      "puntos_dia": 1274,
+      "ultima_actividad": 1797809331000,
       "nombre_base": "Ashuramba",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -322,7 +322,7 @@
     },
     "715742723763732521": {
       "mensajes": 1,
-      "voz_min_activo": 1452,
+      "voz_min_activo": 1457,
       "voz_min_mute": 0,
       "voz_madrugada_min": 99,
       "pings_creados": 0,
@@ -338,10 +338,10 @@
         "ayudante",
         "voz_pueblo"
       ],
-      "puntos_semana": 4567,
-      "puntos_mes": 4567,
-      "puntos_dia": 495,
-      "ultima_actividad": 1797809031000,
+      "puntos_semana": 4582,
+      "puntos_mes": 4582,
+      "puntos_dia": 510,
+      "ultima_actividad": 1797809331000,
       "nombre_base": "Hunk30",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -628,7 +628,7 @@
     },
     "973743928312492042": {
       "mensajes": 1,
-      "voz_min_activo": 575,
+      "voz_min_activo": 580,
       "voz_min_mute": 0,
       "voz_madrugada_min": 108,
       "pings_creados": 0,
@@ -642,10 +642,10 @@
         "miembro_activo",
         "alma_canal"
       ],
-      "puntos_semana": 1771,
-      "puntos_mes": 1771,
-      "puntos_dia": 1318,
-      "ultima_actividad": 1797809031000,
+      "puntos_semana": 1786,
+      "puntos_mes": 1786,
+      "puntos_dia": 1333,
+      "ultima_actividad": 1797809331000,
       "nombre_base": "CrissieUwu",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -841,7 +841,7 @@
       "roles_guardados": []
     },
     "954179221612290058": {
-      "mensajes": 3,
+      "mensajes": 4,
       "voz_min_activo": 58,
       "voz_min_mute": 3,
       "voz_madrugada_min": 0,
@@ -854,10 +854,10 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 190,
-      "puntos_mes": 190,
-      "puntos_dia": 190,
-      "ultima_actividad": 1797799549000,
+      "puntos_semana": 191,
+      "puntos_mes": 191,
+      "puntos_dia": 191,
+      "ultima_actividad": 1797809317000,
       "nombre_base": "joelavhahsh",
       "asistencia_racha": 0,
       "asistencia_total": 0,
