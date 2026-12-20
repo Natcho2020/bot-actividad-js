@@ -33,7 +33,7 @@
       "roles_guardados": []
     },
     "841029767969243186": {
-      "mensajes": 245,
+      "mensajes": 246,
       "voz_min_activo": 1100,
       "voz_min_mute": 126,
       "voz_madrugada_min": 129,
@@ -52,10 +52,10 @@
         "alma_canal",
         "charlatan"
       ],
-      "puntos_semana": 4121,
-      "puntos_mes": 4121,
-      "puntos_dia": 256,
-      "ultima_actividad": 1797781658000,
+      "puntos_semana": 4122,
+      "puntos_mes": 4122,
+      "puntos_dia": 257,
+      "ultima_actividad": 1797782905000,
       "nombre_base": "Dasquezleon 👋 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -811,6 +811,29 @@
       "puntos_dia": 0,
       "ultima_actividad": 1797719297000,
       "nombre_base": "titico7078",
+      "asistencia_racha": 0,
+      "asistencia_total": 0,
+      "roles_guardados": []
+    },
+    "681224137943023642": {
+      "mensajes": 1,
+      "voz_min_activo": 0,
+      "voz_min_mute": 0,
+      "voz_madrugada_min": 0,
+      "pings_creados": 0,
+      "pings_anotados": 0,
+      "rol_tanque": 0,
+      "rol_healer": 0,
+      "rol_dps": 0,
+      "rol_soporte": 0,
+      "logros": [
+        "primer_paso"
+      ],
+      "puntos_semana": 11,
+      "puntos_mes": 11,
+      "puntos_dia": 11,
+      "ultima_actividad": 1797782826000,
+      "nombre_base": "🍀! Nocturno🔥👊🏻",
       "asistencia_racha": 0,
       "asistencia_total": 0,
       "roles_guardados": []
