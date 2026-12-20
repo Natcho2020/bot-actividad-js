@@ -1,7 +1,7 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 72,
+      "mensajes": 73,
       "voz_min_activo": 1173,
       "voz_min_mute": 71,
       "voz_madrugada_min": 100,
@@ -23,25 +23,25 @@
         "tanque_fiel",
         "dps"
       ],
-      "puntos_semana": 4382,
-      "puntos_mes": 4382,
-      "puntos_dia": 321,
-      "ultima_actividad": 1797785968000,
+      "puntos_semana": 4383,
+      "puntos_mes": 4383,
+      "puntos_dia": 322,
+      "ultima_actividad": 1797786169000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
       "roles_guardados": []
     },
     "841029767969243186": {
-      "mensajes": 248,
+      "mensajes": 254,
       "voz_min_activo": 1100,
       "voz_min_mute": 126,
       "voz_madrugada_min": 129,
       "pings_creados": 0,
-      "pings_anotados": 9,
+      "pings_anotados": 10,
       "rol_tanque": 0,
       "rol_healer": 2,
-      "rol_dps": 7,
+      "rol_dps": 8,
       "rol_soporte": 0,
       "logros": [
         "primer_paso",
@@ -50,12 +50,13 @@
         "ayudante",
         "dps",
         "alma_canal",
-        "charlatan"
+        "charlatan",
+        "siempre_presente"
       ],
-      "puntos_semana": 4124,
-      "puntos_mes": 4124,
-      "puntos_dia": 259,
-      "ultima_actividad": 1797783466000,
+      "puntos_semana": 4210,
+      "puntos_mes": 4210,
+      "puntos_dia": 345,
+      "ultima_actividad": 1797786157000,
       "nombre_base": "Dasquezleon 👋 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
