@@ -297,7 +297,7 @@
     },
     "760713993236643942": {
       "mensajes": 1,
-      "voz_min_activo": 462,
+      "voz_min_activo": 467,
       "voz_min_mute": 194,
       "voz_madrugada_min": 27,
       "pings_creados": 0,
@@ -311,10 +311,10 @@
         "miembro_activo",
         "alma_canal"
       ],
-      "puntos_semana": 1686,
-      "puntos_mes": 1686,
-      "puntos_dia": 148,
-      "ultima_actividad": 1797792528000,
+      "puntos_semana": 1701,
+      "puntos_mes": 1701,
+      "puntos_dia": 163,
+      "ultima_actividad": 1797792828000,
       "nombre_base": "wesitoZ",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -628,7 +628,7 @@
     },
     "973743928312492042": {
       "mensajes": 1,
-      "voz_min_activo": 300,
+      "voz_min_activo": 305,
       "voz_min_mute": 0,
       "voz_madrugada_min": 108,
       "pings_creados": 0,
@@ -639,12 +639,13 @@
       "rol_soporte": 0,
       "logros": [
         "primer_paso",
-        "miembro_activo"
+        "miembro_activo",
+        "alma_canal"
       ],
-      "puntos_semana": 921,
-      "puntos_mes": 921,
-      "puntos_dia": 468,
-      "ultima_actividad": 1797792528000,
+      "puntos_semana": 961,
+      "puntos_mes": 961,
+      "puntos_dia": 508,
+      "ultima_actividad": 1797792884000,
       "nombre_base": "CrissieUwu",
       "asistencia_racha": 0,
       "asistencia_total": 0,
