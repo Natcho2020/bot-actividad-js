@@ -628,7 +628,7 @@
     },
     "973743928312492042": {
       "mensajes": 1,
-      "voz_min_activo": 240,
+      "voz_min_activo": 245,
       "voz_min_mute": 0,
       "voz_madrugada_min": 108,
       "pings_creados": 0,
@@ -641,10 +641,10 @@
         "primer_paso",
         "miembro_activo"
       ],
-      "puntos_semana": 741,
-      "puntos_mes": 741,
-      "puntos_dia": 288,
-      "ultima_actividad": 1797788927000,
+      "puntos_semana": 756,
+      "puntos_mes": 756,
+      "puntos_dia": 303,
+      "ultima_actividad": 1797789227000,
       "nombre_base": "CrissieUwu",
       "asistencia_racha": 0,
       "asistencia_total": 0,
