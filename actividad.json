@@ -1,13 +1,13 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 71,
+      "mensajes": 72,
       "voz_min_activo": 1173,
       "voz_min_mute": 71,
       "voz_madrugada_min": 100,
-      "pings_creados": 4,
-      "pings_anotados": 7,
-      "rol_tanque": 4,
+      "pings_creados": 5,
+      "pings_anotados": 8,
+      "rol_tanque": 5,
       "rol_healer": 1,
       "rol_dps": 2,
       "rol_soporte": 0,
@@ -23,10 +23,10 @@
         "tanque_fiel",
         "dps"
       ],
-      "puntos_semana": 4301,
-      "puntos_mes": 4301,
-      "puntos_dia": 240,
-      "ultima_actividad": 1797735705000,
+      "puntos_semana": 4382,
+      "puntos_mes": 4382,
+      "puntos_dia": 321,
+      "ultima_actividad": 1797785968000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -91,7 +91,7 @@
       "roles_guardados": []
     },
     "1416223280033173625": {
-      "mensajes": 138,
+      "mensajes": 139,
       "voz_min_activo": 1223,
       "voz_min_mute": 0,
       "voz_madrugada_min": 278,
@@ -111,10 +111,10 @@
         "dps",
         "voz_pueblo"
       ],
-      "puntos_semana": 4147,
-      "puntos_mes": 4147,
-      "puntos_dia": 786,
-      "ultima_actividad": 1797782219000,
+      "puntos_semana": 4148,
+      "puntos_mes": 4148,
+      "puntos_dia": 787,
+      "ultima_actividad": 1797785840000,
       "nombre_base": "Ashuramba",
       "asistencia_racha": 0,
       "asistencia_total": 0,
