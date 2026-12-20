@@ -62,7 +62,7 @@
       "roles_guardados": []
     },
     "527938951692943371": {
-      "mensajes": 60,
+      "mensajes": 62,
       "voz_min_activo": 994,
       "voz_min_mute": 2,
       "voz_madrugada_min": 237,
@@ -81,10 +81,10 @@
         "dps",
         "conversador"
       ],
-      "puntos_semana": 3394,
-      "puntos_mes": 3394,
-      "puntos_dia": 592,
-      "ultima_actividad": 1797781577000,
+      "puntos_semana": 3396,
+      "puntos_mes": 3396,
+      "puntos_dia": 594,
+      "ultima_actividad": 1797783275000,
       "nombre_base": "MRfischman 👋 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
