@@ -34,7 +34,7 @@
       "roles_guardados": []
     },
     "841029767969243186": {
-      "mensajes": 258,
+      "mensajes": 260,
       "voz_min_activo": 1326,
       "voz_min_mute": 152,
       "voz_madrugada_min": 129,
@@ -55,10 +55,10 @@
         "siempre_presente",
         "voz_pueblo"
       ],
-      "puntos_semana": 499,
-      "puntos_mes": 4968,
-      "puntos_dia": 1103,
-      "ultima_actividad": 1797857243000,
+      "puntos_semana": 501,
+      "puntos_mes": 4970,
+      "puntos_dia": 1105,
+      "ultima_actividad": 1797857829000,
       "nombre_base": "Dasquezleon 👋 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
