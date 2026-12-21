@@ -847,7 +847,7 @@
       "roles_guardados": []
     },
     "954179221612290058": {
-      "mensajes": 7,
+      "mensajes": 8,
       "voz_min_activo": 58,
       "voz_min_mute": 3,
       "voz_madrugada_min": 0,
@@ -860,10 +860,10 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 1,
-      "puntos_mes": 194,
-      "puntos_dia": 194,
-      "ultima_actividad": 1797818681000,
+      "puntos_semana": 2,
+      "puntos_mes": 195,
+      "puntos_dia": 195,
+      "ultima_actividad": 1797859047000,
       "nombre_base": "joelavhahsh",
       "asistencia_racha": 0,
       "asistencia_total": 0,
