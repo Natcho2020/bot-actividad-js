@@ -65,8 +65,8 @@
       "roles_guardados": []
     },
     "527938951692943371": {
-      "mensajes": 65,
-      "voz_min_activo": 1337,
+      "mensajes": 66,
+      "voz_min_activo": 1342,
       "voz_min_mute": 2,
       "voz_madrugada_min": 275,
       "pings_creados": 0,
@@ -85,10 +85,10 @@
         "conversador",
         "voz_pueblo"
       ],
-      "puntos_semana": 897,
-      "puntos_mes": 4508,
-      "puntos_dia": 1706,
-      "ultima_actividad": 1797880742000,
+      "puntos_semana": 913,
+      "puntos_mes": 4524,
+      "puntos_dia": 1722,
+      "ultima_actividad": 1797881042000,
       "nombre_base": "MRfischman 👋 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -125,8 +125,8 @@
       "roles_guardados": []
     },
     "623527288964644881": {
-      "mensajes": 67,
-      "voz_min_activo": 2338,
+      "mensajes": 68,
+      "voz_min_activo": 2343,
       "voz_min_mute": 8,
       "voz_madrugada_min": 805,
       "pings_creados": 8,
@@ -148,10 +148,10 @@
         "trio_hierro",
         "conversador"
       ],
-      "puntos_semana": 881,
-      "puntos_mes": 8024,
-      "puntos_dia": 1494,
-      "ultima_actividad": 1797880742000,
+      "puntos_semana": 897,
+      "puntos_mes": 8040,
+      "puntos_dia": 1510,
+      "ultima_actividad": 1797881042000,
       "nombre_base": "conquistion",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -351,8 +351,8 @@
       "roles_guardados": []
     },
     "1367169462062682125": {
-      "mensajes": 0,
-      "voz_min_activo": 967,
+      "mensajes": 2,
+      "voz_min_activo": 972,
       "voz_min_mute": 17,
       "voz_madrugada_min": 266,
       "pings_creados": 0,
@@ -364,12 +364,13 @@
       "logros": [
         "miembro_activo",
         "alma_canal",
-        "insomne"
+        "insomne",
+        "primer_paso"
       ],
-      "puntos_semana": 1750,
-      "puntos_mes": 3083,
-      "puntos_dia": 1764,
-      "ultima_actividad": 1797880742000,
+      "puntos_semana": 1777,
+      "puntos_mes": 3110,
+      "puntos_dia": 1791,
+      "ultima_actividad": 1797881042000,
       "nombre_base": "ITzSaliva24",
       "asistencia_racha": 0,
       "asistencia_total": 0,
