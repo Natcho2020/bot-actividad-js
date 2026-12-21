@@ -2,7 +2,7 @@
   "users": {
     "371870180239998986": {
       "mensajes": 76,
-      "voz_min_activo": 1288,
+      "voz_min_activo": 1293,
       "voz_min_mute": 121,
       "voz_madrugada_min": 100,
       "pings_creados": 5,
@@ -24,10 +24,10 @@
         "dps",
         "voz_pueblo"
       ],
-      "puntos_semana": 4831,
-      "puntos_mes": 4831,
-      "puntos_dia": 770,
-      "ultima_actividad": 1797814732000,
+      "puntos_semana": 12,
+      "puntos_mes": 4846,
+      "puntos_dia": 785,
+      "ultima_actividad": 1797815032000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -35,7 +35,7 @@
     },
     "841029767969243186": {
       "mensajes": 255,
-      "voz_min_activo": 1185,
+      "voz_min_activo": 1190,
       "voz_min_mute": 126,
       "voz_madrugada_min": 129,
       "pings_creados": 0,
@@ -54,10 +54,10 @@
         "charlatan",
         "siempre_presente"
       ],
-      "puntos_semana": 4466,
-      "puntos_mes": 4466,
-      "puntos_dia": 601,
-      "ultima_actividad": 1797814732000,
+      "puntos_semana": 12,
+      "puntos_mes": 4481,
+      "puntos_dia": 616,
+      "ultima_actividad": 1797815032000,
       "nombre_base": "Dasquezleon 👋 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -65,7 +65,7 @@
     },
     "527938951692943371": {
       "mensajes": 64,
-      "voz_min_activo": 1064,
+      "voz_min_activo": 1069,
       "voz_min_mute": 2,
       "voz_madrugada_min": 237,
       "pings_creados": 0,
@@ -83,10 +83,10 @@
         "dps",
         "conversador"
       ],
-      "puntos_semana": 3608,
-      "puntos_mes": 3608,
-      "puntos_dia": 806,
-      "ultima_actividad": 1797814732000,
+      "puntos_semana": 12,
+      "puntos_mes": 3623,
+      "puntos_dia": 821,
+      "ultima_actividad": 1797815032000,
       "nombre_base": "MRfischman 👋 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -94,7 +94,7 @@
     },
     "1416223280033173625": {
       "mensajes": 140,
-      "voz_min_activo": 1461,
+      "voz_min_activo": 1466,
       "voz_min_mute": 4,
       "voz_madrugada_min": 278,
       "pings_creados": 0,
@@ -113,10 +113,10 @@
         "dps",
         "voz_pueblo"
       ],
-      "puntos_semana": 4897,
-      "puntos_mes": 4897,
-      "puntos_dia": 1536,
-      "ultima_actividad": 1797814732000,
+      "puntos_semana": 12,
+      "puntos_mes": 4912,
+      "puntos_dia": 1551,
+      "ultima_actividad": 1797815032000,
       "nombre_base": "Ashuramba",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -146,7 +146,7 @@
         "trio_hierro",
         "conversador"
       ],
-      "puntos_semana": 7143,
+      "puntos_semana": 0,
       "puntos_mes": 7143,
       "puntos_dia": 613,
       "ultima_actividad": 1797793973000,
@@ -173,7 +173,7 @@
         "lider_grupo",
         "conversador"
       ],
-      "puntos_semana": 1085,
+      "puntos_semana": 0,
       "puntos_mes": 1085,
       "puntos_dia": 0,
       "ultima_actividad": 1797721830000,
@@ -198,7 +198,7 @@
         "ayudante",
         "dps"
       ],
-      "puntos_semana": 381,
+      "puntos_semana": 0,
       "puntos_mes": 381,
       "puntos_dia": 188,
       "ultima_actividad": 1797788475000,
@@ -222,7 +222,7 @@
         "primer_paso",
         "miembro_activo"
       ],
-      "puntos_semana": 274,
+      "puntos_semana": 0,
       "puntos_mes": 274,
       "puntos_dia": 0,
       "ultima_actividad": 1797512078000,
@@ -243,7 +243,7 @@
       "rol_dps": 0,
       "rol_soporte": 0,
       "logros": [],
-      "puntos_semana": 70,
+      "puntos_semana": 0,
       "puntos_mes": 70,
       "puntos_dia": 0,
       "ultima_actividad": 1797512078000,
@@ -264,7 +264,7 @@
       "rol_dps": 0,
       "rol_soporte": 0,
       "logros": [],
-      "puntos_semana": 35,
+      "puntos_semana": 0,
       "puntos_mes": 35,
       "puntos_dia": 0,
       "ultima_actividad": 1797512078000,
@@ -287,7 +287,7 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 11,
+      "puntos_semana": 0,
       "puntos_mes": 11,
       "puntos_dia": 0,
       "ultima_actividad": 1797512078000,
@@ -312,7 +312,7 @@
         "miembro_activo",
         "alma_canal"
       ],
-      "puntos_semana": 1840,
+      "puntos_semana": 0,
       "puntos_mes": 1840,
       "puntos_dia": 302,
       "ultima_actividad": 1797799009000,
@@ -323,7 +323,7 @@
     },
     "715742723763732521": {
       "mensajes": 1,
-      "voz_min_activo": 1547,
+      "voz_min_activo": 1552,
       "voz_min_mute": 0,
       "voz_madrugada_min": 99,
       "pings_creados": 0,
@@ -339,10 +339,10 @@
         "ayudante",
         "voz_pueblo"
       ],
-      "puntos_semana": 4852,
-      "puntos_mes": 4852,
-      "puntos_dia": 780,
-      "ultima_actividad": 1797814732000,
+      "puntos_semana": 12,
+      "puntos_mes": 4867,
+      "puntos_dia": 795,
+      "ultima_actividad": 1797815032000,
       "nombre_base": "Hunk30",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -363,7 +363,7 @@
         "miembro_activo",
         "alma_canal"
       ],
-      "puntos_semana": 1333,
+      "puntos_semana": 0,
       "puntos_mes": 1333,
       "puntos_dia": 14,
       "ultima_actividad": 1797728852000,
@@ -388,7 +388,7 @@
         "primer_paso",
         "alma_canal"
       ],
-      "puntos_semana": 1050,
+      "puntos_semana": 0,
       "puntos_mes": 1050,
       "puntos_dia": 121,
       "ultima_actividad": 1797811491000,
@@ -411,7 +411,7 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 65,
+      "puntos_semana": 0,
       "puntos_mes": 65,
       "puntos_dia": 1,
       "ultima_actividad": 1797743987000,
@@ -438,7 +438,7 @@
         "ayudante",
         "dps"
       ],
-      "puntos_semana": 1999,
+      "puntos_semana": 0,
       "puntos_mes": 1999,
       "puntos_dia": 387,
       "ultima_actividad": 1797740374000,
@@ -449,7 +449,7 @@
     },
     "226116256942522368": {
       "mensajes": 17,
-      "voz_min_activo": 67,
+      "voz_min_activo": 72,
       "voz_min_mute": 1,
       "voz_madrugada_min": 0,
       "pings_creados": 0,
@@ -462,10 +462,10 @@
         "primer_paso",
         "miembro_activo"
       ],
-      "puntos_semana": 239,
-      "puntos_mes": 239,
-      "puntos_dia": 216,
-      "ultima_actividad": 1797814732000,
+      "puntos_semana": 12,
+      "puntos_mes": 254,
+      "puntos_dia": 231,
+      "ultima_actividad": 1797815032000,
       "nombre_base": "_knet_ 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -483,7 +483,7 @@
       "rol_dps": 0,
       "rol_soporte": 0,
       "logros": [],
-      "puntos_semana": 197,
+      "puntos_semana": 0,
       "puntos_mes": 197,
       "puntos_dia": 0,
       "ultima_actividad": 1797721890000,
@@ -506,7 +506,7 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 23,
+      "puntos_semana": 0,
       "puntos_mes": 23,
       "puntos_dia": 0,
       "ultima_actividad": 1797598792000,
@@ -529,7 +529,7 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 14,
+      "puntos_semana": 0,
       "puntos_mes": 14,
       "puntos_dia": 0,
       "ultima_actividad": 1797512078000,
@@ -550,7 +550,7 @@
       "rol_dps": 2,
       "rol_soporte": 0,
       "logros": [],
-      "puntos_semana": 362,
+      "puntos_semana": 0,
       "puntos_mes": 362,
       "puntos_dia": 190,
       "ultima_actividad": 1797733413000,
@@ -573,7 +573,7 @@
       "logros": [
         "miembro_activo"
       ],
-      "puntos_semana": 292,
+      "puntos_semana": 0,
       "puntos_mes": 292,
       "puntos_dia": 0,
       "ultima_actividad": 1797553553000,
@@ -597,7 +597,7 @@
         "primer_paso",
         "miembro_activo"
       ],
-      "puntos_semana": 780,
+      "puntos_semana": 0,
       "puntos_mes": 780,
       "puntos_dia": 3,
       "ultima_actividad": 1797810171000,
@@ -620,7 +620,7 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 11,
+      "puntos_semana": 0,
       "puntos_mes": 11,
       "puntos_dia": 0,
       "ultima_actividad": 1797558956000,
@@ -645,7 +645,7 @@
         "miembro_activo",
         "alma_canal"
       ],
-      "puntos_semana": 1801,
+      "puntos_semana": 0,
       "puntos_mes": 1801,
       "puntos_dia": 1348,
       "ultima_actividad": 1797809631000,
@@ -668,7 +668,7 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 44,
+      "puntos_semana": 0,
       "puntos_mes": 44,
       "puntos_dia": 0,
       "ultima_actividad": 1797568856000,
@@ -692,7 +692,7 @@
         "primer_paso",
         "miembro_activo"
       ],
-      "puntos_semana": 400,
+      "puntos_semana": 0,
       "puntos_mes": 400,
       "puntos_dia": 0,
       "ultima_actividad": 1797727257000,
@@ -719,7 +719,7 @@
         "dps",
         "alma_canal"
       ],
-      "puntos_semana": 1541,
+      "puntos_semana": 0,
       "puntos_mes": 1541,
       "puntos_dia": 365,
       "ultima_actividad": 1797771230000,
@@ -742,7 +742,7 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 134,
+      "puntos_semana": 0,
       "puntos_mes": 134,
       "puntos_dia": 0,
       "ultima_actividad": 1797645251000,
@@ -765,7 +765,7 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 11,
+      "puntos_semana": 0,
       "puntos_mes": 11,
       "puntos_dia": 0,
       "ultima_actividad": 1797693072000,
@@ -788,7 +788,7 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 11,
+      "puntos_semana": 0,
       "puntos_mes": 11,
       "puntos_dia": 0,
       "ultima_actividad": 1797709344000,
@@ -811,7 +811,7 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 29,
+      "puntos_semana": 0,
       "puntos_mes": 29,
       "puntos_dia": 0,
       "ultima_actividad": 1797719297000,
@@ -834,7 +834,7 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 11,
+      "puntos_semana": 0,
       "puntos_mes": 11,
       "puntos_dia": 11,
       "ultima_actividad": 1797782826000,
@@ -857,7 +857,7 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 193,
+      "puntos_semana": 0,
       "puntos_mes": 193,
       "puntos_dia": 193,
       "ultima_actividad": 1797810302000,
@@ -880,7 +880,7 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 20,
+      "puntos_semana": 0,
       "puntos_mes": 20,
       "puntos_dia": 20,
       "ultima_actividad": 1797798529000,
@@ -903,7 +903,7 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 11,
+      "puntos_semana": 0,
       "puntos_mes": 11,
       "puntos_dia": 11,
       "ultima_actividad": 1797812099000,
