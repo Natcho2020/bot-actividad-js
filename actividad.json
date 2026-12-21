@@ -1,7 +1,7 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 82,
+      "mensajes": 85,
       "voz_min_activo": 1365,
       "voz_min_mute": 121,
       "voz_madrugada_min": 100,
@@ -24,10 +24,10 @@
         "dps",
         "voz_pueblo"
       ],
-      "puntos_semana": 234,
-      "puntos_mes": 5068,
-      "puntos_dia": 1007,
-      "ultima_actividad": 1797859884000,
+      "puntos_semana": 237,
+      "puntos_mes": 5071,
+      "puntos_dia": 1010,
+      "ultima_actividad": 1797863556000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -158,7 +158,7 @@
       "roles_guardados": []
     },
     "252959825443553282": {
-      "mensajes": 71,
+      "mensajes": 72,
       "voz_min_activo": 250,
       "voz_min_mute": 0,
       "voz_madrugada_min": 52,
@@ -175,10 +175,10 @@
         "lider_grupo",
         "conversador"
       ],
-      "puntos_semana": 6,
-      "puntos_mes": 1091,
-      "puntos_dia": 6,
-      "ultima_actividad": 1797862859000,
+      "puntos_semana": 7,
+      "puntos_mes": 1092,
+      "puntos_dia": 7,
+      "ultima_actividad": 1797863575000,
       "nombre_base": "Alltoowell 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -496,7 +496,7 @@
       "roles_guardados": []
     },
     "1125538118842462218": {
-      "mensajes": 18,
+      "mensajes": 22,
       "voz_min_activo": 0,
       "voz_min_mute": 0,
       "voz_madrugada_min": 0,
@@ -509,10 +509,10 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 5,
-      "puntos_mes": 28,
-      "puntos_dia": 5,
-      "ultima_actividad": 1797863096000,
+      "puntos_semana": 9,
+      "puntos_mes": 32,
+      "puntos_dia": 9,
+      "ultima_actividad": 1797863573000,
       "nombre_base": "Morgothux",
       "asistencia_racha": 0,
       "asistencia_total": 0,
