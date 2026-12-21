@@ -1,7 +1,7 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 81,
+      "mensajes": 82,
       "voz_min_activo": 1365,
       "voz_min_mute": 121,
       "voz_madrugada_min": 100,
@@ -24,10 +24,10 @@
         "dps",
         "voz_pueblo"
       ],
-      "puntos_semana": 233,
-      "puntos_mes": 5067,
-      "puntos_dia": 1006,
-      "ultima_actividad": 1797821004000,
+      "puntos_semana": 234,
+      "puntos_mes": 5068,
+      "puntos_dia": 1007,
+      "ultima_actividad": 1797859884000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -847,7 +847,7 @@
       "roles_guardados": []
     },
     "954179221612290058": {
-      "mensajes": 8,
+      "mensajes": 9,
       "voz_min_activo": 58,
       "voz_min_mute": 3,
       "voz_madrugada_min": 0,
@@ -860,10 +860,10 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 2,
-      "puntos_mes": 195,
-      "puntos_dia": 195,
-      "ultima_actividad": 1797859047000,
+      "puntos_semana": 3,
+      "puntos_mes": 196,
+      "puntos_dia": 196,
+      "ultima_actividad": 1797859917000,
       "nombre_base": "joelavhahsh",
       "asistencia_racha": 0,
       "asistencia_total": 0,
