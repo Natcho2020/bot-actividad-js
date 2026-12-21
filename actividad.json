@@ -496,7 +496,7 @@
       "roles_guardados": []
     },
     "1125538118842462218": {
-      "mensajes": 15,
+      "mensajes": 18,
       "voz_min_activo": 0,
       "voz_min_mute": 0,
       "voz_madrugada_min": 0,
@@ -509,10 +509,10 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 2,
-      "puntos_mes": 25,
-      "puntos_dia": 2,
-      "ultima_actividad": 1797863079000,
+      "puntos_semana": 5,
+      "puntos_mes": 28,
+      "puntos_dia": 5,
+      "ultima_actividad": 1797863096000,
       "nombre_base": "Morgothux",
       "asistencia_racha": 0,
       "asistencia_total": 0,
