@@ -352,7 +352,7 @@
     },
     "1367169462062682125": {
       "mensajes": 0,
-      "voz_min_activo": 816,
+      "voz_min_activo": 821,
       "voz_min_mute": 17,
       "voz_madrugada_min": 266,
       "pings_creados": 0,
@@ -366,10 +366,10 @@
         "alma_canal",
         "insomne"
       ],
-      "puntos_semana": 1267,
-      "puntos_mes": 2600,
-      "puntos_dia": 1281,
-      "ultima_actividad": 1797841436000,
+      "puntos_semana": 1282,
+      "puntos_mes": 2615,
+      "puntos_dia": 1296,
+      "ultima_actividad": 1797841736000,
       "nombre_base": "ITzSaliva24",
       "asistencia_racha": 0,
       "asistencia_total": 0,
