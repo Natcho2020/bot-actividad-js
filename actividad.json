@@ -352,7 +352,7 @@
     },
     "1367169462062682125": {
       "mensajes": 3,
-      "voz_min_activo": 1862,
+      "voz_min_activo": 1867,
       "voz_min_mute": 17,
       "voz_madrugada_min": 506,
       "pings_creados": 0,
@@ -368,10 +368,10 @@
         "primer_paso",
         "voz_pueblo"
       ],
-      "puntos_semana": 4498,
-      "puntos_mes": 5831,
-      "puntos_dia": 1662,
-      "ultima_actividad": 1797934456000,
+      "puntos_semana": 4513,
+      "puntos_mes": 5846,
+      "puntos_dia": 1677,
+      "ultima_actividad": 1797934756000,
       "nombre_base": "ITzSaliva24",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -403,7 +403,7 @@
       "roles_guardados": []
     },
     "957063354285977672": {
-      "mensajes": 9,
+      "mensajes": 11,
       "voz_min_activo": 12,
       "voz_min_mute": 1,
       "voz_madrugada_min": 12,
@@ -416,10 +416,10 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 21,
-      "puntos_mes": 86,
-      "puntos_dia": 0,
-      "ultima_actividad": 1797827814000,
+      "puntos_semana": 23,
+      "puntos_mes": 88,
+      "puntos_dia": 2,
+      "ultima_actividad": 1797934570000,
       "nombre_base": "...Yetaking",
       "asistencia_racha": 0,
       "asistencia_total": 0,
