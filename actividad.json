@@ -352,7 +352,7 @@
     },
     "1367169462062682125": {
       "mensajes": 3,
-      "voz_min_activo": 2122,
+      "voz_min_activo": 2127,
       "voz_min_mute": 17,
       "voz_madrugada_min": 506,
       "pings_creados": 0,
@@ -368,10 +368,10 @@
         "primer_paso",
         "voz_pueblo"
       ],
-      "puntos_semana": 5278,
-      "puntos_mes": 6611,
-      "puntos_dia": 2442,
-      "ultima_actividad": 1797950060000,
+      "puntos_semana": 5293,
+      "puntos_mes": 6626,
+      "puntos_dia": 2457,
+      "ultima_actividad": 1797950361000,
       "nombre_base": "ITzSaliva24",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -852,7 +852,7 @@
       "roles_guardados": []
     },
     "954179221612290058": {
-      "mensajes": 10,
+      "mensajes": 11,
       "voz_min_activo": 58,
       "voz_min_mute": 3,
       "voz_madrugada_min": 0,
@@ -865,10 +865,10 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 4,
-      "puntos_mes": 197,
-      "puntos_dia": 0,
-      "ultima_actividad": 1797860776000,
+      "puntos_semana": 5,
+      "puntos_mes": 198,
+      "puntos_dia": 1,
+      "ultima_actividad": 1797950248000,
       "nombre_base": "joelavhahsh",
       "asistencia_racha": 0,
       "asistencia_total": 0,
