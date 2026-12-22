@@ -1,7 +1,7 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 92,
+      "mensajes": 93,
       "voz_min_activo": 1365,
       "voz_min_mute": 121,
       "voz_madrugada_min": 100,
@@ -24,10 +24,10 @@
         "dps",
         "voz_pueblo"
       ],
-      "puntos_semana": 244,
-      "puntos_mes": 5078,
-      "puntos_dia": 7,
-      "ultima_actividad": 1797965494000,
+      "puntos_semana": 245,
+      "puntos_mes": 5079,
+      "puntos_dia": 8,
+      "ultima_actividad": 1797972856000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -126,7 +126,7 @@
     },
     "623527288964644881": {
       "mensajes": 80,
-      "voz_min_activo": 3090,
+      "voz_min_activo": 3095,
       "voz_min_mute": 8,
       "voz_madrugada_min": 907,
       "pings_creados": 9,
@@ -148,10 +148,10 @@
         "trio_hierro",
         "conversador"
       ],
-      "puntos_semana": 3230,
-      "puntos_mes": 10373,
-      "puntos_dia": 1559,
-      "ultima_actividad": 1797972566000,
+      "puntos_semana": 3245,
+      "puntos_mes": 10388,
+      "puntos_dia": 1574,
+      "ultima_actividad": 1797972866000,
       "nombre_base": "conquistion",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -352,7 +352,7 @@
     },
     "1367169462062682125": {
       "mensajes": 4,
-      "voz_min_activo": 2497,
+      "voz_min_activo": 2502,
       "voz_min_mute": 17,
       "voz_madrugada_min": 506,
       "pings_creados": 0,
@@ -368,10 +368,10 @@
         "primer_paso",
         "voz_pueblo"
       ],
-      "puntos_semana": 6434,
-      "puntos_mes": 7767,
-      "puntos_dia": 3598,
-      "ultima_actividad": 1797972566000,
+      "puntos_semana": 6449,
+      "puntos_mes": 7782,
+      "puntos_dia": 3613,
+      "ultima_actividad": 1797972866000,
       "nombre_base": "ITzSaliva24",
       "asistencia_racha": 0,
       "asistencia_total": 0,
