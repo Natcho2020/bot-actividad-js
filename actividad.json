@@ -185,7 +185,7 @@
       "roles_guardados": []
     },
     "1372202294275477567": {
-      "mensajes": 23,
+      "mensajes": 24,
       "voz_min_activo": 41,
       "voz_min_mute": 25,
       "voz_madrugada_min": 0,
@@ -200,10 +200,10 @@
         "ayudante",
         "dps"
       ],
-      "puntos_semana": 10,
-      "puntos_mes": 391,
-      "puntos_dia": 0,
-      "ultima_actividad": 1797894311000,
+      "puntos_semana": 11,
+      "puntos_mes": 392,
+      "puntos_dia": 1,
+      "ultima_actividad": 1797945878000,
       "nombre_base": "queenrose.01 🦉🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -352,7 +352,7 @@
     },
     "1367169462062682125": {
       "mensajes": 3,
-      "voz_min_activo": 2047,
+      "voz_min_activo": 2052,
       "voz_min_mute": 17,
       "voz_madrugada_min": 506,
       "pings_creados": 0,
@@ -368,10 +368,10 @@
         "primer_paso",
         "voz_pueblo"
       ],
-      "puntos_semana": 5053,
-      "puntos_mes": 6386,
-      "puntos_dia": 2217,
-      "ultima_actividad": 1797945559000,
+      "puntos_semana": 5068,
+      "puntos_mes": 6401,
+      "puntos_dia": 2232,
+      "ultima_actividad": 1797945859000,
       "nombre_base": "ITzSaliva24",
       "asistencia_racha": 0,
       "asistencia_total": 0,
