@@ -352,7 +352,7 @@
     },
     "1367169462062682125": {
       "mensajes": 3,
-      "voz_min_activo": 2227,
+      "voz_min_activo": 2232,
       "voz_min_mute": 17,
       "voz_madrugada_min": 506,
       "pings_creados": 0,
@@ -368,10 +368,10 @@
         "primer_paso",
         "voz_pueblo"
       ],
-      "puntos_semana": 5593,
-      "puntos_mes": 6926,
-      "puntos_dia": 2757,
-      "ultima_actividad": 1797956362000,
+      "puntos_semana": 5608,
+      "puntos_mes": 6941,
+      "puntos_dia": 2772,
+      "ultima_actividad": 1797956662000,
       "nombre_base": "ITzSaliva24",
       "asistencia_racha": 0,
       "asistencia_total": 0,
