@@ -95,7 +95,7 @@
       "roles_guardados": []
     },
     "1416223280033173625": {
-      "mensajes": 162,
+      "mensajes": 165,
       "voz_min_activo": 1773,
       "voz_min_mute": 4,
       "voz_madrugada_min": 278,
@@ -115,10 +115,10 @@
         "dps",
         "voz_pueblo"
       ],
-      "puntos_semana": 955,
-      "puntos_mes": 5855,
-      "puntos_dia": 230,
-      "ultima_actividad": 1797906069000,
+      "puntos_semana": 958,
+      "puntos_mes": 5858,
+      "puntos_dia": 233,
+      "ultima_actividad": 1797959725000,
       "nombre_base": "Ashuramba",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -352,7 +352,7 @@
     },
     "1367169462062682125": {
       "mensajes": 3,
-      "voz_min_activo": 2282,
+      "voz_min_activo": 2287,
       "voz_min_mute": 17,
       "voz_madrugada_min": 506,
       "pings_creados": 0,
@@ -368,10 +368,10 @@
         "primer_paso",
         "voz_pueblo"
       ],
-      "puntos_semana": 5758,
-      "puntos_mes": 7091,
-      "puntos_dia": 2922,
-      "ultima_actividad": 1797959663000,
+      "puntos_semana": 5773,
+      "puntos_mes": 7106,
+      "puntos_dia": 2937,
+      "ultima_actividad": 1797959963000,
       "nombre_base": "ITzSaliva24",
       "asistencia_racha": 0,
       "asistencia_total": 0,
