@@ -127,7 +127,7 @@
     },
     "623527288964644881": {
       "mensajes": 84,
-      "voz_min_activo": 3522,
+      "voz_min_activo": 3527,
       "voz_min_mute": 8,
       "voz_madrugada_min": 911,
       "pings_creados": 11,
@@ -150,10 +150,10 @@
         "conversador",
         "maratonista"
       ],
-      "puntos_semana": 4740,
-      "puntos_mes": 11883,
-      "puntos_dia": 628,
-      "ultima_actividad": 1798048779000,
+      "puntos_semana": 4755,
+      "puntos_mes": 11898,
+      "puntos_dia": 643,
+      "ultima_actividad": 1798049079000,
       "nombre_base": "conquistion",
       "asistencia_racha": 0,
       "asistencia_total": 0,
