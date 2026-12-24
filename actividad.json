@@ -128,7 +128,7 @@
     },
     "623527288964644881": {
       "mensajes": 85,
-      "voz_min_activo": 3843,
+      "voz_min_activo": 3848,
       "voz_min_mute": 64,
       "voz_madrugada_min": 1033,
       "pings_creados": 11,
@@ -151,10 +151,10 @@
         "conversador",
         "maratonista"
       ],
-      "puntos_semana": 5760,
-      "puntos_mes": 12903,
-      "puntos_dia": 922,
-      "ultima_actividad": 1798151640000,
+      "puntos_semana": 5775,
+      "puntos_mes": 12918,
+      "puntos_dia": 937,
+      "ultima_actividad": 1798151940000,
       "nombre_base": "conquistion",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -1043,6 +1043,29 @@
       "puntos_dia": 0,
       "ultima_actividad": 1798073745000,
       "nombre_base": "",
+      "asistencia_racha": 0,
+      "asistencia_total": 0,
+      "roles_guardados": []
+    },
+    "1263623751287701527": {
+      "mensajes": 1,
+      "voz_min_activo": 0,
+      "voz_min_mute": 0,
+      "voz_madrugada_min": 0,
+      "pings_creados": 0,
+      "pings_anotados": 0,
+      "rol_tanque": 0,
+      "rol_healer": 0,
+      "rol_dps": 0,
+      "rol_soporte": 0,
+      "logros": [
+        "primer_paso"
+      ],
+      "puntos_semana": 11,
+      "puntos_mes": 11,
+      "puntos_dia": 11,
+      "ultima_actividad": 1798151777000,
+      "nombre_base": "edgar220479",
       "asistencia_racha": 0,
       "asistencia_total": 0,
       "roles_guardados": []
