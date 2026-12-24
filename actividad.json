@@ -431,7 +431,7 @@
     },
     "1117668112200892456": {
       "mensajes": 5,
-      "voz_min_activo": 1571,
+      "voz_min_activo": 1576,
       "voz_min_mute": 134,
       "voz_madrugada_min": 523,
       "pings_creados": 0,
@@ -449,10 +449,10 @@
         "insomne",
         "voz_pueblo"
       ],
-      "puntos_semana": 3248,
-      "puntos_mes": 5247,
-      "puntos_dia": 1319,
-      "ultima_actividad": 1798106033000,
+      "puntos_semana": 3263,
+      "puntos_mes": 5262,
+      "puntos_dia": 1334,
+      "ultima_actividad": 1798106333000,
       "nombre_base": "yungmorell",
       "asistencia_racha": 0,
       "asistencia_total": 0,
