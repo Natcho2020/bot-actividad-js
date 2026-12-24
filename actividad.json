@@ -1,7 +1,7 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 99,
+      "mensajes": 100,
       "voz_min_activo": 1723,
       "voz_min_mute": 125,
       "voz_madrugada_min": 100,
@@ -24,10 +24,10 @@
         "dps",
         "voz_pueblo"
       ],
-      "puntos_semana": 1359,
-      "puntos_mes": 6193,
-      "puntos_dia": 105,
-      "ultima_actividad": 1798119679000,
+      "puntos_semana": 1360,
+      "puntos_mes": 6194,
+      "puntos_dia": 106,
+      "ultima_actividad": 1798120322000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -66,7 +66,7 @@
       "roles_guardados": []
     },
     "527938951692943371": {
-      "mensajes": 85,
+      "mensajes": 86,
       "voz_min_activo": 1885,
       "voz_min_mute": 2,
       "voz_madrugada_min": 275,
@@ -86,10 +86,10 @@
         "conversador",
         "voz_pueblo"
       ],
-      "puntos_semana": 2591,
-      "puntos_mes": 6202,
-      "puntos_dia": 112,
-      "ultima_actividad": 1798119745000,
+      "puntos_semana": 2592,
+      "puntos_mes": 6203,
+      "puntos_dia": 113,
+      "ultima_actividad": 1798120352000,
       "nombre_base": "MRfischman 👋 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -435,7 +435,7 @@
     },
     "1117668112200892456": {
       "mensajes": 5,
-      "voz_min_activo": 1806,
+      "voz_min_activo": 1811,
       "voz_min_mute": 134,
       "voz_madrugada_min": 523,
       "pings_creados": 0,
@@ -453,10 +453,10 @@
         "insomne",
         "voz_pueblo"
       ],
-      "puntos_semana": 3953,
-      "puntos_mes": 5952,
-      "puntos_dia": 2024,
-      "ultima_actividad": 1798120135000,
+      "puntos_semana": 3968,
+      "puntos_mes": 5967,
+      "puntos_dia": 2039,
+      "ultima_actividad": 1798120435000,
       "nombre_base": "yungmorell",
       "asistencia_racha": 0,
       "asistencia_total": 0,
