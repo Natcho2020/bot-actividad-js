@@ -246,15 +246,19 @@
       "rol_healer": 0,
       "rol_dps": 0,
       "rol_soporte": 0,
-      "logros": [],
-      "puntos_semana": 0,
-      "puntos_mes": 70,
-      "puntos_dia": 0,
-      "ultima_actividad": 1797512078000,
-      "nombre_base": "",
+      "logros": [
+        "muerto"
+      ],
+      "puntos_semana": 200,
+      "puntos_mes": 270,
+      "puntos_dia": 200,
+      "ultima_actividad": 1798116879000,
+      "nombre_base": "Karnasp09",
       "asistencia_racha": 0,
       "asistencia_total": 0,
-      "roles_guardados": []
+      "roles_guardados": [
+        "1565530787946827947"
+      ]
     },
     "1566493969498513485": {
       "mensajes": 0,
@@ -431,7 +435,7 @@
     },
     "1117668112200892456": {
       "mensajes": 5,
-      "voz_min_activo": 1746,
+      "voz_min_activo": 1751,
       "voz_min_mute": 134,
       "voz_madrugada_min": 523,
       "pings_creados": 0,
@@ -449,10 +453,10 @@
         "insomne",
         "voz_pueblo"
       ],
-      "puntos_semana": 3773,
-      "puntos_mes": 5772,
-      "puntos_dia": 1844,
-      "ultima_actividad": 1798116535000,
+      "puntos_semana": 3788,
+      "puntos_mes": 5787,
+      "puntos_dia": 1859,
+      "ultima_actividad": 1798116835000,
       "nombre_base": "yungmorell",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -541,16 +545,19 @@
       "rol_dps": 0,
       "rol_soporte": 0,
       "logros": [
-        "primer_paso"
+        "primer_paso",
+        "muerto"
       ],
-      "puntos_semana": 0,
-      "puntos_mes": 14,
-      "puntos_dia": 0,
-      "ultima_actividad": 1797512078000,
+      "puntos_semana": 200,
+      "puntos_mes": 214,
+      "puntos_dia": 200,
+      "ultima_actividad": 1798116881000,
       "nombre_base": "SrCuackpity",
       "asistencia_racha": 0,
       "asistencia_total": 0,
-      "roles_guardados": []
+      "roles_guardados": [
+        "1554903653872177292"
+      ]
     },
     "1565202670459945106": {
       "mensajes": 0,
