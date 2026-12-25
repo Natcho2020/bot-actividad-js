@@ -333,7 +333,7 @@
     },
     "715742723763732521": {
       "mensajes": 1,
-      "voz_min_activo": 2288,
+      "voz_min_activo": 2293,
       "voz_min_mute": 0,
       "voz_madrugada_min": 99,
       "pings_creados": 0,
@@ -349,10 +349,10 @@
         "ayudante",
         "voz_pueblo"
       ],
-      "puntos_semana": 2220,
-      "puntos_mes": 7075,
-      "puntos_dia": 72,
-      "ultima_actividad": 1798219453000,
+      "puntos_semana": 2235,
+      "puntos_mes": 7090,
+      "puntos_dia": 87,
+      "ultima_actividad": 1798219753000,
       "nombre_base": "Hunk30",
       "asistencia_racha": 0,
       "asistencia_total": 0,
