@@ -127,7 +127,7 @@
       "roles_guardados": []
     },
     "623527288964644881": {
-      "mensajes": 86,
+      "mensajes": 88,
       "voz_min_activo": 3972,
       "voz_min_mute": 64,
       "voz_madrugada_min": 1033,
@@ -151,10 +151,10 @@
         "conversador",
         "maratonista"
       ],
-      "puntos_semana": 6148,
-      "puntos_mes": 13291,
-      "puntos_dia": 0,
-      "ultima_actividad": 1798159381000,
+      "puntos_semana": 6150,
+      "puntos_mes": 13293,
+      "puntos_dia": 2,
+      "ultima_actividad": 1798169078000,
       "nombre_base": "conquistion",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -609,7 +609,7 @@
       ]
     },
     "553332133515624478": {
-      "mensajes": 11,
+      "mensajes": 14,
       "voz_min_activo": 239,
       "voz_min_mute": 5,
       "voz_madrugada_min": 0,
@@ -623,10 +623,10 @@
         "primer_paso",
         "miembro_activo"
       ],
-      "puntos_semana": 3,
-      "puntos_mes": 783,
-      "puntos_dia": 0,
-      "ultima_actividad": 1798070068000,
+      "puntos_semana": 6,
+      "puntos_mes": 786,
+      "puntos_dia": 3,
+      "ultima_actividad": 1798169076000,
       "nombre_base": "Pelukn",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -870,7 +870,7 @@
       "roles_guardados": []
     },
     "954179221612290058": {
-      "mensajes": 21,
+      "mensajes": 22,
       "voz_min_activo": 58,
       "voz_min_mute": 4,
       "voz_madrugada_min": 0,
@@ -883,10 +883,10 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 16,
-      "puntos_mes": 209,
-      "puntos_dia": 0,
-      "ultima_actividad": 1798125793000,
+      "puntos_semana": 17,
+      "puntos_mes": 210,
+      "puntos_dia": 1,
+      "ultima_actividad": 1798169070000,
       "nombre_base": "joelavhahsh",
       "asistencia_racha": 0,
       "asistencia_total": 0,
