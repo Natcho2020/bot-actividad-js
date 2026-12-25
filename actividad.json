@@ -594,16 +594,19 @@
       "rol_dps": 1,
       "rol_soporte": 0,
       "logros": [
-        "miembro_activo"
+        "miembro_activo",
+        "muerto"
       ],
-      "puntos_semana": 0,
-      "puntos_mes": 292,
-      "puntos_dia": 0,
-      "ultima_actividad": 1797553553000,
+      "puntos_semana": 200,
+      "puntos_mes": 492,
+      "puntos_dia": 200,
+      "ultima_actividad": 1798160080000,
       "nombre_base": "Darkeroos",
       "asistencia_racha": 0,
       "asistencia_total": 0,
-      "roles_guardados": []
+      "roles_guardados": [
+        "1554245297259946034"
+      ]
     },
     "553332133515624478": {
       "mensajes": 11,
