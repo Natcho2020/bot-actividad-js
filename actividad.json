@@ -188,7 +188,7 @@
       "roles_guardados": []
     },
     "1372202294275477567": {
-      "mensajes": 51,
+      "mensajes": 52,
       "voz_min_activo": 41,
       "voz_min_mute": 50,
       "voz_madrugada_min": 0,
@@ -204,10 +204,10 @@
         "dps",
         "conversador"
       ],
-      "puntos_semana": 118,
-      "puntos_mes": 499,
-      "puntos_dia": 0,
-      "ultima_actividad": 1798148808000,
+      "puntos_semana": 119,
+      "puntos_mes": 500,
+      "puntos_dia": 1,
+      "ultima_actividad": 1798209953000,
       "nombre_base": "queenrose.01 🦉🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
