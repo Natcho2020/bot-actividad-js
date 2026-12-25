@@ -411,7 +411,7 @@
       "roles_guardados": []
     },
     "957063354285977672": {
-      "mensajes": 18,
+      "mensajes": 19,
       "voz_min_activo": 524,
       "voz_min_mute": 11,
       "voz_madrugada_min": 47,
@@ -426,10 +426,10 @@
         "miembro_activo",
         "alma_canal"
       ],
-      "puntos_semana": 1641,
-      "puntos_mes": 1706,
-      "puntos_dia": 0,
-      "ultima_actividad": 1798086889000,
+      "puntos_semana": 1642,
+      "puntos_mes": 1707,
+      "puntos_dia": 1,
+      "ultima_actividad": 1798170202000,
       "nombre_base": "...Yetaking",
       "asistencia_racha": 0,
       "asistencia_total": 0,
