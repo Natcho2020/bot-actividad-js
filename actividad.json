@@ -793,16 +793,19 @@
       "rol_dps": 0,
       "rol_soporte": 0,
       "logros": [
-        "primer_paso"
+        "primer_paso",
+        "muerto"
       ],
-      "puntos_semana": 0,
-      "puntos_mes": 11,
-      "puntos_dia": 0,
-      "ultima_actividad": 1797693072000,
+      "puntos_semana": 200,
+      "puntos_mes": 211,
+      "puntos_dia": 200,
+      "ultima_actividad": 1798300480000,
       "nombre_base": "Santhory94",
       "asistencia_racha": 0,
       "asistencia_total": 0,
-      "roles_guardados": []
+      "roles_guardados": [
+        "1565530787946827947"
+      ]
     },
     "452249904987897886": {
       "mensajes": 1,
