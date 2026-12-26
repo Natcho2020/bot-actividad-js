@@ -1,7 +1,7 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 104,
+      "mensajes": 105,
       "voz_min_activo": 1947,
       "voz_min_mute": 125,
       "voz_madrugada_min": 100,
@@ -24,10 +24,10 @@
         "dps",
         "voz_pueblo"
       ],
-      "puntos_semana": 2036,
-      "puntos_mes": 6870,
-      "puntos_dia": 255,
-      "ultima_actividad": 1798292239000,
+      "puntos_semana": 2037,
+      "puntos_mes": 6871,
+      "puntos_dia": 256,
+      "ultima_actividad": 1798293386000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -66,7 +66,7 @@
       "roles_guardados": []
     },
     "527938951692943371": {
-      "mensajes": 98,
+      "mensajes": 99,
       "voz_min_activo": 2339,
       "voz_min_mute": 2,
       "voz_madrugada_min": 275,
@@ -86,10 +86,10 @@
         "conversador",
         "voz_pueblo"
       ],
-      "puntos_semana": 3996,
-      "puntos_mes": 7607,
-      "puntos_dia": 173,
-      "ultima_actividad": 1798287825000,
+      "puntos_semana": 3997,
+      "puntos_mes": 7608,
+      "puntos_dia": 174,
+      "ultima_actividad": 1798293443000,
       "nombre_base": "MRfischman 👋 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -466,7 +466,7 @@
       "roles_guardados": []
     },
     "226116256942522368": {
-      "mensajes": 26,
+      "mensajes": 27,
       "voz_min_activo": 227,
       "voz_min_mute": 5,
       "voz_madrugada_min": 0,
@@ -480,10 +480,10 @@
         "primer_paso",
         "miembro_activo"
       ],
-      "puntos_semana": 490,
-      "puntos_mes": 732,
-      "puntos_dia": 417,
-      "ultima_actividad": 1798255523000,
+      "puntos_semana": 491,
+      "puntos_mes": 733,
+      "puntos_dia": 418,
+      "ultima_actividad": 1798293326000,
       "nombre_base": "_knet_ 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
