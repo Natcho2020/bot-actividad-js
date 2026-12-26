@@ -66,7 +66,7 @@
       "roles_guardados": []
     },
     "527938951692943371": {
-      "mensajes": 99,
+      "mensajes": 100,
       "voz_min_activo": 2339,
       "voz_min_mute": 2,
       "voz_madrugada_min": 275,
@@ -86,17 +86,17 @@
         "conversador",
         "voz_pueblo"
       ],
-      "puntos_semana": 3997,
-      "puntos_mes": 7608,
-      "puntos_dia": 174,
-      "ultima_actividad": 1798293443000,
+      "puntos_semana": 3998,
+      "puntos_mes": 7609,
+      "puntos_dia": 175,
+      "ultima_actividad": 1798293739000,
       "nombre_base": "MRfischman 👋 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
       "roles_guardados": []
     },
     "1416223280033173625": {
-      "mensajes": 207,
+      "mensajes": 208,
       "voz_min_activo": 2662,
       "voz_min_mute": 4,
       "voz_madrugada_min": 278,
@@ -117,10 +117,10 @@
         "voz_pueblo",
         "charlatan"
       ],
-      "puntos_semana": 3747,
-      "puntos_mes": 8647,
-      "puntos_dia": 221,
-      "ultima_actividad": 1798292384000,
+      "puntos_semana": 3748,
+      "puntos_mes": 8648,
+      "puntos_dia": 222,
+      "ultima_actividad": 1798293621000,
       "nombre_base": "Ashuramba",
       "asistencia_racha": 0,
       "asistencia_total": 0,
