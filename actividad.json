@@ -467,7 +467,7 @@
     },
     "226116256942522368": {
       "mensajes": 26,
-      "voz_min_activo": 226,
+      "voz_min_activo": 227,
       "voz_min_mute": 5,
       "voz_madrugada_min": 0,
       "pings_creados": 0,
@@ -480,10 +480,10 @@
         "primer_paso",
         "miembro_activo"
       ],
-      "puntos_semana": 487,
-      "puntos_mes": 729,
-      "puntos_dia": 414,
-      "ultima_actividad": 1798255463000,
+      "puntos_semana": 490,
+      "puntos_mes": 732,
+      "puntos_dia": 417,
+      "ultima_actividad": 1798255523000,
       "nombre_base": "_knet_ 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
