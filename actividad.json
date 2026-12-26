@@ -1,7 +1,7 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 105,
+      "mensajes": 106,
       "voz_min_activo": 1947,
       "voz_min_mute": 125,
       "voz_madrugada_min": 100,
@@ -24,10 +24,10 @@
         "dps",
         "voz_pueblo"
       ],
-      "puntos_semana": 2037,
-      "puntos_mes": 6871,
-      "puntos_dia": 256,
-      "ultima_actividad": 1798293386000,
+      "puntos_semana": 2038,
+      "puntos_mes": 6872,
+      "puntos_dia": 257,
+      "ultima_actividad": 1798299575000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
