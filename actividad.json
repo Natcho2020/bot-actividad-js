@@ -127,7 +127,7 @@
       "roles_guardados": []
     },
     "623527288964644881": {
-      "mensajes": 90,
+      "mensajes": 92,
       "voz_min_activo": 4231,
       "voz_min_mute": 124,
       "voz_madrugada_min": 1033,
@@ -152,10 +152,10 @@
         "maratonista",
         "siempre_presente"
       ],
-      "puntos_semana": 7119,
-      "puntos_mes": 14262,
-      "puntos_dia": 88,
-      "ultima_actividad": 1798251562000,
+      "puntos_semana": 7121,
+      "puntos_mes": 14264,
+      "puntos_dia": 90,
+      "ultima_actividad": 1798308232000,
       "nombre_base": "conquistion",
       "asistencia_racha": 0,
       "asistencia_total": 0,
