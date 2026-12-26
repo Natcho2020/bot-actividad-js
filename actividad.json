@@ -66,7 +66,7 @@
       "roles_guardados": []
     },
     "527938951692943371": {
-      "mensajes": 101,
+      "mensajes": 102,
       "voz_min_activo": 2339,
       "voz_min_mute": 2,
       "voz_madrugada_min": 275,
@@ -86,10 +86,10 @@
         "conversador",
         "voz_pueblo"
       ],
-      "puntos_semana": 3999,
-      "puntos_mes": 7610,
-      "puntos_dia": 176,
-      "ultima_actividad": 1798294685000,
+      "puntos_semana": 4000,
+      "puntos_mes": 7611,
+      "puntos_dia": 177,
+      "ultima_actividad": 1798308344000,
       "nombre_base": "MRfischman 👋 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -128,7 +128,7 @@
     },
     "623527288964644881": {
       "mensajes": 92,
-      "voz_min_activo": 4231,
+      "voz_min_activo": 4236,
       "voz_min_mute": 124,
       "voz_madrugada_min": 1033,
       "pings_creados": 12,
@@ -152,10 +152,10 @@
         "maratonista",
         "siempre_presente"
       ],
-      "puntos_semana": 7121,
-      "puntos_mes": 14264,
-      "puntos_dia": 90,
-      "ultima_actividad": 1798308232000,
+      "puntos_semana": 7136,
+      "puntos_mes": 14279,
+      "puntos_dia": 105,
+      "ultima_actividad": 1798308577000,
       "nombre_base": "conquistion",
       "asistencia_racha": 0,
       "asistencia_total": 0,
