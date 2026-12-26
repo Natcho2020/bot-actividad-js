@@ -1,8 +1,8 @@
 {
   "users": {
     "371870180239998986": {
-      "mensajes": 101,
-      "voz_min_activo": 1937,
+      "mensajes": 102,
+      "voz_min_activo": 1942,
       "voz_min_mute": 125,
       "voz_madrugada_min": 100,
       "pings_creados": 5,
@@ -24,10 +24,10 @@
         "dps",
         "voz_pueblo"
       ],
-      "puntos_semana": 2003,
-      "puntos_mes": 6837,
-      "puntos_dia": 222,
-      "ultima_actividad": 1798251261000,
+      "puntos_semana": 2019,
+      "puntos_mes": 6853,
+      "puntos_dia": 238,
+      "ultima_actividad": 1798251562000,
       "nombre_base": "",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -129,7 +129,7 @@
     "623527288964644881": {
       "mensajes": 90,
       "voz_min_activo": 4231,
-      "voz_min_mute": 119,
+      "voz_min_mute": 124,
       "voz_madrugada_min": 1033,
       "pings_creados": 12,
       "pings_anotados": 10,
@@ -152,10 +152,10 @@
         "maratonista",
         "siempre_presente"
       ],
-      "puntos_semana": 7114,
-      "puntos_mes": 14257,
-      "puntos_dia": 83,
-      "ultima_actividad": 1798251261000,
+      "puntos_semana": 7119,
+      "puntos_mes": 14262,
+      "puntos_dia": 88,
+      "ultima_actividad": 1798251562000,
       "nombre_base": "conquistion",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -467,7 +467,7 @@
     },
     "226116256942522368": {
       "mensajes": 26,
-      "voz_min_activo": 156,
+      "voz_min_activo": 161,
       "voz_min_mute": 5,
       "voz_madrugada_min": 0,
       "pings_creados": 0,
@@ -480,10 +480,10 @@
         "primer_paso",
         "miembro_activo"
       ],
-      "puntos_semana": 277,
-      "puntos_mes": 519,
-      "puntos_dia": 204,
-      "ultima_actividad": 1798251262000,
+      "puntos_semana": 292,
+      "puntos_mes": 534,
+      "puntos_dia": 219,
+      "ultima_actividad": 1798251562000,
       "nombre_base": "_knet_ 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -491,7 +491,7 @@
     },
     "707416143576563742": {
       "mensajes": 0,
-      "voz_min_activo": 188,
+      "voz_min_activo": 193,
       "voz_min_mute": 104,
       "voz_madrugada_min": 37,
       "pings_creados": 0,
@@ -503,10 +503,10 @@
       "logros": [
         "miembro_activo"
       ],
-      "puntos_semana": 481,
-      "puntos_mes": 678,
-      "puntos_dia": 51,
-      "ultima_actividad": 1798251262000,
+      "puntos_semana": 496,
+      "puntos_mes": 693,
+      "puntos_dia": 66,
+      "ultima_actividad": 1798251562000,
       "nombre_base": "Vezza2102 🎙️",
       "asistencia_racha": 0,
       "asistencia_total": 0,
@@ -1057,7 +1057,7 @@
       "roles_guardados": []
     },
     "1263623751287701527": {
-      "mensajes": 1,
+      "mensajes": 2,
       "voz_min_activo": 0,
       "voz_min_mute": 0,
       "voz_madrugada_min": 0,
@@ -1070,10 +1070,10 @@
       "logros": [
         "primer_paso"
       ],
-      "puntos_semana": 11,
-      "puntos_mes": 11,
-      "puntos_dia": 0,
-      "ultima_actividad": 1798151777000,
+      "puntos_semana": 12,
+      "puntos_mes": 12,
+      "puntos_dia": 1,
+      "ultima_actividad": 1798251346000,
       "nombre_base": "edgar220479",
       "asistencia_racha": 0,
       "asistencia_total": 0,
