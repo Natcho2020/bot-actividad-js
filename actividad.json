@@ -98,7 +98,7 @@
     },
     "1416223280033173625": {
       "mensajes": 210,
-      "voz_min_activo": 3140,
+      "voz_min_activo": 3145,
       "voz_min_mute": 4,
       "voz_madrugada_min": 319,
       "pings_creados": 0,
@@ -118,10 +118,10 @@
         "voz_pueblo",
         "charlatan"
       ],
-      "puntos_semana": 5214,
-      "puntos_mes": 10114,
-      "puntos_dia": 835,
-      "ultima_actividad": 1798382690000,
+      "puntos_semana": 5229,
+      "puntos_mes": 10129,
+      "puntos_dia": 850,
+      "ultima_actividad": 1798382990000,
       "nombre_base": "Ashuramba",
       "asistencia_racha": 0,
       "asistencia_total": 0,
